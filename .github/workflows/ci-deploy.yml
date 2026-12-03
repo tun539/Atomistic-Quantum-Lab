@@ -1,0 +1,91 @@
+name: CI & Deploy Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aql-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  core-fast:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install, lint, unit-test & verify 7 engines
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          pytest -q
+          aql map --agent
+          aql engines --agent
+          aql run quantum_dft --agent
+          aql run qmmm_bio --agent
+          aql recommend battery --agent
+
+  science-verifiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install 7 scientific oracles
+        run: pip install -e . -r evidence/requirements.txt
+      - name: Run 7-oracle science parity verification
+        run: python evidence/verify_science.py
+
+  web-and-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build static WebGL2 studio & run JS + Chrome CDP tests
+        run: |
+          pip install -e .
+          python scripts/build_site.py --out _site
+          node tests/test_web.cjs
+          node scripts/verify_live_chrome.cjs _site
+      - name: Upload _site Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Upload offline studio zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: atomistic-quantum-lab-offline
+          path: _site/atomistic-quantum-lab-offline.zip
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [core-fast, science-verifiers, web-and-browser]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

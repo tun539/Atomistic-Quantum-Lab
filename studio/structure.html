@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomistic Quantum Lab — 3D Structure &amp; QM/MM Studio</title>
+  <meta name="description" content="Hardware WebGL2 3D protein-ligand QM/MM workbench for 1MBO Oxymyoglobin, 1UBQ Ubiquitin, and local drag-and-drop PDB/mmCIF structures.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header id="aql-topbar"></header>
+
+  <main class="aql-main">
+    <section class="page-header">
+      <div class="page-header-copy">
+        <h1>3D Protein–Ligand QM/MM &amp; Structural Biology Studio</h1>
+        <p>Inspect experimental coordinates (<span class="mono">1MBO</span> Oxymyoglobin Fe-Heme-O2 and <span class="mono">1UBQ</span> Ubiquitin) or drop your own <span class="mono">.pdb</span> / <span class="mono">.cif</span> file to partition QM cores, polarizable induced-dipole shells, and 8 A Ca contact maps.</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip">Active Structure: <strong id="struct-active-id">1MBO</strong></span>
+        <span class="meta-chip">Residues: <strong id="struct-res-count">153</strong></span>
+        <span class="meta-chip">QM/MM Shell: <strong id="struct-shell-count">0</strong></span>
+      </div>
+    </section>
+
+    <section class="workbench">
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="struct-title">Oxymyoglobin Fe-Heme-O2 QM/MM Complex (1MBO)</h2>
+              <p class="panel-note" id="struct-subtitle" style="margin:3px 0 0;">Real experimental backbone trace + active-site ligands &amp; induced-dipole shell.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-struct="1MBO">1MBO Heme-O2</button>
+              <button type="button" class="btn btn-sm" data-struct="1UBQ">1UBQ Ubiquitin</button>
+            </div>
+          </div>
+
+          <div class="viewport-shell">
+            <canvas id="struct3d" class="viewport-canvas" aria-label="3D Protein and QM/MM active pocket viewport"></canvas>
+            <div class="viewport-hud-top">
+              <div class="viewport-badge">
+                <strong id="svp-mode">Initializing 3D…</strong>
+                <span class="mono" id="svp-tris">0 tris</span>
+              </div>
+              <div class="viewport-controls">
+                <button type="button" class="vp-btn" id="svp-dipoles-btn" aria-pressed="true">Dipoles</button>
+                <button type="button" class="vp-btn" id="svp-ribbon-btn" aria-pressed="true">Ribbon</button>
+                <button type="button" class="vp-btn" id="svp-spin-btn" aria-pressed="true">Auto-Spin</button>
+                <button type="button" class="vp-btn" id="svp-reset-btn">Reset</button>
+              </div>
+            </div>
+            <div class="viewport-hud-bottom">
+              <div class="pick-readout" id="svp-pick">Hover or click active-site atoms and Ca residues to inspect distances</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:14px;">
+            <div class="param-row">
+              <div class="param-label-row">
+                <label for="qmmm-radius">QM/MM Boundary Radius R_qm (A)</label>
+                <span class="param-val" id="qmmm-radius-val">5.50 A</span>
+              </div>
+              <input id="qmmm-radius" type="range" min="3.5" max="9.0" step="0.25" value="5.5">
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btn-export-csv">Export QM/MM CSV</button>
+              <button type="button" class="btn btn-sm" id="btn-export-pdb">Export PDB</button>
+            </div>
+          </div>
+
+          <div id="struct-kpis" class="kpi-strip"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Load Local Experimental Structure (.pdb / .cif)</h3>
+          </div>
+          <div id="pdb-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop PDB or mmCIF file or click to browse">
+            Drop a local <span class="mono">.pdb</span> or <span class="mono">.cif</span> file here, or click to select from disk (parsed locally in browser, zero upload).
+            <input id="pdb-file-input" type="file" accept=".pdb,.cif,.mmcif,.ent" class="sr-only">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Polarizable vs Mechanical Embedding Energy</h3>
+          </div>
+          <div id="chart-qmmm-energy" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>8.0 A Ca Contact Map Matrix</h3>
+            <span class="tag" id="contact-count-tag">0 contacts</span>
+          </div>
+          <div id="contact-map" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Residue &amp; Active-Site Partition Inspector</h3>
+          </div>
+          <div class="table-wrap" style="max-height:310px;overflow-y:auto;">
+            <table class="aql-table">
+              <thead>
+                <tr>
+                  <th>Residue</th>
+                  <th>Chain</th>
+                  <th>d_center (A)</th>
+                  <th>B-Factor</th>
+                  <th>QM/MM Partition</th>
+                </tr>
+              </thead>
+              <tbody id="residue-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="aql-footer"></footer>
+
+  <script id="aql-bundle-data" type="application/json">{"repo":{"slug":"tun539/Atomistic-Quantum-Lab","url":"https://github.com/tun539/Atomistic-Quantum-Lab","liveUrl":"https://tun539.github.io/Atomistic-Quantum-Lab/","revision":"dev","builtAt":""},"engines":{},"pillars":[],"blueprints":{"total":0,"taxonomy":{},"index":{},"records":[]},"structures":{},"prd":{"oracles":[]}}</script>
+  <script>
+    try {
+      window.__AQL_BUNDLE__ = JSON.parse(document.getElementById("aql-bundle-data").textContent);
+    } catch (_e) {
+      window.__AQL_BUNDLE__ = {};
+    }
+  </script>
+  <script src="studio_core.js"></script>
+  <script src="mol3d_webgl.js"></script>
+  <script src="structure.js"></script>
+</body>
+</html>

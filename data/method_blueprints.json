@@ -1,0 +1,3557 @@
+{
+ "schema": "aql-blueprints/1",
+ "owner": "tun539",
+ "total": 186,
+ "blueprints": [
+  {
+   "id": "532e678226c7",
+   "name": "Quantum Chemistry Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Recently Added or Updated"
+   ]
+  },
+  {
+   "id": "7c3b0faebcf4",
+   "name": "Force Field Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Recently Added or Updated"
+   ]
+  },
+  {
+   "id": "6061f3a80528",
+   "name": "Semi-Empirical Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Recently Added or Updated"
+   ]
+  },
+  {
+   "id": "8e60235a14a3",
+   "name": "Coarse-Grained Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Coarse-Grained"
+   ]
+  },
+  {
+   "id": "25d8c5350f3c",
+   "name": "Enhanced Sampling Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Recently Added or Updated"
+   ]
+  },
+  {
+   "id": "81d157991003",
+   "name": "QM/MM Method",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "QM/MM"
+   ]
+  },
+  {
+   "id": "e811eb783024",
+   "name": "UMA",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated",
+    "Force Field Method"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated",
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "is a universal atomistic foundation model for energies, forces, and related properties across molecules, materials, and heterogeneous systems. It is distributed through the Fairchem ecosystem and is intended for zero- or",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential",
+    "Foundation Model"
+   ]
+  },
+  {
+   "id": "3bc0bf8e52ef",
+   "name": "Orb-V3",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated",
+    "Force Field Method"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated",
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "is a transferable equivariant neural network potential trained on the OMol25 dataset. It predicts energies and forces for broad organic and inorganic molecular chemistry, including metal complexes, biomolecules, and elec",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "E(3) Equivariant",
+    "Neural Architecture"
+   ]
+  },
+  {
+   "id": "0ac213c4d875",
+   "name": "MatterSim",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated",
+    "Force Field Method"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated",
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "is a pretrained foundation model for materials simulation. It learns atomistic energies and forces from large-scale materials data and can be used for structure relaxation, molecular dynamics, and materials property pred",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Foundation Model"
+   ]
+  },
+  {
+   "id": "4b53c1e215b6",
+   "name": "SevenNet",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated",
+    "Force Field Method"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated",
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "is an E(3)-equivariant graph neural network potential designed for accurate and efficient molecular-dynamics simulations of materials. It provides pretrained universal potentials and supports distributed training and inf",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "E(3) Equivariant",
+    "Universal Potential",
+    "Neural Architecture"
+   ]
+  },
+  {
+   "id": "20613c35da21",
+   "name": "MACE",
+   "category": "Recently updated",
+   "categories": [
+    "Recently updated",
+    "Force Field Method"
+   ],
+   "subsection": "Recently Added or Updated",
+   "sections": [
+    "Recently Added or Updated",
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "is an equivariant message-passing architecture for atomistic potentials. Its higher-order body correlations support accurate energy, force, stress, and property prediction while remaining efficient enough for molecular d",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "E(3) Equivariant"
+   ]
+  },
+  {
+   "id": "bbd19698a68c",
+   "name": "DeePKS, DeePHF",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "200625cde4d3",
+   "name": "NeuralXC",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Neural Architecture"
+   ]
+  },
+  {
+   "id": "03746541ab7f",
+   "name": "MOB-ML",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "c9c1f86f259f",
+   "name": "DM21",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "a466219d3d2c",
+   "name": "NN-GGA, NN-NRA, NN-meta-GGA, NN-LSDA",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "105e8d2138e2",
+   "name": "FemiNet",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "86c1c5ac8e6e",
+   "name": "PauliNet",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "0fc4d27fd93b",
+   "name": "DeePErwin",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "a7660c44fbad",
+   "name": "Jax-DFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "f49ac84e6d03",
+   "name": "sns-mp2",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "fdc54154d770",
+   "name": "DeepH-pack",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "860f74baf010",
+   "name": "DeepH-E3",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "f292ceedf55b",
+   "name": "kdft",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "653ba518b685",
+   "name": "ML-DFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "9b664c4e3f14",
+   "name": "D4FT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "1f11e96046bb",
+   "name": "SchOrb",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "c41c808f206a",
+   "name": "CiderPress",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "daacbc2b40c2",
+   "name": "ML-RPA",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "b8243a288a07",
+   "name": "\u0394OF-MLFF",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "c03980068e4b",
+   "name": "PairNet",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "7e9004e59a10",
+   "name": "SPAHM(a,b)",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "08c8baae01aa",
+   "name": "GradDFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "62859a8679fe",
+   "name": "lapnet",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "d4460997fc8b",
+   "name": "M-OFDFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "c5202edf96eb",
+   "name": "ACE-Kohn-Sham DM",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "4319eb4e9c5f",
+   "name": "ANN for Schrodinger",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "734fbbc90475",
+   "name": "equivariant_electron_density",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "E(3) Equivariant"
+   ]
+  },
+  {
+   "id": "9d03a4f485d5",
+   "name": "DeePDFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "464411275c66",
+   "name": "DFA_recommeder",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "1495e1889c0c",
+   "name": "EG-XC",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "bd2266f3787a",
+   "name": "scdp",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "718a4f535ac9",
+   "name": "physics-informed-DFT",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "cec21c09b7c5",
+   "name": "SchrodingerNet",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "03606cbc5552",
+   "name": "qmlearn",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "bbd10b495f3e",
+   "name": "Multi-task-electronic",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "7212aa3f0151",
+   "name": "aPBE0",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "1bbc4eb075c6",
+   "name": "Skala",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "feb13de136bc",
+   "name": "DeePQMC",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Quantum Monte Carlo",
+   "sections": [
+    "Quantum Monte Carlo"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Quantum Monte Carlo atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "QMC / Sampling"
+   ]
+  },
+  {
+   "id": "23f92a758e14",
+   "name": "oneqmc",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Quantum Monte Carlo",
+   "sections": [
+    "Quantum Monte Carlo"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Quantum Monte Carlo atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "QMC / Sampling"
+   ]
+  },
+  {
+   "id": "1dd028119fe7",
+   "name": "DeepGreen",
+   "category": "Quantum Chemistry Method",
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
+   "subsection": "Green Function",
+   "sections": [
+    "Green Function"
+   ],
+   "engine": "quantum_dft",
+   "focus": "Sovereign Green Function atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
+   "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
+   "tags": [
+    "Green Function"
+   ]
+  },
+  {
+   "id": "263898bd3f1a",
+   "name": "wigner_kernel",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Kernel Methods",
+   "sections": [
+    "Kernel Methods"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Kernel Methods atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Kernel Methods"
+   ]
+  },
+  {
+   "id": "2f450afd9d96",
+   "name": "sGDML",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Kernel Methods",
+   "sections": [
+    "Kernel Methods"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Kernel Methods atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Kernel Methods"
+   ]
+  },
+  {
+   "id": "8138801ccdc0",
+   "name": "DeePMD",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "54d5dbf0124e",
+   "name": "GAP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "283ab224f694",
+   "name": "QUIP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "52210067c99f",
+   "name": "EANN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "921adb357434",
+   "name": "REANN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "dd689ca50381",
+   "name": "FIREANN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "d6e4c8ba6312",
+   "name": "SCFNN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "a6981f8b98be",
+   "name": "Torch-ANI",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "bbdbe8c6846d",
+   "name": "PESPIP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "527aa9f43153",
+   "name": "RuNNer",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "6dc3e93273dd",
+   "name": "aenet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "4aefb77103d1",
+   "name": "aevmod",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "6341cf7db969",
+   "name": "TensorMol",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "18fbbeb0888c",
+   "name": "PairNet-OPs/PairFE-Net",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Not based on Graph Models",
+   "sections": [
+    "Not based on Graph Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Not based on Graph Models"
+   ]
+  },
+  {
+   "id": "c46b093bccc2",
+   "name": "Nequip",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "e06d293487b2",
+   "name": "E3NN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "27e988bfdcce",
+   "name": "XequiNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "53515aeeff94",
+   "name": "SchNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "d7c3e897b657",
+   "name": "SchNetPack",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "bcaf09652d38",
+   "name": "G-SchNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "46c6838f10c9",
+   "name": "PhysNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "9824fec703a3",
+   "name": "DimeNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "38d93349eb34",
+   "name": "GemNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "cf475b4c5361",
+   "name": "DeePMoleNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "376d2cbb320a",
+   "name": "AirNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "2db8679a7001",
+   "name": "TorchMD-Net",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "ceb37d9d6df1",
+   "name": "charge_transfer_nnp",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "4cb36390efc0",
+   "name": "ForceNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "ebbde58a4bbe",
+   "name": "DIG",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "e4262018a17a",
+   "name": "scn",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "557d461c2842",
+   "name": "spinconv",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "862b99781a35",
+   "name": "VisNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "67dfa0bcc4f8",
+   "name": "alignn",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "1f7b6fde3b41",
+   "name": "So3krates",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "0b5be2435ea6",
+   "name": "spice-model-five-net",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "cef2e28b43f0",
+   "name": "sake",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "4f390e4146f2",
+   "name": "eqgat",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "bc1880979de0",
+   "name": "GNN-LF",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "ba835302f859",
+   "name": "Cormorant",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "1e015699b6bc",
+   "name": "LieConv",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "8a118a9932fa",
+   "name": "torchmd-net/ET",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "c13db9fa6332",
+   "name": "torchmd-net/TensorNet+0.1S",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "08167b6ad10c",
+   "name": "equiformer",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "47ae95f09a20",
+   "name": "VisNet-LSRM",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "6ea3543f422c",
+   "name": "AP-net",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "163602e404ac",
+   "name": "Unimol+",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "c336ac98b283",
+   "name": "ColfNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "459cf4a73fc2",
+   "name": "LeftNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "e68b0bb74240",
+   "name": "SO3krates with transformer",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "cca6b54fab9c",
+   "name": "LEIGNN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "ba741b8198d1",
+   "name": "Multi-fidelity GNNs",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "cdc61f4387c1",
+   "name": "GPIP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "2304bb8929ae",
+   "name": "ictp",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "91a0f99d4299",
+   "name": "CHGNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "4d4e8ddb053d",
+   "name": "GPTFF",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "3b92fd41b4c2",
+   "name": "cace",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Graph Domain Models",
+   "sections": [
+    "Graph Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Graph Domain Models"
+   ]
+  },
+  {
+   "id": "f7c0d591eb5e",
+   "name": "SpookyNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Transformer Domain Models",
+   "sections": [
+    "Transformer Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Transformer Domain Models"
+   ]
+  },
+  {
+   "id": "34a389d790fc",
+   "name": "trip",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Transformer Domain Models",
+   "sections": [
+    "Transformer Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Transformer Domain Models"
+   ]
+  },
+  {
+   "id": "2ca8ba7f9a0b",
+   "name": "e3x",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Transformer Domain Models",
+   "sections": [
+    "Transformer Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Transformer Domain Models"
+   ]
+  },
+  {
+   "id": "509090047327",
+   "name": "EScAIP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Transformer Domain Models",
+   "sections": [
+    "Transformer Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Transformer Domain Models"
+   ]
+  },
+  {
+   "id": "4503f955cdfa",
+   "name": "graph-free-transformer",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Transformer Domain Models",
+   "sections": [
+    "Transformer Domain Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Transformer Domain Models"
+   ]
+  },
+  {
+   "id": "4e2bc035c007",
+   "name": "egret",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential"
+   ]
+  },
+  {
+   "id": "ae9d8e10138c",
+   "name": "eSEN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential"
+   ]
+  },
+  {
+   "id": "a5799e20c4a1",
+   "name": "AIMNET",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential"
+   ]
+  },
+  {
+   "id": "79745af25716",
+   "name": "AIMNet2",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential"
+   ]
+  },
+  {
+   "id": "e89b1f7e28a3",
+   "name": "MACE-OFF23",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Universal Potential"
+   ]
+  },
+  {
+   "id": "3ebcd871bca9",
+   "name": "PAMNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "183384e35e95",
+   "name": "grappa",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "7fc4ec23f72c",
+   "name": "espaloma",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "8b2f64af61af",
+   "name": "FeNNol",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "5a2678246f3d",
+   "name": "ByteFF",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "c17f0f75f7b8",
+   "name": "GB-FFs",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "8ad4f0181357",
+   "name": "ARROW-NN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "515d17cdb979",
+   "name": "AMOEBA+NN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "add1743eae5b",
+   "name": "bamboo",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "ecd78bdd4681",
+   "name": "ResFF",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Empirical Force Fields",
+   "sections": [
+    "Empirical Force Fields"
+   ],
+   "engine": "force_fields",
+   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
+   "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
+   "tags": [
+    "Empirical Force Fields"
+   ]
+  },
+  {
+   "id": "bf3426450d89",
+   "name": "rascaline",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "57bee2dbc79a",
+   "name": "AIRS",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "589da639acf4",
+   "name": "phast",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "16e78e6c4c5f",
+   "name": "mdgrad",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "1e8e38c6d768",
+   "name": "NerualForceFild",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "683b7607ab62",
+   "name": "NNPOps",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "99daae72d5cf",
+   "name": "jax-md",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "fb22de414781",
+   "name": "AQML",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "eb26b51fca2d",
+   "name": "MDsim",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "46855b390631",
+   "name": "AMP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "a5cf22b26dcb",
+   "name": "HIPPYNN",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "7797993a4b23",
+   "name": "flare",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "7f390bd881c3",
+   "name": "nnp-pre-training",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "226010f647ef",
+   "name": "mlp-train",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "439809a90e04",
+   "name": "NNP-MM",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method",
+    "QM/MM Model"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials",
+    "Core"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "37d8f65924eb",
+   "name": "GAMD",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "d751014adf15",
+   "name": "PFP",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "028d49e8c5f7",
+   "name": "TeaNet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "3d6f8717e8dd",
+   "name": "n2p2",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "04b995e0f773",
+   "name": "charge3net",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "b4d89d4ef383",
+   "name": "jax-nb",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "afa0d71dc810",
+   "name": "AlF_dimer",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "028508f80d94",
+   "name": "Schrodinger-ANI",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "46aa950c9501",
+   "name": "q-AQUA,q-AQUA-pol",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "15b4361bfebf",
+   "name": "gimlet",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method"
+   ],
+   "subsection": "Tools & Potentials",
+   "sections": [
+    "Tools & Potentials"
+   ],
+   "engine": "catalysis_kinetics",
+   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
+   "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
+   "tags": [
+    "Tools & Potentials"
+   ]
+  },
+  {
+   "id": "c152da5325c2",
+   "name": "DeePaTB",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "1e3460e2accb",
+   "name": "OrbNet; OrbNet Denali",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "ae8e05d0eac7",
+   "name": "OrbNet-Equi",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "7946b90c576d",
+   "name": "OrbNet-Spin,OrbitAll",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "3dac75464e47",
+   "name": "EHM-ML",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "92fe51302150",
+   "name": "DFTBML",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "DFT / XC"
+   ]
+  },
+  {
+   "id": "99b2c9064811",
+   "name": "NN-xTB",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "With SQM Feature",
+   "sections": [
+    "With SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "With SQM Feature"
+   ]
+  },
+  {
+   "id": "cccdd62a8e17",
+   "name": "AIQM1, AIQM2",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "6b40c9a08f86",
+   "name": "BpopNN",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "692d62ca4399",
+   "name": "Delfta",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "0ed7caa0568b",
+   "name": "PYSEQM",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "65ea9c560500",
+   "name": "PM6-ML",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "51c118aca6ca",
+   "name": "XpaiNN@xTB",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "c264b3b6e0d6",
+   "name": "hotpp",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "1a59b00cd773",
+   "name": "LiTEN, LiTEN-FF",
+   "category": "Semi-Empirical Quantum Mechanical Method",
+   "categories": [
+    "Semi-Empirical Quantum Mechanical Method"
+   ],
+   "subsection": "Without SQM Feature",
+   "sections": [
+    "Without SQM Feature"
+   ],
+   "engine": "sqm_vibronic",
+   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
+   "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
+   "tags": [
+    "Without SQM Feature"
+   ]
+  },
+  {
+   "id": "b4d30faeb1b2",
+   "name": "cgnet",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "259672aa2e7c",
+   "name": "SchNet-CG",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "b4895b71c181",
+   "name": "CG-SchNET",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "b99be019a21a",
+   "name": "torchmd-protein-thermodynamics",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "0bd8f584e109",
+   "name": "torchmd-exp",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "c30d8df6e65f",
+   "name": "AICG",
+   "category": "Coarse-Grained Method",
+   "categories": [
+    "Coarse-Grained Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "coarse_grained",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
+   "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "dfa3d129d7e2",
+   "name": "VES-NN",
+   "category": "Enhanced Sampling Method",
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "enhanced_sampling",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
+   "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "e04562ee92a1",
+   "name": "Accelerated_sampling_with_autoencoder",
+   "category": "Enhanced Sampling Method",
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "enhanced_sampling",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
+   "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "785191bdfc49",
+   "name": "Enhanced Sampling with Machine Learning: A Review",
+   "category": "Enhanced Sampling Method",
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "enhanced_sampling",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
+   "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "56912ebe941b",
+   "name": "mlcolvar",
+   "category": "Enhanced Sampling Method",
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "enhanced_sampling",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
+   "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "5b565b29d51f",
+   "name": "DeeP-HP",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "2dbed23244d4",
+   "name": "PairF-Net",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "aa580156f36e",
+   "name": "embedding",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "fc17787a3efb",
+   "name": "field_schnet",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "e648a7b19f0f",
+   "name": "FieldMACE",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "0e27b9f56926",
+   "name": "ML/MM",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  },
+  {
+   "id": "00bebbd42843",
+   "name": "emle",
+   "category": "QM/MM Model",
+   "categories": [
+    "QM/MM Model"
+   ],
+   "subsection": "Core",
+   "sections": [
+    "Core"
+   ],
+   "engine": "qmmm_bio",
+   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
+   "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
+   "tags": [
+    "Core"
+   ]
+  }
+ ]
+}

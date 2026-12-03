@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Atomistic Quantum Lab"
+message: "If you use this software or benchmark suite, cite this repository."
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/tun539/Atomistic-Quantum-Lab"
+url: "https://tun539.github.io/Atomistic-Quantum-Lab/"
+authors:
+  - alias: tun539
+    name: "tun539"
+keywords:
+  - computational-chemistry
+  - quantum-dynamics
+  - atomistic-machine-learning
+  - webgl2-3d
+  - qm-mm
+  - enhanced-sampling
+  - mcp-server

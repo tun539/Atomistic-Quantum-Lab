@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomistic Quantum Lab — 186 Sovereign Method Blueprints</title>
+  <meta name="description" content="Searchable 186-method architecture catalog mapping legacy atomistic limitations to sovereign quantum, force-field, vibronic, CG, sampling, QM/MM, and catalytic solvers.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header id="aql-topbar"></header>
+
+  <main class="aql-main">
+    <section class="page-header">
+      <div class="page-header-copy">
+        <h1>186 Sovereign Method Blueprints &amp; Architecture Matrix</h1>
+        <p>Filter across all 7 categories, 13 subsections, 7 sovereign simulation engines, and 19 technical capability tags. Every blueprint launches directly inside the interactive WebGL2 workbench with zero external links.</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip">Visible: <strong id="methods-count">0 / 186</strong></span>
+        <span class="meta-chip">Compare Selection: <strong id="shortlist-count">0 / 4</strong></span>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filter method blueprints">
+      <div class="field">
+        <label for="filter-search">Search name, focus, or upgrade</label>
+        <input id="filter-search" class="input" type="search" placeholder="e.g. MACE, DeePKS, QM/MM, Lindblad...">
+      </div>
+      <div class="field">
+        <label for="filter-category">Category (7)</label>
+        <select id="filter-category" class="select">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-subsection">Subsection</label>
+        <select id="filter-subsection" class="select">
+          <option value="">All Subsections</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-engine">Sovereign Engine (7)</label>
+        <select id="filter-engine" class="select">
+          <option value="">All Engines</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-tag">Capability Tag</label>
+        <select id="filter-tag" class="select">
+          <option value="">All Tags</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="filter-reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel" id="compare-panel" style="margin-bottom:18px;">
+      <div class="panel-head">
+        <h2>Side-by-Side Architecture Comparison (2 to 4 Methods)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-export-json">Export Shortlist JSON</button>
+          <button type="button" class="btn btn-sm" id="btn-export-bib">Export BibTeX</button>
+          <button type="button" class="btn btn-sm" id="btn-clear-compare">Clear Compare</button>
+        </div>
+      </div>
+      <div id="compare-body" class="panel-note">Select 2 to 4 blueprints using the Compare checkbox on any card below to inspect legacy gaps and sovereign upgrades side by side.</div>
+    </section>
+
+    <section id="blueprint-grid" class="blueprint-grid" aria-live="polite"></section>
+  </main>
+
+  <footer id="aql-footer"></footer>
+
+  <script id="aql-bundle-data" type="application/json">{"repo":{"slug":"tun539/Atomistic-Quantum-Lab","url":"https://github.com/tun539/Atomistic-Quantum-Lab","liveUrl":"https://tun539.github.io/Atomistic-Quantum-Lab/","revision":"dev","builtAt":""},"engines":{},"pillars":[],"blueprints":{"total":0,"taxonomy":{},"index":{},"records":[]},"structures":{},"prd":{"oracles":[]}}</script>
+  <script>
+    try {
+      window.__AQL_BUNDLE__ = JSON.parse(document.getElementById("aql-bundle-data").textContent);
+    } catch (_e) {
+      window.__AQL_BUNDLE__ = {};
+    }
+  </script>
+  <script src="studio_core.js"></script>
+  <script src="methods.js"></script>
+</body>
+</html>

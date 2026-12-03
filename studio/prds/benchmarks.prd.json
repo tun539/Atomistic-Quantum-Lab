@@ -1,0 +1,104 @@
+{
+  "schema": "aql-prd/1",
+  "title": "Atomistic Quantum Lab 7-Oracle Scientific Verification Matrix",
+  "repo": "tun539/Atomistic-Quantum-Lab",
+  "description": "Independent third-party scientific oracles and SE(3) equivariance invariants gating every pull request and studio build.",
+  "oracles": [
+    {
+      "id": "oracle-ase",
+      "oracle": "ASE",
+      "pillar": "2. Force Fields & Active Learning",
+      "engine": "force_fields",
+      "script": "evidence/verify_forces_ase.py",
+      "reference_system": "Cu FCC 3x3x3 strained supercell + vacancy",
+      "invariant": "Analytical force vector parity vs central finite difference dE/dr; acoustic sum rule sum(F_i) = 0",
+      "tolerance": "|F_analytic - F_FD| < 1.0e-5 eV/A",
+      "command": "python evidence/verify_forces_ase.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-pyscf",
+      "oracle": "PySCF",
+      "pillar": "1. Quantum Chemistry & Neural-XC",
+      "engine": "quantum_dft",
+      "script": "evidence/verify_electronic_pyscf.py",
+      "reference_system": "H2 STO-3G dissociation (0.50 .. 3.20 A)",
+      "invariant": "RHF vs exact FCI correlation energy gap and Coulomb cusp boundary conditions",
+      "tolerance": "|E_FCI - E_ref| < 5.0e-5 Ha",
+      "command": "python evidence/verify_electronic_pyscf.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-qutip",
+      "oracle": "QuTiP",
+      "pillar": "3. SQM & Non-Adiabatic Vibronic Dynamics",
+      "engine": "sqm_vibronic",
+      "script": "evidence/verify_vibronic_qutip.py",
+      "reference_system": "2-state coupled conical intersection + Lindblad bath + SMM Zeeman",
+      "invariant": "Density matrix trace conservation Tr(rho)=1, positivity, and Fock cutoff N_vib convergence",
+      "tolerance": "|Tr(rho) - 1| < 1.0e-9; population parity < 1.0e-4",
+      "command": "python evidence/verify_vibronic_qutip.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-pymatgen",
+      "oracle": "pymatgen",
+      "pillar": "2 & 7. Crystal Symmetry & Slab Catalysis",
+      "engine": "catalysis_kinetics",
+      "script": "evidence/verify_crystal_pymatgen.py",
+      "reference_system": "FCC Pt(111) & Cu(111) periodic slabs + coordination shells",
+      "invariant": "Spacegroup number preservation, minimum periodic image distance, and surface site symmetry",
+      "tolerance": "Exact coordination number match & periodic d_min > 2.2 A",
+      "command": "python evidence/verify_crystal_pymatgen.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-rdkit",
+      "oracle": "RDKit",
+      "pillar": "4 & 7. Coarse-Grained & Catalytic Adsorbates",
+      "engine": "coarse_grained",
+      "script": "evidence/verify_molecules_rdkit.py",
+      "reference_system": "Dialanine, CO/CHO* intermediates & small organic valence graphs",
+      "invariant": "Sanitized valence conservation, ETKDG 3D bond geometry bounds, and steric clash exclusion",
+      "tolerance": "0 sanitization failures & interatomic d_min > 0.85 A",
+      "command": "python evidence/verify_molecules_rdkit.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-biopython",
+      "oracle": "Biopython",
+      "pillar": "6. Protein-Ligand QM/MM & Structural Biology",
+      "engine": "qmmm_bio",
+      "script": "evidence/verify_structure_biopython.py",
+      "reference_system": "Experimental 1MBO Oxymyoglobin Fe-Heme-O2 & 1UBQ Ubiquitin",
+      "invariant": "Fe-NE2(HIS93) & Fe-O1 bond distances, Ca contact map parity, and QM/MM shell membership",
+      "tolerance": "|d_Fe_O1 - d_exp| < 0.02 A & exact residue counts (153 / 76)",
+      "command": "python evidence/verify_structure_biopython.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-pybamm",
+      "oracle": "PyBaMM",
+      "pillar": "6. Continuum-Atomistic Electrochemistry Parity",
+      "engine": "qmmm_bio",
+      "script": "evidence/verify_electrochem_pybamm.py",
+      "reference_system": "Chen2020 Li-ion Single Particle Model (SPM) vs Doyle-Fuller-Newman (DFN)",
+      "invariant": "Terminal voltage discharge monotonicity, lithium mass conservation, and C-rate polarization gap",
+      "tolerance": "Capacity conservation < 0.5%; SPM-DFN parity RMSE < 35 mV at 1C",
+      "command": "python evidence/verify_electrochem_pybamm.py",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-se3-equivariance",
+      "oracle": "Equivariant Rotation Check",
+      "pillar": "All 7 Sovereign Engines",
+      "engine": "enhanced_sampling",
+      "script": "tests/test_equivariance.py",
+      "reference_system": "Random SO(3) Haar rotation R on atomic coordinates and force/dipole vectors",
+      "invariant": "Scalar energy invariance E(Rx)=E(x) and vector equivariance F(Rx)=R F(x) + Langevin BAOAB stability",
+      "tolerance": "|E(Rx) - E(x)| < 1.0e-12; ||F(Rx) - R F(x)|| < 1.0e-10",
+      "command": "pytest tests/test_equivariance.py",
+      "tier": "ci-core"
+    }
+  ]
+}

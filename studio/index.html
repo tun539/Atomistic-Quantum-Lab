@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomistic Quantum Lab — 3D Simulation Studio</title>
+  <meta name="description" content="Hardware-accelerated WebGL2 3D scientific studio uniting 7 sovereign atomistic and quantum simulation engines with 186 method blueprints and 7 CI verification oracles.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header id="aql-topbar"></header>
+
+  <main class="aql-main">
+    <section class="page-header">
+      <div class="page-header-copy">
+        <h1>Sovereign 3D Atomistic &amp; Quantum Simulation Studio</h1>
+        <p>Interactive hardware-accelerated WebGL2 workbench bridging exact quantum chemistry, equivariant force fields, non-adiabatic vibronic dynamics, coarse-grained backmapping, enhanced sampling, polarizable QM/MM, and microkinetic catalysis.</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip">Engines: <strong>7 Sovereign</strong></span>
+        <span class="meta-chip">Catalog: <strong>186 Blueprints</strong></span>
+        <span class="meta-chip">Vault: <strong id="vault-count">0 packets</strong></span>
+        <span id="active-method-chip" class="meta-chip" hidden>Method: <strong id="active-method-name">—</strong></span>
+      </div>
+    </section>
+
+    <div id="tour-banner" class="tour-banner" role="region" aria-label="Guided tour">
+      <div>
+        <strong id="tour-step-title">Guided Tour (Step 1 / 7)</strong> —
+        <span id="tour-step-desc">Inspecting real-time 3D physics and scientific verification parity.</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="tour-next-btn">Next Engine</button>
+        <button type="button" class="btn btn-sm btn-primary" id="tour-finish-btn">Save &amp; Finish</button>
+        <button type="button" class="btn btn-sm" id="tour-stop-btn">Close</button>
+      </div>
+    </div>
+
+    <nav id="engine-rail" class="engine-rail" aria-label="Sovereign simulation engines"></nav>
+
+    <section class="workbench">
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="engine-title">Quantum Chemistry, Neural-XC &amp; VQE Parity</h2>
+              <p id="engine-subtitle" class="panel-note" style="margin:4px 0 0;">Live 3D geometry and interactive observable diagnostics.</p>
+            </div>
+            <span id="engine-verifier-badge" class="status-pill">Oracle Verified</span>
+          </div>
+
+          <div class="viewport-shell">
+            <canvas id="scene3d" class="viewport-canvas" aria-label="Interactive 3D molecular and potential energy viewport"></canvas>
+            <div class="viewport-hud-top">
+              <div class="viewport-badge">
+                <strong id="vp-mode-label">Initializing 3D…</strong>
+                <span class="mono" id="vp-tri-label">0 tris</span>
+              </div>
+              <div class="viewport-controls">
+                <button type="button" class="vp-btn" id="vp-spin-btn" aria-pressed="true">Auto-Spin</button>
+                <button type="button" class="vp-btn" id="vp-wire-btn" aria-pressed="false">Wireframe</button>
+                <button type="button" class="vp-btn" id="vp-reset-btn">Reset Camera</button>
+              </div>
+            </div>
+            <div class="viewport-hud-bottom">
+              <div class="pick-readout" id="vp-pick-readout">Drag to orbit · Scroll to zoom · Hover or click atoms to inspect</div>
+            </div>
+          </div>
+
+          <div id="kpi-strip" class="kpi-strip"></div>
+
+          <div class="comparison-ledger">
+            <div class="ledger-col ledger-col-gap">
+              <div class="ledger-title">Legacy Isolated Method Limitation</div>
+              <p id="engine-legacy-gap">—</p>
+            </div>
+            <div class="ledger-col ledger-col-upgrade">
+              <div class="ledger-title">Atomistic Quantum Lab Sovereign Upgrade</div>
+              <p id="engine-sovereign-upgrade">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Interactive Physics Parameters</h3>
+            <button type="button" class="btn btn-sm" id="btn-reset-params">Defaults</button>
+          </div>
+          <div id="param-list" class="param-list"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);">
+            <button type="button" class="btn btn-primary" id="btn-save-evidence">Save SHA-256 Evidence</button>
+            <button type="button" class="btn" id="btn-import-json">Import Colab JSON</button>
+            <a class="btn" id="btn-open-methods" href="methods.html">Related Blueprints</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 id="chart-primary-title">Primary Physical Observable</h3>
+          </div>
+          <div id="chart-primary" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 id="chart-secondary-title">Parity &amp; Error Diagnostics</h3>
+          </div>
+          <div id="chart-secondary" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="json-import-modal" class="aql-modal-backdrop" role="dialog" aria-modal="true" aria-label="Import external simulation JSON">
+    <div class="aql-modal">
+      <div class="aql-modal-head">
+        <strong>Import Colab / External Trajectory JSON</strong>
+        <button type="button" class="btn btn-sm" id="json-modal-close">Close</button>
+      </div>
+      <div class="aql-modal-body">
+        <p class="panel-note">Paste JSON containing optional <span class="mono">engine</span>, <span class="mono">params</span>, or <span class="mono">series</span> overrides (e.g. exported from a notebook run) to overlay onto the active workbench and seal as an evidence packet.</p>
+        <textarea id="json-import-text" class="textarea" aria-label="Colab JSON payload">{"engine":"quantum_dft","params":{"r_ang":1.42,"xc_mix":0.55,"cusp_b":0.65},"note":"Colab PySCF benchmark cross-check"}</textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="json-apply-btn">Apply &amp; Render</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="aql-footer"></footer>
+
+  <script id="aql-bundle-data" type="application/json">{"repo":{"slug":"tun539/Atomistic-Quantum-Lab","url":"https://github.com/tun539/Atomistic-Quantum-Lab","liveUrl":"https://tun539.github.io/Atomistic-Quantum-Lab/","revision":"dev","builtAt":""},"engines":{},"pillars":[],"blueprints":{"total":0,"taxonomy":{},"index":{},"records":[]},"structures":{},"prd":{"oracles":[]}}</script>
+  <script>
+    try {
+      window.__AQL_BUNDLE__ = JSON.parse(document.getElementById("aql-bundle-data").textContent);
+    } catch (_e) {
+      window.__AQL_BUNDLE__ = {};
+    }
+  </script>
+  <script src="studio_core.js"></script>
+  <script src="mol3d_webgl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

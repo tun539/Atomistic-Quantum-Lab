@@ -1,0 +1,21 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Atomistic Quantum Lab",
+  "version": "1.0.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/tun539/Atomistic-Quantum-Lab",
+  "url": "https://tun539.github.io/Atomistic-Quantum-Lab/",
+  "programmingLanguage": ["Python", "JavaScript", "GLSL", "HTML", "CSS"],
+  "applicationCategory": "Computational Chemistry & Quantum Physics",
+  "author": [{ "@type": "Person", "name": "tun539" }],
+  "keywords": [
+    "Atomistic ML",
+    "Neural Wavefunction",
+    "Equivariant Force Fields",
+    "Mixed-Qudit-Boson Dynamics",
+    "Well-Tempered Metadynamics",
+    "Polarizable QM/MM",
+    "WebGL2 3D Molecular Studio"
+  ]
+}

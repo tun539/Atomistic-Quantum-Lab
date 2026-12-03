@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomistic Quantum Lab — 7-Oracle Evidence &amp; SHA-256 Vault</title>
+  <meta name="description" content="Scientific CI verification oracle matrix, deterministic AI Copilot workflow recommender, tamper-evident SHA-256 evidence vault, and offline research artifacts.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header id="aql-topbar"></header>
+
+  <main class="aql-main">
+    <section class="page-header">
+      <div class="page-header-copy">
+        <h1>7-Oracle Verification Matrix, Benchmarks &amp; SHA-256 Vault</h1>
+        <p>Every simulation pillar in Atomistic Quantum Lab is gated by independent physics verifiers (<span class="mono">ASE</span>, <span class="mono">PySCF</span>, <span class="mono">QuTiP</span>, <span class="mono">pymatgen</span>, <span class="mono">RDKit</span>, <span class="mono">Biopython</span>, <span class="mono">PyBaMM</span>) plus SE(3) rotation equivariance checks and tamper-evident SHA-256 session packets.</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip">CI Oracles: <strong id="oracle-count">8</strong></span>
+        <span class="meta-chip">Vault Packets: <strong id="ev-vault-count">0</strong></span>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-bottom:18px;">
+      <div class="panel-head">
+        <h2>Declarative Scientific Verification Matrix (<span class="mono">benchmarks.prd.json</span>)</h2>
+        <span class="status-pill">All CI Gates Active</span>
+      </div>
+      <div class="table-wrap">
+        <table class="aql-table">
+          <thead>
+            <tr>
+              <th>Oracle</th>
+              <th>Sovereign Pillar</th>
+              <th>Reference System</th>
+              <th>Physical Invariant</th>
+              <th>Tolerance</th>
+              <th>Verification Command</th>
+              <th>Studio</th>
+            </tr>
+          </thead>
+          <tbody id="oracle-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="workbench">
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Deterministic AI Copilot Workflow Recommender</h2>
+          </div>
+          <p class="panel-note">Select your physical system, compute budget, and optional keywords to match sovereign engines and blueprint architectures without LLM hallucinations.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
+            <div class="field">
+              <label for="copilot-system">Target Physical System</label>
+              <select id="copilot-system" class="select">
+                <option value="molecule_qc">Small Molecule Electronic Structure / Dissociation</option>
+                <option value="crystal_mlip">Periodic Crystal / Strained Alloy + Defect MD</option>
+                <option value="vibronic_sq">Photoinduced Excited State / SMM Spin Dynamics</option>
+                <option value="protein_cg">Protein Backbone Folding &amp; Coarse-Graining</option>
+                <option value="rare_event">Slow Barrier Crossing / Free-Energy Landscape</option>
+                <option value="enzyme_qmmm">Metalloprotein QM/MM &amp; Li-Ion Electrochemistry</option>
+                <option value="surface_cat">Heterogeneous Catalysis &amp; Sabatier Kinetics</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="copilot-budget">Compute &amp; Labeling Budget</label>
+              <select id="copilot-budget" class="select">
+                <option value="browser_instant">Browser Instant (&lt;16 ms interactive)</option>
+                <option value="active_dft">Active-Learning Reduced DFT (5-10x fewer calls)</option>
+                <option value="ci_oracle">Full CI Oracle Verification (ASE / PySCF / QuTiP)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="copilot-keywords">Keywords (optional, e.g. equivariant, heme, Lindblad, MACE)</label>
+            <input id="copilot-keywords" class="input" type="search" placeholder="Filter recommended blueprints by keyword...">
+          </div>
+          <div id="copilot-output" class="panel" style="background:var(--surface-soft);"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>SHA-256 Tamper-Evident Evidence Vault</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-new-audit">Seal Current Audit</button>
+              <button type="button" class="btn btn-sm" id="btn-dl-audit-json">Download JSON</button>
+              <button type="button" class="btn btn-sm" id="btn-dl-audit-md">Download Markdown</button>
+              <button type="button" class="btn btn-sm" id="btn-clear-vault">Clear</button>
+            </div>
+          </div>
+          <div id="vault-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Offline Studio &amp; Machine-Readable Endpoints</h3>
+          </div>
+          <p class="panel-note">Self-contained static exports generated at build time for offline air-gapped verification, academic citation, and agent discovery.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn btn-sm btn-cobalt" href="atomistic-quantum-lab-offline.zip">Download Offline Studio ZIP</a>
+            <a class="btn btn-sm" href="llms.txt">llms.txt</a>
+            <a class="btn btn-sm" href="llms-full.txt">llms-full.txt</a>
+            <a class="btn btn-sm" href="catalog.json">catalog.json</a>
+            <a class="btn btn-sm" href="catalog.csv">catalog.csv</a>
+            <a class="btn btn-sm" href="catalog.bib">catalog.bib</a>
+            <a class="btn btn-sm" href="build-info.json">build-info.json</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="aql-footer"></footer>
+
+  <script id="aql-bundle-data" type="application/json">{"repo":{"slug":"tun539/Atomistic-Quantum-Lab","url":"https://github.com/tun539/Atomistic-Quantum-Lab","liveUrl":"https://tun539.github.io/Atomistic-Quantum-Lab/","revision":"dev","builtAt":""},"engines":{},"pillars":[],"blueprints":{"total":0,"taxonomy":{},"index":{},"records":[]},"structures":{},"prd":{"oracles":[]}}</script>
+  <script>
+    try {
+      window.__AQL_BUNDLE__ = JSON.parse(document.getElementById("aql-bundle-data").textContent);
+    } catch (_e) {
+      window.__AQL_BUNDLE__ = {};
+    }
+  </script>
+  <script src="studio_core.js"></script>
+  <script src="evidence_page.js"></script>
+</body>
+</html>

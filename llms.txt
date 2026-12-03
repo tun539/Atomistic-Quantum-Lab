@@ -1,0 +1,11 @@
+# Atomistic Quantum Lab
+> Sovereign browser-native WebGL2 3D & computational chemistry platform by tun539: 7 unified physics/ML engines covering 186 method blueprints, real experimental PDB 3D QM/MM (1MBO Fe-Heme-O2, 1UBQ), 7 scientific CI oracles, and native MCP + CLI agent server.
+
+- Live Studio: https://tun539.github.io/Atomistic-Quantum-Lab/
+- 3D Structure & QM/MM Lab: https://tun539.github.io/Atomistic-Quantum-Lab/structure.html
+- 186 Sovereign Method Blueprints: https://tun539.github.io/Atomistic-Quantum-Lab/methods.html
+- 7-Oracle CI & SHA-256 Evidence: https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html
+- Source Repository: https://github.com/tun539/Atomistic-Quantum-Lab
+- Structured Exports: `catalog.json`, `catalog.csv`, `catalog.bib`, `llms-full.txt`
+- Agent Server & CLI: `aql-mcp` (`repo_map`, `engines`, `run_engine`, `search_blueprints`, `recommend_workflow`, `audit_suite`), `aql run <engine> --agent`
+- Scientific Oracles Verified in CI: ASE, PySCF, QuTiP, pymatgen, RDKit, Biopython, PyBaMM

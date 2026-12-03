@@ -1,0 +1,10 @@
+{
+  "ignorePatterns": [
+    { "pattern": "^https://img\\.shields\\.io" },
+    { "pattern": "^https://colab\\.research\\.google\\.com" },
+    { "pattern": "^https://tun539\\.github\\.io/Atomistic-Quantum-Lab" }
+  ],
+  "retryOn429": true,
+  "retryCount": 3,
+  "timeout": "15s"
+}

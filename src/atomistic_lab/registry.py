@@ -1,0 +1,421 @@
+"""Central registry for Atomistic Quantum Lab taxonomy, pillars, and parameter specs."""
+
+from typing import Any, Dict, List, Tuple
+
+VERSION = "1.0.0"
+REPO_SLUG = "tun539/Atomistic-Quantum-Lab"
+REPO_URL = "https://github.com/tun539/Atomistic-Quantum-Lab"
+LIVE_URL = "https://tun539.github.io/Atomistic-Quantum-Lab/"
+
+CATEGORIES: Dict[str, Tuple[str, ...]] = {
+    "Recently updated": ("Recently Added or Updated",),
+    "Quantum Chemistry Method": ("Core", "Quantum Monte Carlo", "Green Function"),
+    "Force Field Method": (
+        "Kernel Methods",
+        "Not based on Graph Models",
+        "Graph Domain Models",
+        "Transformer Domain Models",
+        "Universal Models",
+        "Empirical Force Fields",
+        "Tools & Potentials",
+    ),
+    "Semi-Empirical Quantum Mechanical Method": ("With SQM Feature", "Without SQM Feature"),
+    "Coarse-Grained Method": ("Core",),
+    "Enhanced Sampling Method": ("Core",),
+    "QM/MM Model": ("Core",),
+}
+
+PILLARS: List[Dict[str, Any]] = [
+    {
+        "id": "quantum_dft",
+        "index": 1,
+        "title": "Neural Wavefunction, Differentiable XC-DFT & UCCSD VQE",
+        "short_title": "Quantum & Neural-XC",
+        "category": "Quantum Chemistry Method",
+        "legacy_gap": (
+            "Isolated SCF/VMC loops lack unified fractional-spin diagnostics "
+            "& browser 3D nodal orbital preview"
+        ),
+        "sovereign_upgrade": (
+            "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing "
+            "& 2-qubit UCCSD VQE with live 3D lobes"
+        ),
+        "oracles": ("pyscf",),
+        "scene3d": "orbital",
+        "controls": (
+            {
+                "name": "r_ang",
+                "label": "H2 Bond Length (A)",
+                "type": "float",
+                "default": 1.4,
+                "min": 0.5,
+                "max": 3.0,
+                "step": 0.05,
+            },
+            {
+                "name": "frac_xc",
+                "label": "Fractional-Spin XC Mix",
+                "type": "float",
+                "default": 0.35,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05,
+            },
+            {
+                "name": "vqe_steps",
+                "label": "UCCSD VQE Steps",
+                "type": "int",
+                "default": 20,
+                "min": 2,
+                "max": 60,
+                "step": 1,
+            },
+            {
+                "name": "jastrow_cusp",
+                "label": "Slater-Jastrow Cusp",
+                "type": "float",
+                "default": 0.6,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05,
+            },
+        ),
+    },
+    {
+        "id": "force_fields",
+        "index": 2,
+        "title": "Equivariant SO(3) Force Fields, Active Uncertainty & Phonon MD",
+        "short_title": "Equivariant MLFF",
+        "category": "Force Field Method",
+        "legacy_gap": (
+            "Static RMSE fails on OOD strained lattices without uncertainty quantification "
+            "or Hessian checks"
+        ),
+        "sovereign_upgrade": (
+            "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian "
+            "+ committee uncertainty + D-optimal active selection"
+        ),
+        "oracles": ("ase", "pymatgen"),
+        "scene3d": "crystal",
+        "controls": (
+            {
+                "name": "temp_k",
+                "label": "Temperature (K)",
+                "type": "float",
+                "default": 600.0,
+                "min": 100.0,
+                "max": 1400.0,
+                "step": 25.0,
+            },
+            {
+                "name": "budget",
+                "label": "Active DFT Budget",
+                "type": "int",
+                "default": 12,
+                "min": 4,
+                "max": 32,
+                "step": 1,
+            },
+            {
+                "name": "strain_pct",
+                "label": "Lattice Strain (%)",
+                "type": "float",
+                "default": 0.0,
+                "min": -8.0,
+                "max": 10.0,
+                "step": 0.5,
+            },
+            {
+                "name": "cut_ang",
+                "label": "Cutoff Radius (A)",
+                "type": "float",
+                "default": 5.5,
+                "min": 4.0,
+                "max": 7.0,
+                "step": 0.25,
+            },
+        ),
+    },
+    {
+        "id": "sqm_vibronic",
+        "index": 3,
+        "title": "SCC Tight-Binding & Driven MQB Vibronic + SMM Quantum Dynamics",
+        "short_title": "SQM & Vibronic MQB",
+        "category": "Semi-Empirical Quantum Mechanical Method",
+        "legacy_gap": (
+            "Adiabatic SQM misses excited-state conical intersection branching "
+            "& Lindblad decoherence"
+        ),
+        "sovereign_upgrade": (
+            "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation "
+            "(QuTiP parity <1e-4) + SMM Zeeman spin crossover"
+        ),
+        "oracles": ("qutip",),
+        "scene3d": "vibronic_pes",
+        "controls": (
+            {
+                "name": "coupling",
+                "label": "Vibronic Coupling (fs^-1)",
+                "type": "float",
+                "default": 0.11,
+                "min": 0.01,
+                "max": 0.25,
+                "step": 0.01,
+            },
+            {
+                "name": "dephasing",
+                "label": "Lindblad Dephasing (fs^-1)",
+                "type": "float",
+                "default": 0.018,
+                "min": 0.001,
+                "max": 0.08,
+                "step": 0.002,
+            },
+            {
+                "name": "field_amp",
+                "label": "Laser Drive Amp (fs^-1)",
+                "type": "float",
+                "default": 0.04,
+                "min": 0.0,
+                "max": 0.15,
+                "step": 0.005,
+            },
+            {
+                "name": "j_mev",
+                "label": "Heisenberg J (meV)",
+                "type": "float",
+                "default": -4.5,
+                "min": -10.0,
+                "max": -0.2,
+                "step": 0.1,
+            },
+        ),
+    },
+    {
+        "id": "coarse_grained",
+        "index": 4,
+        "title": "Boltzmann Flow-Matching Coarse-Grained & 1UBQ Backmapper",
+        "short_title": "Coarse-Grained Flow",
+        "category": "Coarse-Grained Method",
+        "legacy_gap": (
+            "Unconstrained CG potentials lose Boltzmann basin populations "
+            "& backbone reconstruction fidelity"
+        ),
+        "sovereign_upgrade": (
+            "Temperature-steerable flow-matching score field over (phi,psi) wells "
+            "synced with all-atom backmapping & 1UBQ contacts"
+        ),
+        "oracles": ("biopython",),
+        "scene3d": "peptide_cg",
+        "controls": (
+            {
+                "name": "temp_k",
+                "label": "Temperature (K)",
+                "type": "float",
+                "default": 310.0,
+                "min": 260.0,
+                "max": 420.0,
+                "step": 5.0,
+            },
+            {
+                "name": "n_beads",
+                "label": "CG Backbone Beads",
+                "type": "int",
+                "default": 18,
+                "min": 8,
+                "max": 76,
+                "step": 2,
+            },
+            {
+                "name": "flow_steps",
+                "label": "Flow-Matching Steps",
+                "type": "int",
+                "default": 16,
+                "min": 4,
+                "max": 40,
+                "step": 2,
+            },
+            {
+                "name": "friction",
+                "label": "Langevin Friction (ps^-1)",
+                "type": "float",
+                "default": 1.5,
+                "min": 0.2,
+                "max": 5.0,
+                "step": 0.1,
+            },
+        ),
+    },
+    {
+        "id": "enhanced_sampling",
+        "index": 5,
+        "title": "Well-Tempered Metadynamics & Symplectic BAOAB Rare-Event Sampler",
+        "short_title": "Enhanced Sampling",
+        "category": "Enhanced Sampling Method",
+        "legacy_gap": (
+            "Brute-force MD remains kinetically trapped inside single basins for microseconds"
+        ),
+        "sovereign_upgrade": (
+            "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics "
+            "+ BAOAB Langevin & Kramers rate recovery"
+        ),
+        "oracles": ("ase",),
+        "scene3d": "metadynamics_fes",
+        "controls": (
+            {
+                "name": "temp_k",
+                "label": "Temperature (K)",
+                "type": "float",
+                "default": 300.0,
+                "min": 150.0,
+                "max": 600.0,
+                "step": 10.0,
+            },
+            {
+                "name": "bias_factor",
+                "label": "WT-MetaD Bias Factor",
+                "type": "float",
+                "default": 6.0,
+                "min": 1.5,
+                "max": 15.0,
+                "step": 0.5,
+            },
+            {
+                "name": "hill_ev",
+                "label": "Gaussian Hill Height (eV)",
+                "type": "float",
+                "default": 0.035,
+                "min": 0.01,
+                "max": 0.08,
+                "step": 0.005,
+            },
+            {
+                "name": "n_steps",
+                "label": "BAOAB MD Steps",
+                "type": "int",
+                "default": 1000,
+                "min": 200,
+                "max": 2500,
+                "step": 100,
+            },
+            {
+                "name": "seed",
+                "label": "PRNG Seed",
+                "type": "int",
+                "default": 7,
+                "min": 1,
+                "max": 999,
+                "step": 1,
+            },
+        ),
+    },
+    {
+        "id": "qmmm_bio",
+        "index": 6,
+        "title": "Polarizable Electrostatic 1MBO Fe-Heme-O2 QM/MM & Battery DFN",
+        "short_title": "Polarizable QM/MM & Cell",
+        "category": "QM/MM Model",
+        "legacy_gap": (
+            "Mechanical embedding ignores protein pocket polarization "
+            "& electron density redistribution at active site"
+        ),
+        "sovereign_upgrade": (
+            "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 "
+            "+ Chen2020 SPM vs DFN electrochemistry"
+        ),
+        "oracles": ("biopython", "pybamm"),
+        "scene3d": "qmmm_pocket",
+        "controls": (
+            {
+                "name": "qm_radius_ang",
+                "label": "QM Pocket Radius (A)",
+                "type": "float",
+                "default": 5.5,
+                "min": 3.0,
+                "max": 9.0,
+                "step": 0.25,
+            },
+            {
+                "name": "alpha_pol",
+                "label": "Dipole Polarizability (A^3)",
+                "type": "float",
+                "default": 1.2,
+                "min": 0.0,
+                "max": 3.0,
+                "step": 0.1,
+            },
+            {
+                "name": "c_rate",
+                "label": "Battery Discharge C-Rate",
+                "type": "float",
+                "default": 1.0,
+                "min": 0.2,
+                "max": 3.0,
+                "step": 0.1,
+            },
+            {
+                "name": "ligand_state",
+                "label": "Heme Axial State",
+                "type": "choice",
+                "default": "oxy",
+                "choices": ("oxy", "deoxy", "co"),
+            },
+        ),
+    },
+    {
+        "id": "catalysis_kinetics",
+        "index": 7,
+        "title": "Sabatier Volcano Microkinetics & Surface Adsorption Screening",
+        "short_title": "Catalysis & Volcano",
+        "category": "Force Field Method",
+        "legacy_gap": (
+            "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts"
+        ),
+        "sovereign_upgrade": (
+            "Sabatier TOF microkinetic solver + BEP scaling "
+            "+ 3D slab adsorption sites & RDKit validation"
+        ),
+        "oracles": ("rdkit", "ase", "pymatgen"),
+        "scene3d": "slab_catalysis",
+        "controls": (
+            {
+                "name": "e_adsorb_ev",
+                "label": "CO Adsorption Energy (eV)",
+                "type": "float",
+                "default": -0.95,
+                "min": -2.2,
+                "max": 0.4,
+                "step": 0.05,
+            },
+            {
+                "name": "temp_k",
+                "label": "Reactor Temp (K)",
+                "type": "float",
+                "default": 600.0,
+                "min": 350.0,
+                "max": 900.0,
+                "step": 25.0,
+            },
+            {
+                "name": "bep_alpha",
+                "label": "BEP Slope alpha",
+                "type": "float",
+                "default": 0.55,
+                "min": 0.2,
+                "max": 0.85,
+                "step": 0.05,
+            },
+            {
+                "name": "pressure_bar",
+                "label": "Partial Pressure (bar)",
+                "type": "float",
+                "default": 2.0,
+                "min": 0.1,
+                "max": 10.0,
+                "step": 0.2,
+            },
+        ),
+    },
+]
+
+PILLAR_MAP: Dict[str, Dict[str, Any]] = {p["id"]: p for p in PILLARS}

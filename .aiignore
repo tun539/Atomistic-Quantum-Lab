@@ -1,0 +1,15 @@
+# Exclude large static assets and fixtures from coding agent context (keeps token cost 100x lower)
+data/method_blueprints.json
+data/structures_bundle.json
+evidence/fixtures/
+studio/
+notebooks/
+_site/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+__pycache__/
+*.zip
+llms.txt

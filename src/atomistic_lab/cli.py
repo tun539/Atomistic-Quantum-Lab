@@ -1,0 +1,189 @@
+"""Command-line interface (``aql``) for Atomistic Quantum Lab."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from atomistic_lab.copilot import recommend
+from atomistic_lab.engines import run_engine
+from atomistic_lab.method_matrix import bibtex_text, csv_text, search_blueprints, taxonomy_tree
+from atomistic_lab.registry import PILLAR_MAP, PILLARS, VERSION
+
+
+def _cast_param(engine_id: str, key: str, raw: str) -> Any:
+    """Cast CLI ``key=value`` parameter using pillar control type metadata."""
+    pillar = PILLAR_MAP.get(engine_id, {})
+    ctrl_map = {c["name"]: c for c in pillar.get("controls", ())}
+    ctrl = ctrl_map.get(key)
+    if ctrl is not None:
+        ctype = ctrl.get("type")
+        if ctype == "int":
+            return int(float(raw))
+        if ctype == "float":
+            return float(raw)
+        return raw
+    low = raw.lower()
+    if low in ("true", "false"):
+        return low == "true"
+    try:
+        if "." in raw or "e" in low:
+            return float(raw)
+        return int(raw)
+    except ValueError:
+        return raw
+
+
+def _parse_params(engine_id: str, pairs: List[str]) -> Dict[str, Any]:
+    """Parse repeatable ``--param key=value`` CLI arguments."""
+    parsed: Dict[str, Any] = {}
+    for item in pairs:
+        if "=" not in item:
+            raise ValueError(f"Expected key=value for --param, got: {item!r}")
+        key, raw_val = item.split("=", 1)
+        key = key.strip()
+        parsed[key] = _cast_param(engine_id, key, raw_val.strip())
+    return parsed
+
+
+def _emit(payload: Any, as_json: bool, as_agent: bool) -> None:
+    """Write formatted JSON or human-readable output to stdout."""
+    if as_agent:
+        print(json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
+    elif as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    elif isinstance(payload, str):
+        print(payload, end="" if payload.endswith("\n") else "\n")
+    else:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    """Build top-level ``aql`` argument parser."""
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--json", action="store_true", dest="json_flag", help="Emit JSON output")
+    shared.add_argument(
+        "--agent",
+        action="store_true",
+        dest="agent_flag",
+        help="Emit compact JSON for agents",
+    )
+
+    parser = argparse.ArgumentParser(
+        prog="aql",
+        description=f"Atomistic Quantum Lab v{VERSION} sovereign computational CLI",
+        parents=[shared],
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("map", parents=[shared], help="Show repository taxonomy (7 categories, 16 subsections)")
+    sub.add_parser("engines", parents=[shared], help="List all 7 sovereign physics engines")
+
+    p_run = sub.add_parser("run", parents=[shared], help="Execute one of the 7 sovereign physics engines")
+    p_run.add_argument("engine", choices=[p["id"] for p in PILLARS], help="Engine identifier")
+    p_run.add_argument(
+        "--param",
+        action="append",
+        default=[],
+        help="Parameter override in key=val form (repeatable)",
+    )
+    p_run.add_argument("--out", default="", help="Optional path to save output JSON")
+
+    p_search = sub.add_parser("search", parents=[shared], help="Search the 186 method blueprints")
+    p_search.add_argument("q", nargs="?", default="", help="Search query keywords")
+    p_search.add_argument("--cat", default="", help="Filter by category")
+    p_search.add_argument("--sec", default="", help="Filter by subsection")
+    p_search.add_argument("--engine", default="", help="Filter by sovereign engine ID")
+    p_search.add_argument("--tag", default="", help="Filter by tag")
+    p_search.add_argument("--limit", type=int, default=20, help="Max results to return")
+    p_search.add_argument(
+        "--format",
+        choices=("json", "csv", "bibtex"),
+        default="json",
+        help="Output format (default: json)",
+    )
+
+    p_rec = sub.add_parser("recommend", parents=[shared], help="Recommend engine and params for a system")
+    p_rec.add_argument("system", nargs="?", default="battery", help="Target system or domain")
+    p_rec.add_argument("--budget", default="cpu", help="Compute budget (cpu, fast, accurate, gpu, quantum)")
+    p_rec.add_argument("--query", default="", help="Extra workflow query context")
+    p_rec.add_argument("--limit", type=int, default=6, help="Max matching blueprints to include")
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    """Entrypoint for the ``aql`` CLI."""
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    as_json = bool(getattr(args, "json_flag", False))
+    as_agent = bool(getattr(args, "agent_flag", False))
+
+    if args.command == "map":
+        tree = taxonomy_tree()
+        if as_json or as_agent:
+            _emit(tree, as_json, as_agent)
+        else:
+            print(f"{tree['repo']} v{VERSION} | {tree['total']} blueprints across "
+                  f"{tree['n_categories']} categories / {tree['n_subsections']} subsections")
+            for cat in tree["categories"]:
+                subs = ", ".join(f"{s['name']} ({s['count']})" for s in cat["subsections"])
+                print(f"- {cat['name']} [{cat['count']}]: {subs}")
+        return 0
+
+    if args.command == "engines":
+        payload = {"schema": "aql-engines/1", "total": len(PILLARS), "engines": list(PILLARS)}
+        if as_json or as_agent:
+            _emit(payload, as_json, as_agent)
+        else:
+            for p in PILLARS:
+                oracles = ",".join(p["oracles"])
+                print(f"[{p['index']}] {p['id']} ({p['scene3d']} | oracles={oracles}): {p['title']}")
+        return 0
+
+    if args.command == "run":
+        params = _parse_params(args.engine, args.param)
+        result = run_engine(args.engine, **params)
+        if args.out:
+            out_path = Path(args.out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+        if as_json or as_agent:
+            _emit(result, as_json, as_agent)
+        else:
+            print(f"Engine={result['engine']} elapsed={result['elapsed_ms']} ms")
+            print(f"Metrics: {json.dumps(result['metrics'])}")
+        return 0
+
+    if args.command == "search":
+        res = search_blueprints(
+            q=args.q,
+            cat=args.cat,
+            sec=args.sec,
+            engine=args.engine,
+            tag=args.tag,
+            limit=args.limit,
+        )
+        if args.format == "csv" and not (as_json or as_agent):
+            _emit(csv_text(res["items"]), False, False)
+        elif args.format == "bibtex" and not (as_json or as_agent):
+            _emit(bibtex_text(res["items"]), False, False)
+        elif as_json or as_agent:
+            _emit(res, as_json, as_agent)
+        else:
+            print(f"Matched {res['total']} blueprints (showing {res['returned']}):")
+            for b in res["items"]:
+                print(f"- {b['name']} [{b['category']} / {b['subsection']}] -> {b['engine']}")
+        return 0
+
+    if args.command == "recommend":
+        rec = recommend(system=args.system, budget=args.budget, query=args.query, limit=args.limit)
+        _emit(rec, True if not as_agent else False, as_agent)
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
