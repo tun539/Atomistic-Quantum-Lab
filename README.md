@@ -2,16 +2,17 @@
 
 ![Atomistic Quantum Lab · 200 Sovereign 3D Quantum & Atomistic Models](docs/assets/aql-banner.svg)
 
-**Open, hardware-accelerated WebGL2 PBR scientific workbench & AI dry-lab platform by [`tun539`](https://github.com/tun539/Atomistic-Quantum-Lab) uniting 200 distinct interactive 3D models, 9 computational physics engines, 8 cloud Google Colab / Jupyter / LLM Agent notebooks, and 9 CI scientific verification oracles — with zero vendor lock-in.**
+**Open, hardware-accelerated WebGL2 PBR scientific workbench & AI dry-lab platform by [`tun539`](https://github.com/tun539/Atomistic-Quantum-Lab) uniting 200 distinct interactive 3D models, 19 runnable SE(3)/Quantum Python+PyTorch architectures across 7 scientific domain modules (`src/atomistic_lab/models/`), 9 physics engines, 9 cloud Google Colab / Jupyter / LLM Agent notebooks, and 9 CI verification oracles — with zero vendor lock-in.**
 
 [![Open Live 3D Studio](https://img.shields.io/badge/LIVE%20STUDIO-200%203D%20MODELS-0b5d4b?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/)
 [![Browse 200 Methods](https://img.shields.io/badge/CATALOG-200%20METHODS-0053d6?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/methods.html)
+[![Model Zoo 19 Classes](https://img.shields.io/badge/MODEL%20ZOO-19%20PYTORCH%20CLASSES-0891b2?style=for-the-badge)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/08_Sovereign_Model_Zoo_PyTorch_Benchmarks.ipynb)
 [![Colab 200-Model 3D Explorer](https://img.shields.io/badge/COLAB-200%203D%20EXPLORER-c2410c?style=for-the-badge)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb)
 [![LLM Agent Colab](https://img.shields.io/badge/COLAB-LLM%20AGENT%20MCP-7c3aed?style=for-the-badge)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb)
 [![Open in Codespaces](https://img.shields.io/badge/CLOUD-CODESPACES-1f2937?style=for-the-badge)](https://codespaces.new/tun539/Atomistic-Quantum-Lab)
-[![Download Offline App](https://img.shields.io/badge/DOWNLOAD-OFFLINE%20ZIP-0891b2?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/atomistic-quantum-lab-offline.zip)
+[![Download Offline App](https://img.shields.io/badge/DOWNLOAD-OFFLINE%20ZIP-1e3a8a?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/atomistic-quantum-lab-offline.zip)
 
-[60s Quick Start (`PLAY.md`)](PLAY.md) · [Environment & Official Runtimes (`ENVIRONMENT_SETUP.md`)](ENVIRONMENT_SETUP.md) · [Architecture (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md) · [MCP & LLM Copilot (`docs/COPILOT_MCP.md`)](docs/COPILOT_MCP.md) · [MIT License](LICENSE)
+[60s Quick Start (`PLAY.md`)](PLAY.md) · [Model Zoo Directory (`docs/MODEL_ZOO.md`)](docs/MODEL_ZOO.md) · [Environment & Official Runtimes (`ENVIRONMENT_SETUP.md`)](ENVIRONMENT_SETUP.md) · [Architecture (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md) · [MCP & LLM Copilot (`docs/COPILOT_MCP.md`)](docs/COPILOT_MCP.md) · [MIT License](LICENSE)
 
 ---
 
@@ -52,24 +53,27 @@ Every entry across the curated atomistic ML taxonomy (181 upstream models cleane
 | 03 | `notebooks/03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb` | Lindblad MQB, 2D Split-Step FFT GPE & Vinen Surrogate | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb) |
 | 04 | `notebooks/04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb` | 1UBQ flow CG, 1MBO polarizable QM/MM & Battery PINN | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb) |
 | 05 | `notebooks/05_RL_Catalysis_Quantum_Control_Suite.ipynb` | UCB1 Sabatier RL & PyTorch REINFORCE BEC Control | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/05_RL_Catalysis_Quantum_Control_Suite.ipynb) |
-| 06 | `notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb` | 7-tool MCP (`aql-mcp`) + Gemini/Sovereign Agent Loop | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb) |
+| 06 | `notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb` | 9-tool MCP (`aql-mcp`) + Gemini/Sovereign Agent Loop | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb) |
 | 07 | `notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb` | All 200 unique 3D models + mplot3d Quantum/Vortex figs | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb) |
+| 08 | `notebooks/08_Sovereign_Model_Zoo_PyTorch_Benchmarks.ipynb` | All 19 runnable PyTorch/SE(3) architectures across 7 modules | [Open in Colab ↗](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/08_Sovereign_Model_Zoo_PyTorch_Benchmarks.ipynb) |
 
 ---
 
-## Measured Efficiency, Agent Token Savings & CI Gates
+## Measured Efficiency, Model Training & CI Gates
 
 ```bash
 pip install -e ".[dev,ml]"
-aql benchmark --agent        # >500x token reduction vs raw repo, >100x warm cache speedup
-aql model MACE --agent       # Compact <350-token 3D architecture + Colab/Studio URL card
+aql models --agent           # 19 runnable architectures across 7 scientific modules (200/200 coverage)
+aql train MACE --agent       # Train & verify E(3)/SO(3) force equivariance (<1e-9)
+aql benchmark --agent        # >500x token reduction vs raw repo, >90x warm cache speedup
 python notebooks/verify_notebooks.py --execute-all
 ```
 
 <!-- AQL_CATALOG_START -->
 - **Sovereign Engines:** 9 (`quantum_dft`, `force_fields`, `sqm_vibronic`, `coarse_grained`, `enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`, `quantum_phenomena`, `quantum_turbulence`)
+- **Model Zoo:** 19 runnable PyTorch/Python architectures (`src/atomistic_lab/models/`) covering 200/200 blueprints
 - **Method Blueprints:** 200 unique 3D models in `data/method_blueprints.json`
-- **Cloud Notebooks:** 8 verified end-to-end in `cloud-notebooks-ml` CI
+- **Cloud Notebooks:** 9 verified end-to-end in `cloud-notebooks-ml` CI
 - **Verification Oracles:** 9 physics gates in `studio/prds/benchmarks.prd.json`
 - **Live Studio:** https://tun539.github.io/Atomistic-Quantum-Lab/
 <!-- AQL_CATALOG_END -->

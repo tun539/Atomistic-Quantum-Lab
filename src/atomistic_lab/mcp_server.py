@@ -7,6 +7,7 @@ from typing import Any, Dict, Optional, Tuple
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import run_engine
 from atomistic_lab.method_matrix import agent_card, get_blueprint, search_blueprints, taxonomy_tree
+from atomistic_lab.models import benchmark_all_models, benchmark_model, list_models
 from atomistic_lab.registry import PILLARS, REPO_SLUG, VERSION
 
 TOOLS: Tuple[Dict[str, Any], ...] = (
@@ -49,10 +50,30 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "inspect_3d_model",
-        "description": "Return a <250-token 3D architecture, Colab link, and CLI card for one of 200 models.",
+        "description": "Return a <350-token 3D architecture, Colab link, and CLI card for one of 200 models.",
         "inputSchema": {
             "type": "object",
             "properties": {"query": {"type": "string"}},
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "list_model_zoo",
+        "description": "List all 19 runnable model architectures across 7 scientific domain modules.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"domain": {"type": "string", "default": ""}},
+        },
+    },
+    {
+        "name": "train_model",
+        "description": "Train and verify SE(3) rotation invariance for any model class, blueprint, or 'all'.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "steps": {"type": "integer", "default": 15},
+            },
             "required": ["query"],
         },
     },
@@ -140,6 +161,14 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Any:
         )
     if name == "inspect_3d_model":
         return agent_card(get_blueprint(str(args.get("query", ""))))
+    if name == "list_model_zoo":
+        return list_models(domain=str(args.get("domain", "")))
+    if name == "train_model":
+        q = str(args.get("query", ""))
+        steps = int(args.get("steps", 15))
+        if q.strip().lower() == "all":
+            return benchmark_all_models(steps=steps)
+        return benchmark_model(q, steps=steps)
     if name == "recommend_workflow":
         return recommend(
             system=str(args.get("system", "battery")),

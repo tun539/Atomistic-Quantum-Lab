@@ -286,7 +286,8 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         f"- Revision: {bundle['repo']['revision']}",
         (
             f"- Method Blueprints: {bundle['blueprints']['total']} "
-            f"unique 3D models across {len(pillars)} sovereign engines & 8 Colab/Jupyter/LLM notebooks"
+            f"unique 3D models, 19 runnable classes across {len(pillars)} engines "
+            "& 9 Colab/Jupyter/LLM suites"
         ),
         "",
         "## Studio Pages",
@@ -429,6 +430,7 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "builtAt": bundle["repo"]["builtAt"],
         "blueprintsTotal": bundle["blueprints"]["total"],
         "unique3dModels": bundle["blueprints"].get("unique3dModels", bundle["blueprints"]["total"]),
+        "modelArchitectures": 19,
         "enginesCount": len(bundle["pillars"]),
         "oraclesCount": len(bundle["prd"].get("oracles", [])),
         "notebooksCount": notebooks_count,
@@ -550,6 +552,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "out_dir": str(out_dir),
         "blueprints": blueprints["total"],
         "unique3dModels": blueprints.get("unique3dModels", blueprints["total"]),
+        "modelArchitectures": 19,
         "engines": len(pillars),
         "oracles": len(prd.get("oracles", [])),
         "notebooks": len(list((ROOT / "notebooks").glob("*.ipynb"))),

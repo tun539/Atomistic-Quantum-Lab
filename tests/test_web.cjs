@@ -45,8 +45,9 @@ const buildInfo = JSON.parse(fs.readFileSync(path.join(SITE, "build-info.json"),
 assert.strictEqual(buildInfo.enginesCount, 9);
 assert.strictEqual(buildInfo.blueprintsTotal, 200);
 assert.strictEqual(buildInfo.unique3dModels, 200);
+assert.strictEqual(buildInfo.modelArchitectures, 19);
 assert.strictEqual(buildInfo.oraclesCount, 9);
-assert.strictEqual(buildInfo.notebooksCount, 8);
+assert.strictEqual(buildInfo.notebooksCount, 9);
 
 const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;
 for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
@@ -55,5 +56,5 @@ for (const page of ["index.html", "methods.html", "structure.html", "evidence.ht
 }
 
 console.log(
-  `Web bundle test PASSED (engines=${buildInfo.enginesCount}, models3d=${buildInfo.unique3dModels}, notebooks=${buildInfo.notebooksCount}, oracles=${buildInfo.oraclesCount}).`
+  `Web bundle test PASSED (engines=${buildInfo.enginesCount}, models3d=${buildInfo.unique3dModels}, archs=${buildInfo.modelArchitectures}, notebooks=${buildInfo.notebooksCount}, oracles=${buildInfo.oraclesCount}).`
 );

@@ -643,7 +643,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       assert(eInfo.oracles === 9, `Expected 9 oracle rows, got ${eInfo.oracles}`);
       assert(eInfo.copilot > 40, "AI Copilot recommendation output missing");
       assert(eInfo.vault >= 1, "SHA-256 evidence vault empty after tour");
-      assert(eInfo.colabs === 8, `Expected 8 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
+      assert(eInfo.colabs === 9, `Expected 9 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
       await checkMobileWidth(ws, "evidence.html");
     }
 

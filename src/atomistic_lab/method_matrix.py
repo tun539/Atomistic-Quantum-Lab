@@ -56,6 +56,14 @@ def load_blueprints(force_reload: bool = False) -> Tuple[Dict[str, Any], List[Di
             rec.setdefault("categories", [rec.get("category", "")])
             rec.setdefault("sections", [rec.get("subsection", "")])
             records.append(rec)
+        from atomistic_lab.models import MODEL_ZOO, resolve_model_key
+
+        for rec in records:
+            mkey = resolve_model_key(rec)
+            mcls = MODEL_ZOO[mkey]
+            rec["model_key"] = mkey
+            rec["model_class"] = mcls.__name__
+            rec["model_module"] = f"src/atomistic_lab/models/{mcls.module_key}.py"
         meta = {
             "schema": raw.get("schema", "aql-blueprints/2"),
             "owner": raw.get("owner", "tun539"),
@@ -176,11 +184,16 @@ def agent_card(rec: Dict[str, Any]) -> Dict[str, Any]:
         "subsection": rec["subsection"],
         "focus": rec["focus"],
         "viz3d": rec.get("viz3d", {}),
+        "model_key": rec.get("model_key", ""),
+        "model_class": rec.get("model_class", ""),
+        "model_module": rec.get("model_module", ""),
+        "code_url": f"{REPO_URL}/blob/main/{rec.get('model_module', 'src/atomistic_lab/models/__init__.py')}",
         "notebook_track": nb,
         "colab_url": f"{colab_base}{quote(nb)}",
         "explorer_3d_colab": f"{colab_base}07_200_3D_Quantum_Models_Visual_Explorer.ipynb",
         "live_3d_url": f"{LIVE_URL}?model={quote(rec['id'])}",
         "cli_cmd": f"aql run {rec['engine']} --agent",
+        "train_cmd": f"aql train \"{rec['name']}\" --steps 20 --agent",
     }
 
 

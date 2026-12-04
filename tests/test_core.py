@@ -10,7 +10,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from atomistic_lab import cli, copilot, mcp_server, method_matrix, ml_suite, registry  # noqa: E402
+from atomistic_lab import cli, copilot, mcp_server, method_matrix, ml_suite, models, registry  # noqa: E402
 from atomistic_lab.engines import ENGINES, run_all_engines, run_engine  # noqa: E402
 
 
@@ -127,7 +127,7 @@ def test_cli_and_mcp_stdio(capsys):
     assert init_resp["result"]["serverInfo"]["name"] == registry.REPO_SLUG
 
     list_resp = mcp_server.handle_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
-    assert len(list_resp["result"]["tools"]) == 7
+    assert len(list_resp["result"]["tools"]) == 9
 
     inspect_resp = mcp_server.handle_message({
         "jsonrpc": "2.0",
@@ -137,6 +137,34 @@ def test_cli_and_mcp_stdio(capsys):
     })
     inspect_body = json.loads(inspect_resp["result"]["content"][0]["text"])
     assert inspect_body["viz3d"]["ov"] == "equivariant_ylm"
+    assert inspect_body["model_class"] == "EquivariantMPNN"
+
+    zoo_meta = models.list_models()
+    assert zoo_meta["total_architectures"] == 19
+    assert zoo_meta["total_modules"] == 7
+    assert zoo_meta["total_blueprints_covered"] == 200
+    assert all(m["blueprints_covered"] >= 1 for m in zoo_meta["models"])
+
+    zoo_bench = models.benchmark_all_models(steps=8)
+    assert zoo_bench["passed"] is True
+    for r in zoo_bench["results"]:
+        assert r["rot_energy_err"] < 1e-10 and r["rot_force_err"] < 1e-8
+
+    assert cli.main(["models", "--agent"]) == 0
+    models_cli = json.loads(capsys.readouterr().out)
+    assert models_cli["total_architectures"] == 19
+
+    assert cli.main(["train", "MACE", "--steps", "8", "--agent"]) == 0
+    train_cli = json.loads(capsys.readouterr().out)
+    assert train_cli["passed"] is True
+
+    mcp_train = mcp_server.handle_message({
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {"name": "train_model", "arguments": {"query": "FermiNet", "steps": 6}},
+    })
+    assert json.loads(mcp_train["result"]["content"][0]["text"])["passed"] is True
 
     audit_resp = mcp_server.handle_message({
         "jsonrpc": "2.0",

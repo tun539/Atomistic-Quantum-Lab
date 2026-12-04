@@ -214,8 +214,10 @@
     var pSpec = (bundle.engines && bundle.engines[mod.engine]) || findSpec(mod.engine);
     if ($("#engine-legacy-gap")) $("#engine-legacy-gap").textContent = mod.legacy_gap || pSpec.legacy_gap;
     if ($("#engine-sovereign-upgrade")) $("#engine-sovereign-upgrade").textContent = mod.sovereign_upgrade || pSpec.sovereign_upgrade;
+    var repoUrl = (bundle.repo && bundle.repo.url) || "https://github.com/tun539/Atomistic-Quantum-Lab";
     var nbTrack = mod.notebook_track || "Atomistic_Quantum_Lab_Quickstart.ipynb";
     if ($("#btn-model-colab")) $("#btn-model-colab").href = nbBase + encodeURIComponent(nbTrack);
+    if ($("#btn-model-code")) $("#btn-model-code").href = repoUrl + "/blob/main/" + (mod.model_module || "src/atomistic_lab/models/__init__.py");
     if ($("#btn-model-3d-colab")) $("#btn-model-3d-colab").href = nbBase + "07_200_3D_Quantum_Models_Visual_Explorer.ipynb";
     if ($("#btn-model-llm-colab")) $("#btn-model-llm-colab").href = nbBase + "06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb";
   }

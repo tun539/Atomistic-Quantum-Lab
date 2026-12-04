@@ -19,6 +19,7 @@ from atomistic_lab.method_matrix import (
     taxonomy_tree,
 )
 from atomistic_lab.ml_suite import OPTIMIZERS, run_optimizer
+from atomistic_lab.models import benchmark_all_models, benchmark_model, list_models
 from atomistic_lab.registry import PILLAR_MAP, PILLARS, VERSION
 
 
@@ -138,6 +139,17 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Measure 100x token reduction and 5-10x engine cache speedup",
     )
 
+    p_models = sub.add_parser(
+        "models", parents=[shared], help="List all 19 runnable architectures across 7 domains"
+    )
+    p_models.add_argument("--domain", default="", help="Optional domain/module filter")
+
+    p_train = sub.add_parser(
+        "train", parents=[shared], help="Train & SE(3)-verify any model architecture or 'all'"
+    )
+    p_train.add_argument("query", help="Model name, blueprint ID, zoo key, or 'all'")
+    p_train.add_argument("--steps", type=int, default=20, help="Optimization steps (default: 20)")
+
     return parser
 
 
@@ -255,6 +267,30 @@ def main(argv: Optional[List[str]] = None) -> int:
             "cache_speedup_x": round(cold_ms / warm_ms, 1),
         }
         _emit(bench, not as_agent, as_agent)
+        return 0
+
+    if args.command == "models":
+        res = list_models(domain=args.domain)
+        if as_json or as_agent:
+            _emit(res, as_json, as_agent)
+        else:
+            print(
+                f"Model Zoo: {res['total_architectures']} architectures / "
+                f"{res['total_modules']} modules / {res['total_blueprints_covered']} blueprints"
+            )
+            for m in res["models"]:
+                print(
+                    f"- {m['model_key']} ({m['class_name']}) "
+                    f"[{m['blueprints_covered']}] -> {m['module_path']}"
+                )
+        return 0
+
+    if args.command == "train":
+        if str(args.query).strip().lower() == "all":
+            res = benchmark_all_models(steps=args.steps)
+        else:
+            res = benchmark_model(args.query, steps=args.steps)
+        _emit(res, not as_agent, as_agent)
         return 0
 
     return 1

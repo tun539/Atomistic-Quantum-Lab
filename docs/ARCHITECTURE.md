@@ -14,7 +14,10 @@
 | `quantum_phenomena` | Static diagrams hiding quantum phase dynamics | 13 live quantum modes (incl. Chern Hall, Majorana, Floquet, Transmon) | **QuTiP** Bell & transfer-matrix T+R=1 |
 | `quantum_turbulence` | Classical Navier-Stokes missing quantized circulation | 5 regimes: 3D vortex tangle, driven BEC, drain, Kelvin reconnection, soliton | **2D Split-Step FFT GPE** & Vinen ODE |
 
-## 2. Pooled WebGL2 Engine, 200-Model 3D Compiler & Static Pipeline (`studio/` + `scripts/build_site.py`)
+## 7. Sovereign Model Zoo (`src/atomistic_lab/models/`)
+- 19 runnable PyTorch / pure-Python E(3)-invariant & SO(3)-equivariant architectures organized in 7 modules (`quantum_chemistry.py`, `force_fields.py`, `semi_empirical.py`, `coarse_grained.py`, `enhanced_sampling.py`, `qmmm.py`, `quantum_physics.py`) covering 200/200 blueprints (`docs/MODEL_ZOO.md`).
+
+## 8. Pooled WebGL2 Engine, 200-Model 3D Compiler & Static Pipeline (`studio/` + `scripts/build_site.py`)
 - `studio/mol3d_webgl.js`: Pooled typed-array WebGL2 PBR renderer (`bufferSubData`, sphere LUTs, Fresnel clouds, ACES tone mapping, `Ultra`/`HD`/`Eco` quality modes) + 2D fallback.
 - `studio/scene3d_200.js`: Data-driven procedural 3D compiler mapping all **200 blueprints** across **24 physical/quantum systems** + **10 overlays** + **8 palettes** with unique visual signatures and beginner guides.
 - `scripts/build_site.py`: Builds all 4 standalone Studio pages (`index.html`, `methods.html`, `structure.html`, `evidence.html`) plus machine-readable endpoints (`llms.txt`, `llms-full.txt`, `catalog.json`, `catalog.csv`, `catalog.bib`, `sitemap.xml`, `robots.txt`, `build-info.json`, `atomistic-quantum-lab-offline.zip`).

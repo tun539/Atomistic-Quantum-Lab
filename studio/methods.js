@@ -158,6 +158,7 @@
       var nbFile = r.notebook_track || "Atomistic_Quantum_Lab_Quickstart.ipynb";
       var colabHref = "https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/" + encodeURIComponent(nbFile);
       var viz = r.viz3d || {};
+      var modUrl = repoUrl + "/blob/main/" + (r.model_module || "src/atomistic_lab/models/__init__.py");
       var tagHtml = (r.tags || []).map(function (tg) {
         return "<span class='tag'>" + esc(tg) + "</span>";
       }).join("");
@@ -169,7 +170,7 @@
         miniSvg3d(r) +
         "        <div>" +
         "          <h3 class='blueprint-name'>" + esc(r.name) + "</h3>" +
-        "          <div class='blueprint-sub'>" + esc(ENGINE_LABELS[r.engine] || r.engine) + " · " + esc(viz.scale || "3.2 A") + "</div>" +
+        "          <div class='blueprint-sub'>" + esc(ENGINE_LABELS[r.engine] || r.engine) + " · " + esc(r.model_class || "SovereignModel") + " · " + esc(viz.scale || "3.2 A") + "</div>" +
         "        </div>" +
         "      </div>" +
         "      <span class='tag'>" + esc(r.category) + "</span>" +
@@ -182,10 +183,11 @@
         "    </div>" +
         "  </div>" +
         "  <div>" +
-        "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>aql model \"" + esc(r.name) + "\" --agent</span>" + tagHtml + "</div>" +
+        "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>aql train \"" + esc(r.name) + "\" --agent</span>" + tagHtml + "</div>" +
         "    <div class='blueprint-foot'>" +
         "      <label class='compare-check'><input type='checkbox' class='js-compare' data-id='" + esc(r.id) + "'" + checked + "> Compare</label>" +
         "      <div style='display:flex;gap:5px;flex-wrap:wrap;'>" +
+        "        <a class='btn btn-sm' href='" + esc(modUrl) + "' target='_blank' rel='noopener'>Code ↗</a>" +
         "        <a class='btn btn-sm' href='" + esc(colabHref) + "' target='_blank' rel='noopener'>Colab ↗</a>" +
         "        <a class='btn btn-sm' href='" + esc(llmNbHref) + "' target='_blank' rel='noopener'>LLM ↗</a>" +
         "        <a class='btn btn-sm' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Repo ↗</a>" +

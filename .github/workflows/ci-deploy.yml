@@ -32,6 +32,8 @@ jobs:
           pytest -q
           aql map --agent
           aql engines --agent
+          aql models --agent
+          aql train MACE --steps 10 --agent
           aql model MACE --agent
           aql benchmark --agent
           aql optimize all --agent
@@ -64,7 +66,7 @@ jobs:
         run: |
           pip install -e .
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy scipy matplotlib nbformat
-      - name: Execute all 8 Colab/Jupyter/LLM notebooks end-to-end
+      - name: Execute all 9 Colab/Jupyter/LLM & Model Zoo notebooks end-to-end
         run: |
           python notebooks/verify_notebooks.py --execute-all --out cloud_notebooks_report.json
       - name: Upload Cloud Notebook Execution Report
