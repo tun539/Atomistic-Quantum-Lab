@@ -41,13 +41,19 @@ DEFAULT_PILLARS: List[Dict[str, Any]] = [
         "id": "force_fields",
         "title": "Equivariant Force Fields & Active Learning",
         "oracle": "ASE",
-        "summary": "Strained Cu 3x3x3 supercell, committee uncertainty, phonon Hessian, and Lindemann MSD guard.",
+        "summary": (
+            "Strained Cu 3x3x3 supercell, committee uncertainty, "
+            "phonon Hessian, and Lindemann MSD guard."
+        ),
     },
     {
         "id": "sqm_vibronic",
         "title": "SQM & Non-Adiabatic Vibronic Dynamics",
         "oracle": "QuTiP",
-        "summary": "Coupled 2-state conical intersection PES, MQB Lindblad propagation, and SMM Zeeman splitting.",
+        "summary": (
+            "Coupled 2-state conical intersection PES, MQB Lindblad "
+            "propagation, and SMM Zeeman splitting."
+        ),
     },
     {
         "id": "coarse_grained",
@@ -241,33 +247,57 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
     llms_short = [
         "# Atomistic Quantum Lab",
         "",
-        f"> Sovereign 7-engine computational chemistry, atomistic ML, and quantum dynamics studio (`{REPO_SLUG}`).",
+        (
+            "> Sovereign 7-engine computational chemistry, atomistic ML, "
+            f"and quantum dynamics studio (`{REPO_SLUG}`)."
+        ),
         "",
         f"- Live Studio: {LIVE_URL}",
         f"- Source Repository: {REPO_URL}",
         f"- Revision: {bundle['repo']['revision']}",
-        f"- Method Blueprints: {bundle['blueprints']['total']} across {len(pillars)} sovereign engines",
+        (
+            f"- Method Blueprints: {bundle['blueprints']['total']} "
+            f"across {len(pillars)} sovereign engines"
+        ),
         "",
         "## Studio Pages",
-        f"- [3D Simulation Studio]({LIVE_URL}index.html): Hardware WebGL2 7-engine workbench",
-        f"- [186 Sovereign Methods]({LIVE_URL}methods.html): Searchable architecture catalog & BibTeX exporter",
-        f"- [3D Structure & QM/MM]({LIVE_URL}structure.html): Experimental 1MBO, 1UBQ & local PDB/CIF parser",
-        f"- [7-Oracle Evidence Vault]({LIVE_URL}evidence.html): CI oracle matrix, AI Copilot & SHA-256 packets",
+        (
+            f"- [3D Simulation Studio]({LIVE_URL}index.html): "
+            "Hardware WebGL2 7-engine workbench"
+        ),
+        (
+            f"- [186 Sovereign Methods]({LIVE_URL}methods.html): "
+            "Searchable architecture catalog & BibTeX exporter"
+        ),
+        (
+            f"- [3D Structure & QM/MM]({LIVE_URL}structure.html): "
+            "Experimental 1MBO, 1UBQ & local PDB/CIF parser"
+        ),
+        (
+            f"- [7-Oracle Evidence Vault]({LIVE_URL}evidence.html): "
+            "CI oracle matrix, AI Copilot & SHA-256 packets"
+        ),
         "",
         "## Sovereign Engines",
     ]
     for p in pillars:
-        llms_short.append(f"- `{p['id']}` ({p.get('oracle', 'Oracle')}): {p.get('title', '')}")
+        llms_short.append(
+            f"- `{p['id']}` ({p.get('oracle', 'Oracle')}): {p.get('title', '')}"
+        )
 
     (out_dir / "llms.txt").write_text("\n".join(llms_short) + "\n", encoding="utf-8")
 
     llms_full = list(llms_short) + ["", "## Scientific Verification Oracles"]
     for o in oracles:
-        llms_full.append(f"- **{o['oracle']}**: {o['reference_system']} | {o['tolerance']} | `{o['command']}`")
+        llms_full.append(
+            f"- **{o['oracle']}**: {o['reference_system']} | "
+            f"{o['tolerance']} | `{o['command']}`"
+        )
     llms_full.extend(["", "## Method Blueprints (186)"])
     for r in records:
         llms_full.append(
-            f"- **{r['name']}** (`{r['engine']}`, {r['category']} / {r['subsection']}): {r['sovereign_upgrade']}"
+            f"- **{r['name']}** (`{r['engine']}`, "
+            f"{r['category']} / {r['subsection']}): {r['sovereign_upgrade']}"
         )
     (out_dir / "llms-full.txt").write_text("\n".join(llms_full) + "\n", encoding="utf-8")
 
@@ -288,7 +318,19 @@ def emit_catalog_exports(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
 
     buf = io.StringIO()
     writer = csv.writer(buf)
-    writer.writerow(["id", "name", "category", "subsection", "engine", "focus", "legacy_gap", "sovereign_upgrade", "tags"])
+    writer.writerow(
+        [
+            "id",
+            "name",
+            "category",
+            "subsection",
+            "engine",
+            "focus",
+            "legacy_gap",
+            "sovereign_upgrade",
+            "tags",
+        ]
+    )
     for r in records:
         writer.writerow(
             [
@@ -377,12 +419,25 @@ def update_readme(bundle: Dict[str, Any]) -> None:
     if not readme.exists():
         return
     txt = readme.read_text(encoding="utf-8")
+    engines_line = (
+        f"- **Sovereign Engines:** {len(bundle['pillars'])} "
+        "(`quantum_dft`, `force_fields`, `sqm_vibronic`, `coarse_grained`, "
+        "`enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`)"
+    )
+    bp_line = (
+        f"- **Method Blueprints:** {bundle['blueprints']['total']} "
+        "sovereign blueprints in `data/method_blueprints.json`"
+    )
+    oracles_line = (
+        f"- **Verification Oracles:** {len(bundle['prd'].get('oracles', []))} "
+        "gates in `studio/prds/benchmarks.prd.json`"
+    )
     summary = "\n".join(
         [
             "<!-- AQL_CATALOG_START -->",
-            f"- **Sovereign Engines:** {len(bundle['pillars'])} (`quantum_dft`, `force_fields`, `sqm_vibronic`, `coarse_grained`, `enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`)",
-            f"- **Method Blueprints:** {bundle['blueprints']['total']} sovereign blueprints in `data/method_blueprints.json`",
-            f"- **Verification Oracles:** {len(bundle['prd'].get('oracles', []))} gates in `studio/prds/benchmarks.prd.json`",
+            engines_line,
+            bp_line,
+            oracles_line,
             f"- **Live Studio:** {LIVE_URL}",
             "<!-- AQL_CATALOG_END -->",
         ]
