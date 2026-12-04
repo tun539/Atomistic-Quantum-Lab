@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import run_engine
 from atomistic_lab.method_matrix import bibtex_text, csv_text, search_blueprints, taxonomy_tree
+from atomistic_lab.ml_suite import OPTIMIZERS, run_optimizer
 from atomistic_lab.registry import PILLAR_MAP, PILLARS, VERSION
 
 
@@ -110,6 +111,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--query", default="", help="Extra workflow query context")
     p_rec.add_argument("--limit", type=int, default=6, help="Max matching blueprints to include")
 
+    p_opt = sub.add_parser("optimize", parents=[shared], help="Run AI/ML/DL/RL & Quantum optimizers")
+    p_opt.add_argument(
+        "task",
+        nargs="?",
+        default="all",
+        choices=["all"] + sorted(OPTIMIZERS),
+        help="Optimizer task (default: all)",
+    )
+
     return parser
 
 
@@ -180,6 +190,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "recommend":
         rec = recommend(system=args.system, budget=args.budget, query=args.query, limit=args.limit)
         _emit(rec, True if not as_agent else False, as_agent)
+        return 0
+
+    if args.command == "optimize":
+        res = run_optimizer(args.task)
+        _emit(res, True if not as_agent else False, as_agent)
         return 0
 
     return 1

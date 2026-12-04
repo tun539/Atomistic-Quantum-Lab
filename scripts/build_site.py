@@ -294,8 +294,8 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
             "Hardware WebGL2 9-engine workbench (7 atomistic + 9 quantum phenomena + quantum turbulence)"
         ),
         (
-            f"- [198 Sovereign Methods]({LIVE_URL}methods.html): "
-            "Searchable architecture & bug-fix matrix + BibTeX exporter"
+            f"- [199 Sovereign Methods]({LIVE_URL}methods.html): "
+            "Searchable architecture & bug-fix matrix + Colab/BibTeX exporter"
         ),
         (
             f"- [3D Structure & QM/MM]({LIVE_URL}structure.html): "
@@ -321,7 +321,7 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
             f"- **{o['oracle']}**: {o['reference_system']} | "
             f"{o['tolerance']} | `{o['command']}`"
         )
-    llms_full.extend(["", "## Method Blueprints (186)"])
+    llms_full.extend(["", f"## Method Blueprints ({len(records)})"])
     for r in records:
         llms_full.append(
             f"- **{r['name']}** (`{r['engine']}`, "

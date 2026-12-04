@@ -17,6 +17,8 @@ Install these standard runtime tools first before setting up local execution or 
 |---|---|---|---|
 | **Python** | `3.10`, `3.11`, or `3.12` | https://www.python.org/downloads/ | Runs all 9 physics engines, CLI (`aql`), and MCP server (`aql-mcp`) |
 | **uv** *(fast installer)* | Latest | https://docs.astral.sh/uv/ | 10x faster `.venv` creation & reproducible dependency sync |
+| **PyTorch** | `>=2.2` | https://pytorch.org/ | Runs GPU/CPU Neural-XC, VQE autograd, Committee UQ & REINFORCE notebooks |
+| **JupyterLab** | `>=4.0` | https://jupyter.org/ | Runs all 6 local/interactive `.ipynb` notebooks under `notebooks/` |
 | **Node.js** | `20+ LTS` | https://nodejs.org/ | Runs Web bundle checks (`tests/test_web.cjs`) and Chrome CDP E2E tests |
 | **Google Chrome** | Latest | https://www.google.com/chrome/ | Verifies WebGL2 hardware shaders and 2D software canvas fallback |
 | **Git** | Latest | https://git-scm.com/downloads | Clone & sync from `tun539/Atomistic-Quantum-Lab` |
@@ -72,7 +74,15 @@ Instead of cloning dozens of broken upstream research repos, all fixes are unifi
 
 ---
 
-## 5. Connecting AI Agents (`aql-mcp`, 100x Token Reduction)
+## 5. Connecting AI Agents (`aql-mcp`, 100x Token Reduction) & Local Jupyter ML Suite
+
+Install ML/DL/Jupyter extras (`torch`, `scikit-learn`, `scipy`, `matplotlib`, `jupyterlab`, `nbformat`):
+```sh
+pip install -e ".[dev,ml]"
+python notebooks/verify_notebooks.py
+aql optimize all --agent
+jupyter lab notebooks/
+```
 
 Add this `stdio` MCP entry to Antigravity, Cursor, VS Code, or Claude Desktop after installing `pip install -e ".[dev]"`:
 

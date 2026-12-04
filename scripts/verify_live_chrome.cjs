@@ -39,6 +39,8 @@ const ALLOWED_EXTERNAL_PREFIXES = [
   "https://colab.research.google.com/github/tun539/",
   "https://www.python.org/",
   "https://docs.astral.sh/",
+  "https://pytorch.org/",
+  "https://jupyter.org/",
   "https://nodejs.org/",
   "https://www.google.com/chrome",
   "https://pyscf.org/",
@@ -564,7 +566,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         return { cards, cmpRows, links };
       `);
       const badLinks = (mInfo.links || []).filter(h => /^https?:/i.test(h) && !isAllowedUrl(h));
-      assert(mInfo.cards === 198, `Expected 198 method cards, got ${mInfo.cards}`);
+      assert(mInfo.cards === 199, `Expected 199 method cards, got ${mInfo.cards}`);
       assert(mInfo.cmpRows >= 4, "Side-by-side compare table did not populate");
       assert(badLinks.length === 0, `Forbidden outbound links on methods.html: ${badLinks.join(",")}`);
       await checkMobileWidth(ws, "methods.html");
@@ -605,11 +607,13 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         const oracles = document.querySelectorAll("#oracle-tbody tr").length;
         const copilot = document.getElementById("copilot-output").textContent.length;
         const vault = document.querySelectorAll("#vault-tbody tr").length;
-        return { oracles, copilot, vault };
+        const colabs = document.querySelectorAll("#colab-suite-list .setup-card").length;
+        return { oracles, copilot, vault, colabs };
       `);
       assert(eInfo.oracles === 9, `Expected 9 oracle rows, got ${eInfo.oracles}`);
       assert(eInfo.copilot > 40, "AI Copilot recommendation output missing");
       assert(eInfo.vault >= 1, "SHA-256 evidence vault empty after tour");
+      assert(eInfo.colabs === 6, `Expected 6 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
       await checkMobileWidth(ws, "evidence.html");
     }
 

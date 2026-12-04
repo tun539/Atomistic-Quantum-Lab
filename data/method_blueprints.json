@@ -1,7 +1,7 @@
 {
  "schema": "aql-blueprints/1",
  "owner": "tun539",
- "total": 198,
+ "total": 199,
  "blueprints": [
   {
    "id": "532e678226c7",
@@ -15,12 +15,14 @@
     "Recently Added or Updated"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Quantum Chemistry Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Recently Added or Updated"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "7c3b0faebcf4",
@@ -34,12 +36,14 @@
     "Recently Added or Updated"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Force Field Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Recently Added or Updated"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "6061f3a80528",
@@ -53,12 +57,14 @@
     "Recently Added or Updated"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Semi-Empirical Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Recently Added or Updated"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "8e60235a14a3",
@@ -72,12 +78,14 @@
     "Recently Added or Updated"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Coarse-Grained Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Coarse-Grained"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "25d8c5350f3c",
@@ -91,12 +99,38 @@
     "Recently Added or Updated"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Enhanced Sampling Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Recently Added or Updated"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
+  },
+  {
+   "id": "uma_universal_00",
+   "name": "UNA / UMA (Universal Models for Atoms)",
+   "category": "Force Field Method",
+   "categories": [
+    "Force Field Method",
+    "Recently updated"
+   ],
+   "subsection": "Universal Models",
+   "sections": [
+    "Universal Models"
+   ],
+   "engine": "force_fields",
+   "focus": "UMA (Universal Models for Atoms) is a family of pretrained atomistic foundation models derived from the Fairchem ecosystem. It predicts energies and forces for molecular and materials systems and is designed to provide a strong starting point for...",
+   "legacy_gap": "Typos (UNA/UMA) and fragmented checkpoints lack OOD phonon Hessian validation",
+   "sovereign_upgrade": "Unified with SO(3) radial-angular kernel, D-optimal DFT selection & live 3D Cu phonon dynamics",
+   "tags": [
+    "Universal Models",
+    "Equivariant",
+    "Unified Registry"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "81d157991003",
@@ -110,12 +144,14 @@
     "Recently Added or Updated"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Recently Added or Updated atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "QM/MM Method (Recently updated / Recently Added or Updated): debugged & integrated inside tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "QM/MM"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "e811eb783024",
@@ -131,13 +167,15 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "is a universal atomistic foundation model for energies, forces, and related properties across molecules, materials, and heterogeneous systems. It is distributed through the Fairchem ecosystem and is intended for zero- or",
+   "focus": "UMA is a universal atomistic foundation model for energies, forces, and related properties across molecules, materials, and heterogeneous systems. It is distributed through the Fairchem ecosystem and is intended for zero- or low-shot atomistic prediction...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential",
     "Foundation Model"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "3bc0bf8e52ef",
@@ -153,13 +191,15 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "is a transferable equivariant neural network potential trained on the OMol25 dataset. It predicts energies and forces for broad organic and inorganic molecular chemistry, including metal complexes, biomolecules, and elec",
+   "focus": "Trained on the Open Molecules 2025 (OMol25) dataset, containing more than 100 million high-accuracy DFT calculations at the ωB97M-V/def2-TZVPD level. Orb-V3 is an equivariant transferable potential for energies and forces across diverse molecular systems,...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "E(3) Equivariant",
     "Neural Architecture"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "0ac213c4d875",
@@ -175,12 +215,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "is a pretrained foundation model for materials simulation. It learns atomistic energies and forces from large-scale materials data and can be used for structure relaxation, molecular dynamics, and materials property pred",
+   "focus": "MatterSim is a pretrained atomistic foundation model for materials simulation. It learns energies and forces from broad materials data and supports structure relaxation, molecular dynamics, and property prediction across inorganic materials and molecules.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Foundation Model"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4b53c1e215b6",
@@ -196,14 +238,16 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "is an E(3)-equivariant graph neural network potential designed for accurate and efficient molecular-dynamics simulations of materials. It provides pretrained universal potentials and supports distributed training and inf",
+   "focus": "SevenNet is an E(3)-equivariant graph neural network potential for efficient materials simulation. It offers pretrained universal potentials as well as tools for training and distributed inference, with energies, forces, and stresses as primary atomistic...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "E(3) Equivariant",
     "Universal Potential",
     "Neural Architecture"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "20613c35da21",
@@ -219,12 +263,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "is an equivariant message-passing architecture for atomistic potentials. Its higher-order body correlations support accurate energy, force, stress, and property prediction while remaining efficient enough for molecular d",
+   "focus": "MACE provides fast and accurate machine learning interatomic potentials with higher order equivariant message passing.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "E(3) Equivariant"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "bbd19698a68c",
@@ -238,12 +284,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeePKS-kit is a program to generate accurate energy functionals for quantum chemistry systems, for both perturbative scheme (DeePHF) and self-consistent scheme (DeePKS).",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "200625cde4d3",
@@ -257,12 +305,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Implementation of a machine-learned density functional.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Neural Architecture"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "03746541ab7f",
@@ -276,12 +326,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Machine Learning for Molecular Orbital Theory, they offer analytic gradient.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "c9c1f86f259f",
@@ -295,12 +347,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Pushing the Frontiers of Density Functionals by Solving the Fractional Electron Problem.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "a466219d3d2c",
@@ -314,16 +368,18 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Completing density functional theory by machine-learning hidden messages from molecules.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "105e8d2138e2",
-   "name": "FemiNet",
+   "name": "FermiNet (FemiNet)",
    "category": "Quantum Chemistry Method",
    "categories": [
     "Quantum Chemistry Method"
@@ -333,12 +389,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "FermiNet is a neural network for learning highly accurate ground state wavefunctions of atoms and molecules using a variational Monte Carlo approach.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "86c1c5ac8e6e",
@@ -352,12 +410,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PauliNet builds upon HF or CASSCF orbitals as a physically meaningful baseline and takes a neural network approach to the SJB wavefunction in order to correct this baseline towards a high-accuracy solution.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "0fc4d27fd93b",
@@ -371,12 +431,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeepErwin is python package that implements and optimizes wave function models for numerical solutions to the multi-electron Schrödinger equation.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "a7660c44fbad",
@@ -390,12 +452,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "JAX-DFT implements one-dimensional density functional theory (DFT) in JAX. It uses powerful JAX primitives to enable JIT compilation, automatic differentiation, and high-performance computation on GPUs.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "f49ac84e6d03",
@@ -409,12 +473,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Improving the accuracy of Moller-Plesset perturbation theory with neural networks",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "fdc54154d770",
@@ -428,12 +494,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Deep neural networks for density functional theory Hamiltonian.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "860f74baf010",
@@ -447,12 +515,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "General framework for E(3)-equivariant neural network representation of density functional theory Hamiltonian",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "f292ceedf55b",
@@ -466,12 +536,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "kdft: The Kernel Density Functional (KDF) code allows generating ML-based DFT functionals.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "653ba518b685",
@@ -485,12 +557,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "ML-DFT: Machine learning for density functional approximations This repository contains the implementation for the kernel ridge regression based density functional approximation method described in the paper \"Quantum chemical accuracy from density...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "9b664c4e3f14",
@@ -504,12 +578,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "this work proposed a deep-learning approach to KS-DFT. First, in contrast to the conventional SCF loop, directly minimizing the total energy by reparameterizing the orthogonal constraint as a feed-forward computation. They prove that such an approach has...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "1f11e96046bb",
@@ -523,12 +599,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Unifying machine learning and quantum chemistry with a deep neural network for molecular wavefunctions",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "c41c808f206a",
@@ -542,12 +620,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Tools for training and evaluating CIDER functionals for use in Density Functional Theory calculations.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "daacbc2b40c2",
@@ -561,16 +641,18 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This work demonstrates how machine learning can extend the applicability of the RPA to larger system sizes, time scales, and chemical spaces.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "b8243a288a07",
-   "name": "\u0394OF-MLFF",
+   "name": "ΔOF-MLFF",
    "category": "Quantum Chemistry Method",
    "categories": [
     "Quantum Chemistry Method"
@@ -580,12 +662,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "ΔOF-MLFF: a Δ-machine learning model for obtaining Kohn–Sham accuracy from orbital-free density functional theory (DFT) calculations",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "c03980068e4b",
@@ -599,12 +683,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PairNet: A molecular orbital based machine learning model for predicting accurate CCSD(T) correlation energies. The model, named as PairNet, shows excellent transferability on several public data sets using features inspired by pair natural orbitals(PNOs).",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "7e9004e59a10",
@@ -618,12 +704,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "SPAHM(a,b): encoding the density information from guess Hamiltonian in quantum machine learning representations",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "08c8baae01aa",
@@ -637,12 +725,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "GradDFT is a JAX-based library enabling the differentiable design and experimentation of exchange-correlation functionals using machine learning techniques.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "62859a8679fe",
@@ -656,12 +746,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "lapnet: A JAX implementation of the algorithm and calculations described in Forward Laplacian: A New Computational Framework for Neural Network-based Variational Monte Carlo.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "d4460997fc8b",
@@ -675,12 +767,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "M-OFDFT is a deep-learning implementation of orbital-free density functional theory that achieves DFT-level accuracy on molecular systems but with lower cost complexity, and can extrapolate to much larger molecules than those seen during training",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "c5202edf96eb",
@@ -694,12 +788,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "we present a parameterized representation for learning the mapping from a molecular configuration to its corresponding density matrix using the Atomic Cluster Expansion (ACE) framework, which preserves the physical symmetries of the mapping, including...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "4319eb4e9c5f",
@@ -713,12 +809,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Artificial neural networks (NN) are universal function approximators and have shown great ability in computing the ground state energy of the electronic Schrödinger equation, yet NN has not established itself as a practical and accurate approach to solving...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "734fbbc90475",
@@ -732,12 +830,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Generate and predict molecular electron densities with Euclidean Neural Networks",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "E(3) Equivariant"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "9d03a4f485d5",
@@ -751,12 +851,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This is the official Implementation of the DeepDFT model for charge density prediction.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "464411275c66",
@@ -770,12 +872,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "System-specific density functional recommender",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "1495e1889c0c",
@@ -789,12 +893,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "EG-XC: The accuracy of density functional theory hinges on the approximation of nonlocal contributions to the exchange-correlation (XC) functional. To date, machine-learned and human-designed approximations suffer from insufficient accuracy, limited...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "bd2266f3787a",
@@ -808,12 +914,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Machine learning methods are promising in significantly accelerating charge density prediction, yet existing approaches either lack accuracy or scalability. They propose a recipe that can achieve both. In particular, they identify three key ingredients:...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "718a4f535ac9",
@@ -827,12 +935,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We have developed an approach for physics-informed training of flexible empirical density functionals. In this approach, the “physics knowledge” is transferred from PBE, or any other exact-constraints-based functional, using local exchange−correlation...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "cec21c09b7c5",
@@ -846,12 +956,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "SchrödingerNet offers a novel approach to solving the full electronic-nuclear Schrödinger equation (SE) by defining a custom loss function designed to equalize local energies throughout the system.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "03606cbc5552",
@@ -865,12 +977,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Quantum Machine Learning by learning one-body reduced density matrices in the AO basis.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "bbd10b495f3e",
@@ -884,12 +998,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This package provides a python realization of the multi-task EGNN (equivariant graph neural network) for molecular electronic structure described in the paper \"Multi-task learning for molecular electronic structure approaching coupled-cluster accuracy\".",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "7212aa3f0151",
@@ -903,12 +1019,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We propose adaptive hybrid functionals, generating optimal exact exchange admixture ratios on the fly using data- efficient quantum machine learning models with negligible overhead. The adaptive Perdew-Burke-Ernzerhof hybrid density functional (aPBE0)...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "1bbc4eb075c6",
@@ -922,12 +1040,14 @@
     "Core"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "In this work, we present Skala, a modern deep learning-based XC functional that bypasses expensive hand-designed features by learning representations directly from data. Skala achieves chemical accuracy for atomization energies of small molecules while...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "feb13de136bc",
@@ -941,12 +1061,14 @@
     "Quantum Monte Carlo"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Quantum Monte Carlo atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeepQMC implements variational quantum Monte Carlo for electrons in molecules, using deep neural networks written in PyTorch as trial wave functions.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "QMC / Sampling"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "23f92a758e14",
@@ -960,12 +1082,14 @@
     "Quantum Monte Carlo"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Quantum Monte Carlo atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This package provides an implementation of the Orbformer wave function foundation model.",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "QMC / Sampling"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "1dd028119fe7",
@@ -979,12 +1103,14 @@
     "Green Function"
    ],
    "engine": "quantum_dft",
-   "focus": "Sovereign Green Function atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeepGreen: The many-body Green's function provides access to electronic properties beyond density functional theory level in ab inito calculations. It present proof-of-concept benchmark results for both molecules and simple periodic systems, showing that...",
    "legacy_gap": "Isolated SCF/VMC loops lack unified fractional-spin diagnostics & browser 3D nodal orbital preview",
    "sovereign_upgrade": "Couples exact STO-3G FCI, Slater-Jastrow VMC cusp, Neural-XC mixing & 2-qubit UCCSD VQE with live 3D lobes",
    "tags": [
     "Green Function"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "01_Quantum_DFT_NeuralXC_VQE_DL.ipynb"
   },
   {
    "id": "263898bd3f1a",
@@ -998,12 +1124,14 @@
     "Kernel Methods"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Kernel Methods atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "They propose a novel density-based method which involves computing \"Wigner kernels\".",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Kernel Methods"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "2f450afd9d96",
@@ -1017,12 +1145,14 @@
     "Kernel Methods"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Kernel Methods atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Symmetric Gradient Domain Machine Learning, focusing on kernel-based representations for molecular force fields.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Kernel Methods"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "8138801ccdc0",
@@ -1036,12 +1166,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeePMD: A package designed to minimize the effort required to build deep learning based model of interatomic potential energy and force field and to perform molecular dynamics.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "54d5dbf0124e",
@@ -1055,12 +1187,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This package is part of QUantum mechanics and Interatomic Potentials Part of the QUantum mechanics and Interatomic Potentials package, using Gaussian process regression for invariant potentials.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "283ab224f694",
@@ -1074,12 +1208,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "QUIP: The QUIP package is a collection of software tools to carry out molecular dynamics simulations. It implements a variety of interatomic potentials and tight binding quantum mechanics, and is also able to call external packages, and serve as plugins to...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "52210067c99f",
@@ -1093,12 +1229,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Embedded Atomic Neural Network (EANN) is a physically-inspired neural network framework. The EANN package is implemented using the PyTorch framework used to train interatomic potentials, dipole moments, transition dipole moments and polarizabilities of...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "921adb357434",
@@ -1112,12 +1250,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Recursively embedded atom neural network (REANN) is a PyTorch-based end-to-end multi-functional Deep Neural Network Package for Molecular, Reactive and Periodic Systems.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "dd689ca50381",
@@ -1131,12 +1271,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Field-induced Recursively embedded atom neural network (FIREANN) is a PyTorch-based end-to-end multi-functional Deep Neural Network Package for Molecular, Reactive and Periodic Systems under the presence of the external field with rigorous rotational...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "d6e4c8ba6312",
@@ -1150,12 +1292,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "SCFNN: A self consistent field neural network (SCFNN) model.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "a6981f8b98be",
@@ -1169,12 +1313,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "TorchANI is a pytorch implementation of ANI model.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "bbdbe8c6846d",
@@ -1188,12 +1334,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Mathematica programs for choosing the best basis of permutational invariant polynomials for fitting a potential energy surface",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "527aa9f43153",
@@ -1207,12 +1355,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "RuNNer: A program package for constructing high-dimensional neural network potentials,4G-HDNNPs,3G-HDNNPs.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "6dc3e93273dd",
@@ -1226,12 +1376,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "aenet: The Atomic Energy NETwork (ænet) package is a collection of tools for the construction and application of atomic interaction potentials based on artificial neural networks.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4aefb77103d1",
@@ -1245,12 +1397,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This package provides functionality for computing an atomic environment vector (AEV), as well as its Jacobian and Hessian.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "6341cf7db969",
@@ -1264,12 +1418,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "TensorMol: A packages of NN model chemistry, contains Behler-Parrinello with electrostatics, Many Body Expansion Bonds in Molecules NN, Atomwise, Forces, Inductive Charges.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "18fbbeb0888c",
@@ -1283,12 +1439,14 @@
     "Not based on Graph Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Not based on Graph Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "In PairFE-Net, an atomic structure is encoded using pairwise nuclear repulsion forces",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Not based on Graph Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "c46b093bccc2",
@@ -1302,12 +1460,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "NequIP is an open-source code for building E(3)-equivariant interatomic potentials.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "e06d293487b2",
@@ -1321,12 +1481,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Euclidean neural networks,The aim of this library is to help the development of E(3) equivariant neural networks. It contains fundamental mathematical operations such as tensor products and spherical harmonics.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "27e988bfdcce",
@@ -1340,12 +1502,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "XequiNet is an equivariant graph neural network for predicting the properties of chemical molecules or periodical systems.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "53515aeeff94",
@@ -1359,12 +1523,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "SchNet is a deep learning architecture that allows for spatially and chemically resolved insights into quantum-mechanical observables of atomistic systems.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "d7c3e897b657",
@@ -1378,12 +1544,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "SchNetPack aims to provide accessible atomistic neural networks that can be trained and applied out-of-the-box, while still being extensible to custom atomistic architectures. contains `schnet`,`painn`,`filedschnet`,`so3net`",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "bcaf09652d38",
@@ -1397,12 +1565,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Implementation of G-SchNet - a generative model for 3d molecular structures.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "46c6838f10c9",
@@ -1416,12 +1586,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "9824fec703a3",
@@ -1435,12 +1607,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Directional Message Passing Neural Network.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "38d93349eb34",
@@ -1454,12 +1628,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "GemNet: Universal Directional Graph Neural Networks for Molecules",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "cf475b4c5361",
@@ -1473,12 +1649,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DeepMoleNet is a deep learning package for molecular properties prediction.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "376d2cbb320a",
@@ -1492,12 +1670,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AirNet: A new GNN-based deep molecular model by MindSpore.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "2db8679a7001",
@@ -1511,12 +1691,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "TorchMD-NET provides graph neural networks and equivariant transformer neural networks potentials for learning molecular potentials.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ceb37d9d6df1",
@@ -1530,12 +1712,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "About Graph neural network potential with charge-transfer with nequip model.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4cb36390efc0",
@@ -1549,12 +1733,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We demonstrate that force-centric GNN models without any explicit physical constraints are able to predict atomic forces more accurately than state-of-the-art energy centric GNN models, while being faster both in training and inference.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ebbde58a4bbe",
@@ -1568,12 +1754,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DIG: A library for graph deep learning research.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "e4262018a17a",
@@ -1587,12 +1775,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Spherical Channels for Modeling Atomic Interactions",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "557d461c2842",
@@ -1606,12 +1796,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Rotation Invariant Graph Neural Networks using Spin Convolutions.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "862b99781a35",
@@ -1625,12 +1817,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "VisNet: a scalable and accurate geometric deep learning potential for molecular dynamics simulation",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "67dfa0bcc4f8",
@@ -1644,12 +1838,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "alignn: The Atomistic Line Graph Neural Network ((curated in AQL) introduces a new graph convolution layer that explicitly models both two and three body interactions in atomistic systems.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "1f7b6fde3b41",
@@ -1663,12 +1859,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Repository for training, testing and developing machine learned force fields using the So3krates model.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "0b5be2435ea6",
@@ -1682,12 +1880,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Contains the five equivariant transformer models about the spice datasets((curated in AQL)",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "cef2e28b43f0",
@@ -1701,12 +1901,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Spatial Attention Kinetic Networks with E(n)-Equivariance",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4f390e4146f2",
@@ -1720,12 +1922,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Pytorch implementation for the manuscript Representation Learning on Biomolecular Structures using Equivariant Graph Attention",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "bc1880979de0",
@@ -1739,12 +1943,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Graph Neural Network With Local Frame for Molecular Potential Energy Surface",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ba835302f859",
@@ -1758,12 +1964,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We propose Cormorant, a rotationally covariant neural network architecture for learning the behavior and properties of complex many-body physical systems.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "1e015699b6bc",
@@ -1777,12 +1985,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Generalizing Convolutional Neural Networks for Equivariance to Lie Groups on Arbitrary Continuous Data",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "8a118a9932fa",
@@ -1796,12 +2006,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Neural network potentials based on graph neural networks and equivariant transformers",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "c13db9fa6332",
@@ -1815,12 +2027,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "On the Inclusion of Charge and Spin States in Cartesian Tensor Neural Network Potentials",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "08167b6ad10c",
@@ -1834,12 +2048,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Equiformer: Equivariant Graph Attention Transformer for 3D Atomistic Graphs",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "47ae95f09a20",
@@ -1853,12 +2069,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Inspired by fragmentation-based methods, we propose the Long-Short-Range Message-Passing (LSR-MP) framework as a generalization of the existing equivariant graph neural networks (EGNNs) with the intent to incorporate long-range interactions efficiently and...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "6ea3543f422c",
@@ -1872,12 +2090,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AP-Net: An atomic-pairwise neural network for smooth and transferable interaction potentials",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "163602e404ac",
@@ -1891,12 +2111,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Uni-Mol+ first generates a raw 3D molecule conformation from inexpensive methods such as RDKit. Then, the raw conformation is iteratively updated to its target DFT equilibrium conformation using neural networks, and the learned conformation will be used to...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "c336ac98b283",
@@ -1910,12 +2132,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Inspired by differential geometry and physics, we introduce equivariant local complete frames to graph neural networks, such that tensor information at given orders can be projected onto the frames.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "459cf4a73fc2",
@@ -1929,12 +2153,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "LeftNet: A New Perspective on Building Efficient and Expressive 3D Equivariant Graph Neural Networks",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "e68b0bb74240",
@@ -1948,12 +2174,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "we propose a transformer architecture called SO3krates that combines sparse equivariant representations.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "cca6b54fab9c",
@@ -1967,12 +2195,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "LEIGNN: A lightweight equivariant interaction graph neural network (LEIGNN) that can enable accurate and efficient interatomic potential and force predictions in crystals. Rather than relying on higher-order representations, LEIGNN employs a scalar-vector...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ba741b8198d1",
@@ -1986,12 +2216,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Multi-fidelity GNNs for drug discovery and quantum mechanics",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "cdc61f4387c1",
@@ -2005,12 +2237,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "GPIP: Geometry-enhanced Pre-training on Interatomic Potentials.they propose a geometric structure learning framework that leverages the unlabeled configurations to improve the performance of MLIPs. Their framework consists of two stages: firstly, using CMD...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "2304bb8929ae",
@@ -2024,12 +2258,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Official repository for the paper \"Higher Rank Irreducible Cartesian Tensors for Equivariant Message Passing\". It is built upon the ALEBREW repository and implements irreducible Cartesian tensors and their products.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "91a0f99d4299",
@@ -2043,12 +2279,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "CHGNet: A pretrained universal neural network potential for charge-informed atomistic modeling (see publication)",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4d4e8ddb053d",
@@ -2062,12 +2300,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "GPTFF(graph-based pre-trained transformer forcefield): A high-accuracy out-of-the-box universal AI force field for arbitrary inorganic materials",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "3b92fd41b4c2",
@@ -2081,12 +2321,14 @@
     "Graph Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Graph Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "cace: The Cartesian Atomic Cluster Expansion (CACE) is a new approach for developing machine learning interatomic potentials. This method utilizes Cartesian coordinates to provide a complete description of atomic environments, maintaining interaction body...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Graph Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "f7c0d591eb5e",
@@ -2100,12 +2342,14 @@
     "Transformer Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Spookynet: Learning force fields with electronic degrees of freedom and nonlocal effects.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Transformer Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "34a389d790fc",
@@ -2119,12 +2363,14 @@
     "Transformer Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Transformer Interatomic Potential (TrIP): a chemically sound potential based on the SE(3)-Transformer",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Transformer Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "2ca8ba7f9a0b",
@@ -2138,12 +2384,14 @@
     "Transformer Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "E3x is a JAX library for constructing efficient E(3)-equivariant deep learning architectures built on top of Flax. The goal is to provide common neural network building blocks for E(3)-equivariant architectures to make the development of models operating...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Transformer Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "509090047327",
@@ -2157,12 +2405,14 @@
     "Transformer Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "EScAIP: Efficiently Scaled Attention Interatomic Potential.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Transformer Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4503f955cdfa",
@@ -2176,12 +2426,14 @@
     "Transformer Domain Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Transformer Domain Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Our findings suggest that Transformers can learn many of the graph-based inductive biases typically built into current ML models for chemistry—while doing so more flexibly.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Transformer Domain Models"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "4e2bc035c007",
@@ -2195,12 +2447,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains the Egret family of neural network potentials, developed by Rowan using the MACE architecture.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ae9d8e10138c",
@@ -2214,12 +2468,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "eSEN: The resulting model, eSEN, provides state-of-the-art results on a range of physical property prediction tasks,",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "a5799e20c4a1",
@@ -2233,12 +2489,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains reference AIMNet implementation along with some examples and benchmarks.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "79745af25716",
@@ -2252,12 +2510,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AIMNet2: A general-purpose neural network potential for organic and element-organic molecules. AIMNet2 uses learned atomic representations with charge-aware interactions to predict molecular energies, forces, and related quantum-chemical properties.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "e89b1f7e28a3",
@@ -2271,12 +2531,14 @@
     "Universal Models"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Universal Models atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains pretrained MACE-OFF23 transferable organic force fields. The models use equivariant message passing to predict energies and forces for organic molecules and are intended for geometry optimization and molecular-dynamics workflows.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Universal Potential"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "3ebcd871bca9",
@@ -2290,12 +2552,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PAMNet(Physics-aware Multiplex Graph Neural Network) is an improved version of MXMNet and outperforms state-of-the-art baselines regarding both accuracy and efficiency in diverse tasks including small molecule property prediction, RNA 3D structure...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "183384e35e95",
@@ -2309,12 +2573,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "grappa: A machine-learned molecular mechanics force field using a deep graph attentional network",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "7fc4ec23f72c",
@@ -2328,12 +2594,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Extensible Surrogate Potential of Ab initio Learned and Optimized by Message-passing Algorithm.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "8b2f64af61af",
@@ -2347,12 +2615,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "FeNNol is a library for building, training and running neural network potentials for molecular simulations. It is based on the JAX library and is designed to be fast and flexible.",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "5a2678246f3d",
@@ -2366,12 +2636,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "In this study, we address this issue using a modern data-driven approach, developing ByteFF, an Amber-compatible force field for drug-like molecules. To create ByteFF, we generated an expansive and highly diverse molecular dataset at the B3LYP-D3(BJ)/DZVP...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "c17f0f75f7b8",
@@ -2385,12 +2657,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Graph-Based Force Fields Model to parameterize Force Fields by Graph Attention Networks",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "8ad4f0181357",
@@ -2404,12 +2678,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "ARROW-NN: The simulation conda package contains the InterX ARBALEST molecular dynamics simulation software along with all the necessary database files to run ARROW-NN molecular simulations",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "515d17cdb979",
@@ -2423,12 +2699,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "It present an integrated non-reactive hybrid model, AMOEBA+NN, which employs the AMOEBA potential for the short- and long-range non-bonded interactions and an NNP to capture the remaining local (covalent) contributions",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "add1743eae5b",
@@ -2442,12 +2720,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository hosts the source code for creating a machine learning-based force field (MLFF) for molecular dynamics (MD) simulations of lithium battery electrolytes. Whether you're interested in simulating lithium battery electrolytes or other types of...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "ecd78bdd4681",
@@ -2461,12 +2741,14 @@
     "Empirical Force Fields"
    ],
    "engine": "force_fields",
-   "focus": "Sovereign Empirical Force Fields atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We introduce ResFF, a hybrid machine learning force field that employs deep residual learning to integrate explicit physics-based bonded terms with residual corrections from a lightweight equivariant neural network. Through a three-stage joint...",
    "legacy_gap": "Static RMSE fails on OOD strained lattices without uncertainty quantification or Hessian checks",
    "sovereign_upgrade": "Combines SO(3) radial/angular kernel + finite-diff phonon Hessian + committee uncertainty + D-optimal active selection",
    "tags": [
     "Empirical Force Fields"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "bf3426450d89",
@@ -2480,12 +2762,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Rascaline is a library for the efficient computing of representations for atomistic machine learning also called \"descriptors\" or \"fingerprints\". These representations can be used for atomistic machine learning (ml) models including ml potentials,...",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "57bee2dbc79a",
@@ -2499,12 +2783,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AIRS is a collection of open-source software tools, datasets, and benchmarks associated with our paper entitled “Artificial Intelligence for Science in Quantum, Atomistic, and Continuum Systems”.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "589da639acf4",
@@ -2518,12 +2804,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PyTorch implementation for PhAST: Physics-Aware, Scalable and Task-specific GNNs for Accelerated Catalyst Design",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "16e78e6c4c5f",
@@ -2537,16 +2825,18 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Pytorch differentiable molecular dynamics",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "1e8e38c6d768",
-   "name": "NerualForceFild",
+   "name": "NeuralForceField (NerualForceFild)",
    "category": "Force Field Method",
    "categories": [
     "Force Field Method"
@@ -2556,12 +2846,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "NeuralForceField (NerualForceFild): The Neural Force Field (NFF) code is an API based on SchNet, DimeNet, PaiNN and DANN. It provides an interface to train and evaluate neural networks for force fields. It can also be used as a property predictor that uses both 3D geometries...",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "683b7607ab62",
@@ -2575,12 +2867,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "NNPOps: The goal of this project is to promote the use of neural network potentials (NNPs) by providing highly optimized, open-source implementations of bottleneck operations that appear in popular potentials.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "99daae72d5cf",
@@ -2594,12 +2888,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "JAX MD is a functional and data driven library. Data is stored in arrays or tuples of arrays and functions transform data from one state to another.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "fb22de414781",
@@ -2613,12 +2909,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AQML is a mixed Python/Fortran/C++ package, intends to simulate quantum chemistry problems through the use of the fundamental building blocks of larger systems.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "eb26b51fca2d",
@@ -2632,12 +2930,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Training and simulating MD with ML force fields",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "46855b390631",
@@ -2651,12 +2951,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Amp: A modular approach to machine learning in atomistic simulations",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "a5cf22b26dcb",
@@ -2670,12 +2972,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "HIPPYNN: a modular library for atomistic machine learning with pytorch.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "7797993a4b23",
@@ -2689,12 +2993,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "FLARE is an open-source Python package for creating fast and accurate interatomic potentials.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "7f390bd881c3",
@@ -2708,12 +3014,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Synthetic pre-training for neural-network interatomic potentials",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "226010f647ef",
@@ -2727,12 +3035,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "General machine learning potentials (MLP) training for molecular systems in gas phase and solution",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "439809a90e04",
@@ -2748,12 +3058,14 @@
     "Core"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "NNP/MM embeds a Neural Network Potential into a conventional molecular mechanical (MM) model. We have implemented this using the Custom QM/MM features of NAMD 2.13, which interface NAMD with the TorchANI NNP python library developed by the Roitberg and...",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "37d8f65924eb",
@@ -2767,12 +3079,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Data and code for Graph neural network Accelerated Molecular Dynamics.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "d751014adf15",
@@ -2786,12 +3100,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Here we report a development of universal NNP called PreFerred Potential (PFP), which is able to handle any combination of 45 elements. Particular emphasis is placed on the datasets, which include a diverse set of virtual structures used to attain the...",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "028d49e8c5f7",
@@ -2805,12 +3121,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "universal neural network interatomic potential inspired by iterative electronic relaxations.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "3d6f8717e8dd",
@@ -2824,12 +3142,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository provides ready-to-use software for high-dimensional neural network potentials in computational physics and chemistry.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "04b995e0f773",
@@ -2843,12 +3163,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Official implementation of ChargeE3Net, introduced in Higher-Order Equivariant Neural Networks for Charge Density Prediction in Materials.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "b4d89d4ef383",
@@ -2862,12 +3184,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This is a JAX implementation of Polarizable Charge Equilibrium (PQEq) and DFT-D3 dispersion correction.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "afa0d71dc810",
@@ -2881,12 +3205,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "AlF_dimer: a global potential for AlF-AlF dimer",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "028508f80d94",
@@ -2900,12 +3226,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Schrodinger-ANI: A neural network potential energy function for use in drug discovery, with chemical element support extended from 41% to 94% of druglike molecules based on ChEMBL.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "46aa950c9501",
@@ -2919,12 +3247,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "CCSD(T) potential for water, interfaced with TTM3-F",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "15b4361bfebf",
@@ -2938,12 +3268,14 @@
     "Tools & Potentials"
    ],
    "engine": "catalysis_kinetics",
-   "focus": "Sovereign Tools & Potentials atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Graph Inference on Molecular Topology. A package for modelling, learning, and inference on molecular topological space written in Python and TensorFlow.",
    "legacy_gap": "Static adsorption tables ignore coverage-dependent microkinetic volcano shifts",
    "sovereign_upgrade": "Sabatier TOF microkinetic solver + BEP scaling + 3D slab adsorption sites & RDKit validation",
    "tags": [
     "Tools & Potentials"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "05_RL_Catalysis_Quantum_Control_Suite.ipynb"
   },
   {
    "id": "c152da5325c2",
@@ -2957,12 +3289,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We present Deep Atomic Density-Based Tight-Binding (DeePaTB), a novel machine learning-based semi-empirical quantum mechanical (ML-SQM) framework, developed upon our recently proposed atomic density-based tight-binding (aTB) method, which can generate the...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "1e3460e2accb",
@@ -2976,12 +3310,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "OrbNet Denali: A machine learning potential for biological and organic chemistry with semi-empirical cost and DFT accuracy.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "ae8e05d0eac7",
@@ -2995,12 +3331,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "INFORMING GEOMETRIC DEEP LEARNING WITH ELECTRONIC INTERACTIONS TO ACCELERATE QUANTUM CHEMISTRY",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "7946b90c576d",
@@ -3014,12 +3352,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "OrbNet-Spin incorporates a spin-polarized treatment into the underlying semiempirical quantum mechanics orbital featurization and adjusts the model architecture accordingly while maintaining the geometrical constraints.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "3dac75464e47",
@@ -3033,12 +3373,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Machine Learned Hückel Theory: Interfacing Physics and Deep Neural Networks. The Hückel Hamiltonian is an incredibly simple tight-binding model known for its ability to capture qualitative physics phenomena arising from electron interactions in molecules...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "92fe51302150",
@@ -3052,12 +3394,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "DFTBML provides a systematic way to parameterize the Density Functional-based Tight Binding (DFTB) semiempirical quantum chemical method for different chemical systems by learning the underlying Hamiltonian parameters rather than fitting the potential...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "DFT / XC"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "99b2c9064811",
@@ -3071,12 +3415,14 @@
     "With SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign With SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Fast, general, and interpretable quantum accuracy remains a challenge. To address it, we introduce Neural Network Extended Tight-Binding (NN-xTB), a Hamiltonian-preserving scheme that augments the GFN2-xTB operator with small, bounded,...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "With SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "cccdd62a8e17",
@@ -3090,12 +3436,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Artificial intelligence-enhanced quantum chemical method with broad applicability.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "6b40c9a08f86",
@@ -3109,12 +3457,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Incorporating Electronic Information into Machine Learning Potential Energy Surfaces via Approaching the Ground-State Electronic Energy as a Function of Atom-Based Electronic Populations.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "692d62ca4399",
@@ -3128,12 +3478,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Delfta: The DelFTa application is an easy-to-use, open-source toolbox for predicting quantum-mechanical properties of drug-like molecules. Using either ∆-learning (with a GFN2-xTB baseline) or direct-learning (without a baseline), the application...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "0ed7caa0568b",
@@ -3147,12 +3499,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "PYSEQM is a Semi-Empirical Quantum Mechanics package implemented in PyTorch.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "65ea9c560500",
@@ -3166,12 +3520,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "MOPAC-ML implements the PM6-ML method, a semiempirical quantum-mechanical computational method that augments PM6 with a machine learning (ML) correction. It acts as a wrapper calling a modified version of MOPAC, to which it provides the ML correction.",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "51c118aca6ca",
@@ -3185,12 +3541,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "XpaiNN@xTB: A model can deal with optimization, and frequency prediction",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "c264b3b6e0d6",
@@ -3204,12 +3562,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "HotPP is an open-source package designed for constructing message passing network interatomic potentials. It facilitates the utilization of arbitrary order Cartesian tensors as messages while maintaining equivalence maintenance",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "1a59b00cd773",
@@ -3223,12 +3583,14 @@
     "Without SQM Feature"
    ],
    "engine": "sqm_vibronic",
-   "focus": "Sovereign Without SQM Feature atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "LiTEN, a novel equivariant neural network with Tensorized Quadrangle Attention (TQA). TQA efficiently models three- and four-body interactions with linear complexity by reparameterizing high-order tensor features via vector operations, avoiding costly...",
    "legacy_gap": "Adiabatic SQM misses excited-state conical intersection branching & Lindblad decoherence",
    "sovereign_upgrade": "Couples SCC tight-binding gap with 2-state MQB Lindblad propagation (QuTiP parity <1e-4) + SMM Zeeman spin crossover",
    "tags": [
     "Without SQM Feature"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "b4d30faeb1b2",
@@ -3242,12 +3604,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Coarse graining for molecular dynamics",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "259672aa2e7c",
@@ -3261,12 +3625,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "We explore the application of SchNet models to obtain a CG potential for liquid benzene, investigating the effect of model architecture and hyperparameters on the thermodynamic, dynamical, and structural properties of the simulated CG systems, reporting...",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "b4895b71c181",
@@ -3280,12 +3646,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "By combining recent deep learning methods with a large and diverse training set of all-atom protein simulations, we here develop a bottom-up CG force field with chemical transferability, which can be used for extrapolative molecular dynamics on new...",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "b99be019a21a",
@@ -3299,12 +3667,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains code, data and tutorial for reproducing the paper \"Machine Learning Coarse-Grained Potentials of Protein Thermodynamics\". (curated in AQL)",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "0bd8f584e109",
@@ -3318,12 +3688,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains a method for training a neural network potential for coarse-grained proteins using unsupervised learning",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "c30d8df6e65f",
@@ -3337,12 +3709,14 @@
     "Core"
    ],
    "engine": "coarse_grained",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Learning coarse-grained force fields for fibrogenesis modeling((curated in AQL)",
    "legacy_gap": "Unconstrained CG potentials lose Boltzmann basin populations & backbone reconstruction fidelity",
    "sovereign_upgrade": "Temperature-steerable flow-matching score field over (phi,psi) wells synced with all-atom backmapping & 1UBQ contacts",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "dfa3d129d7e2",
@@ -3356,12 +3730,14 @@
     "Core"
    ],
    "engine": "enhanced_sampling",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Neural networks-based variationally enhanced sampling",
    "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
    "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "e04562ee92a1",
@@ -3375,12 +3751,14 @@
     "Core"
    ],
    "engine": "enhanced_sampling",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Accelerated sampling framework with autoencoder-based method",
    "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
    "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "785191bdfc49",
@@ -3394,12 +3772,14 @@
     "Core"
    ],
    "engine": "enhanced_sampling",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "we highlight successful strategies like dimensionality reduction, reinforcement learning, and flow-based methods. Finally, we discuss open problems at the exciting ML-enhanced MD interface",
    "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
    "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "56912ebe941b",
@@ -3413,12 +3793,14 @@
     "Core"
    ],
    "engine": "enhanced_sampling",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "mlcolvar is a Python library aimed to help design data-driven collective-variables (CVs) for enhanced sampling simulations.",
    "legacy_gap": "Brute-force MD remains kinetically trapped inside single basins for microseconds",
    "sovereign_upgrade": "Side-by-side unbiased MD vs 2D Muller-Brown Well-Tempered Metadynamics + BAOAB Langevin & Kramers rate recovery",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "02_Equivariant_MLIP_ActiveLearning_Suite.ipynb"
   },
   {
    "id": "5b565b29d51f",
@@ -3432,12 +3814,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Scalable hybrid deep neural networks/polarizable potentials biomolecular simulations including long-range effects",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "2dbed23244d4",
@@ -3451,12 +3835,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "Here, we further develop the PairF-Net model to intrinsically incorporate energy conservation and couple the model to a molecular mechanical (MM) environment within the OpenMM package",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "aa580156f36e",
@@ -3470,12 +3856,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This work presents a variant of an electrostatic embedding scheme that allows the embedding of arbitrary machine learned potentials trained on molecular systems in vacuo.",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "fc17787a3efb",
@@ -3489,12 +3877,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "FieldSchNet provides a deep neural network for modeling the interaction of molecules and external environments as described.",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "e648a7b19f0f",
@@ -3508,12 +3898,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "FieldMACE: an extension of the message-passing atomic cluster expansion (MACE) architecture that integrates the multipole expansion to model long-range interactions more efficiently. By incorporating the multipole expansion, FieldMACE eff ectively...",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "0e27b9f56926",
@@ -3527,12 +3919,14 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "This repository contains data and software regarding the paper submited to JCIM, entitled \"Assessment of embedding schemes in a hybrid machine learning/classical potentials (ML/MM) approach\".",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "00bebbd42843",
@@ -3546,168 +3940,290 @@
     "Core"
    ],
    "engine": "qmmm_bio",
-   "focus": "Sovereign Core atomistic method benchmark implemented in Atomistic Quantum Lab.",
+   "focus": "emle: An engine for electrostatic ML embedding for multiscale modelling.",
    "legacy_gap": "Mechanical embedding ignores protein pocket polarization & electron density redistribution at active site",
    "sovereign_upgrade": "Induced-dipole polarizable QM/MM boundary on real 1MBO Fe-Heme-O2 + Chen2020 SPM vs DFN electrochemistry",
    "tags": [
     "Core"
-   ]
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb"
   },
   {
    "id": "qp_superposition_01",
    "name": "Quantum Superposition & Two-Slit Interference",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Coherent dual-state Gaussian superposition and time-dependent two-slit interference hosted in tun539/Atomistic-Quantum-Lab.",
    "legacy_gap": "Static probability bar charts hide phase-sensitive constructive/destructive interference fringes.",
    "sovereign_upgrade": "Live 60 FPS WebGL2 interference carpet + phase slider & analytical fringe visibility fixed in AQL.",
-   "tags": ["Quantum Theory", "Wavefunction", "Interference"]
+   "tags": [
+    "Quantum Theory",
+    "Wavefunction",
+    "Interference"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_entanglement_02",
    "name": "Two-Qubit Bell Entanglement & Concurrence",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Anti-correlated Bell-pair spinor evolution, von Neumann entropy S(rho_A) & Wootters concurrence C verified against QuTiP.",
    "legacy_gap": "Decoupled classical single-particle views omit non-local subsystem correlation and Schmidt entanglement bounds.",
    "sovereign_upgrade": "Paired glowing spinors with coupled phase ribbons + exact QuTiP-checked entanglement entropy.",
-   "tags": ["Quantum Theory", "Entanglement", "QuTiP Verified"]
+   "tags": [
+    "Quantum Theory",
+    "Entanglement",
+    "QuTiP Verified"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_duality_03",
    "name": "De Broglie Wave-Particle Duality Soliton",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Propagating 3D dispersive de Broglie wavepacket surface synchronized with localized soliton transport.",
    "legacy_gap": "Fragmented optics diagrams treat wave phase velocity and particle group propagation separately.",
    "sovereign_upgrade": "Unified 3D thermal heightfield wavepacket carrying a group-velocity soliton bead in WebGL2.",
-   "tags": ["Quantum Theory", "Wavepacket", "Duality"]
+   "tags": [
+    "Quantum Theory",
+    "Wavepacket",
+    "Duality"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_tunneling_04",
    "name": "Quantum Barrier Tunneling (Exact Transfer Matrix)",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Exact 1D transfer-matrix barrier scattering solving above- and below-barrier resonance with R+T=1 unitarity.",
    "legacy_gap": "Naive WKB approximations diverge near turning points (E approx V0) and break reflection-transmission conservation.",
    "sovereign_upgrade": "Regularized analytical transfer matrix at E->V0 + live 3D evanescent barrier decay in WebGL2.",
-   "tags": ["Quantum Theory", "Tunneling", "Unitarity"]
+   "tags": [
+    "Quantum Theory",
+    "Tunneling",
+    "Unitarity"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_uncertainty_05",
    "name": "Heisenberg Uncertainty & Squeezed Conjugates",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Conjugate Fourier wavepacket squeezing enforcing Delta_x * Delta_p >= hbar/2 across all mixing angles.",
    "legacy_gap": "Static minimum-width ellipses fail to demonstrate dynamic reciprocal broadening when pinching position spread.",
    "sovereign_upgrade": "Continuously breathing orthogonal x-p quantum lobes strictly preserving Heisenberg bound in Python & WebGL2.",
-   "tags": ["Quantum Theory", "Uncertainty", "Fourier"]
+   "tags": [
+    "Quantum Theory",
+    "Uncertainty",
+    "Fourier"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_quantization_06",
    "name": "Hydrogenic Energy Quantization & Standing Orbits",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Quantized Bohr-Sommerfeld radial shells E_n = -13.6057/n^2 eV with de Broglie standing wave closure.",
    "legacy_gap": "Classical planetary sketches allow continuous orbital decay instead of discrete standing wavelength constraints.",
    "sovereign_upgrade": "Concentric n=1..4 phase-locked shells with active photon transition arrows in 3D.",
-   "tags": ["Quantum Theory", "Quantization", "Orbitals"]
+   "tags": [
+    "Quantum Theory",
+    "Quantization",
+    "Orbitals"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_spin_07",
    "name": "Quantum Spinor Larmor Precession & Ring Harmonics",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Coaxial m_s magnetic harmonic discs precessing under external Larmor torque with SU(2) expectation vector.",
    "legacy_gap": "Classical arrow analogies conflate spatial dipole spinning with discrete quantized projection rings.",
    "sovereign_upgrade": "Layered glowing spinor ring harmonics precessing continuously in real time.",
-   "tags": ["Quantum Theory", "Spin", "Larmor"]
+   "tags": [
+    "Quantum Theory",
+    "Spin",
+    "Larmor"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_hilbert_08",
    "name": "Projective Hilbert Space & Unitary State Flow",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "SU(2) unitary state trajectory |psi(t)> = exp(-iHt)|psi(0)> inside wireframe Bloch eigen-manifolds.",
    "legacy_gap": "Matrix-only diagonalization obscures geometric phase and continuous purity conservation Tr(rho^2)=1.",
    "sovereign_upgrade": "Live 3D meridian manifold cage, eigenstate planes, and continuous unitary orbit arrow.",
-   "tags": ["Quantum Theory", "Hilbert Space", "Unitary"]
+   "tags": [
+    "Quantum Theory",
+    "Hilbert Space",
+    "Unitary"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qp_virtual_09",
    "name": "Casimir Vacuum Fluctuations & Virtual Pairs",
    "category": "Quantum Chemistry Method",
-   "categories": ["Quantum Chemistry Method"],
+   "categories": [
+    "Quantum Chemistry Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_phenomena",
    "focus": "Zero-point electromagnetic boundary oscillations and transient virtual geodesic pair fluctuations (u_C ~ -d^-4).",
    "legacy_gap": "Standard molecular mechanics assumes an inert empty vacuum without zero-point cavity pressure.",
    "sovereign_upgrade": "Coupled top/bottom vacuum wave sheets with breathing virtual pair cage in luminous WebGL2 glow.",
-   "tags": ["Quantum Theory", "Casimir", "Vacuum"]
+   "tags": [
+    "Quantum Theory",
+    "Casimir",
+    "Vacuum"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qt_vortex_box_10",
    "name": "3D Quantized Vortex Tangle (Biot-Savart & Kelvin)",
    "category": "Enhanced Sampling Method",
-   "categories": ["Enhanced Sampling Method"],
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_turbulence",
    "focus": "Periodic 3D quantized vortex filament tangle evolving via Biot-Savart + Kelvin-wave cascade & Vinen ODE.",
    "legacy_gap": "Classical Euler turbulence lacks topological kappa=h/m circulation quantization and discrete vortex reconnections.",
    "sovereign_upgrade": "RK4 Vinen density solver + Kolmogorov k^(-5/3) to Kelvin k^(-3) spectrum & glowing 3D tangle box.",
-   "tags": ["Quantum Turbulence", "Vortex Tangle", "Biot-Savart"]
+   "tags": [
+    "Quantum Turbulence",
+    "Vortex Tangle",
+    "Biot-Savart"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qt_bec_cyl_11",
    "name": "Driven Cylindrical BEC Turbulence Cascade",
    "category": "Enhanced Sampling Method",
-   "categories": ["Enhanced Sampling Method"],
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_turbulence",
    "focus": "5-stage progressive driven cylindrical Bose-Einstein condensate transition from laminar core to developed turbulence.",
    "legacy_gap": "Single-snapshot density slices miss the dynamical progression triggered by periodic shaking forces.",
    "sovereign_upgrade": "Animated 5-cylinder progression synced to an oscillatory Force drive wave & vorticity nucleation.",
-   "tags": ["Quantum Turbulence", "Driven BEC", "GPE"]
+   "tags": [
+    "Quantum Turbulence",
+    "Driven BEC",
+    "GPE"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   },
   {
    "id": "qt_funnel_12",
    "name": "2D/3D Split-Step GPE Superfluid Vortex Funnel",
    "category": "Enhanced Sampling Method",
-   "categories": ["Enhanced Sampling Method"],
+   "categories": [
+    "Enhanced Sampling Method"
+   ],
    "subsection": "Core",
-   "sections": ["Core"],
+   "sections": [
+    "Core"
+   ],
    "engine": "quantum_turbulence",
    "focus": "Swirling superfluid vortex core drain with v_theta ~ kappa/(2*pi*r) validated by FFT split-step GPE norm conservation.",
    "legacy_gap": "Explicit finite-difference GPE integrators blow up L2 norm at steep vortex core density gradients.",
    "sovereign_upgrade": "Unconditionally unitary spectral FFT split-step GPE verifier (<1e-11 drift) + WebGL2 glowing drain core.",
-   "tags": ["Quantum Turbulence", "Split-Step GPE", "Superfluid"]
+   "tags": [
+    "Quantum Turbulence",
+    "Split-Step GPE",
+    "Superfluid"
+   ],
+   "sovereign_repo": "tun539/Atomistic-Quantum-Lab",
+   "notebook_track": "03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb"
   }
  ]
 }

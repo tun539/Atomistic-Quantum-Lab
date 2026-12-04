@@ -141,6 +141,8 @@
     grid.innerHTML = items.map(function (r) {
       var checked = ids.indexOf(r.id) !== -1 ? " checked" : "";
       var launchHref = "index.html?engine=" + encodeURIComponent(r.engine) + "&method=" + encodeURIComponent(r.name);
+      var nbFile = r.notebook_track || "Atomistic_Quantum_Lab_Quickstart.ipynb";
+      var colabHref = "https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/" + encodeURIComponent(nbFile);
       var tagHtml = (r.tags || []).map(function (tg) {
         return "<span class='tag'>" + esc(tg) + "</span>";
       }).join("");
@@ -164,7 +166,8 @@
         "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>CLI: aql run " + esc(r.engine) + "</span>" + tagHtml + "</div>" +
         "    <div class='blueprint-foot'>" +
         "      <label class='compare-check'><input type='checkbox' class='js-compare' data-id='" + esc(r.id) + "'" + checked + "> Compare</label>" +
-        "      <div style='display:flex;gap:6px;'>" +
+        "      <div style='display:flex;gap:6px;flex-wrap:wrap;'>" +
+        "        <a class='btn btn-sm' href='" + esc(colabHref) + "' target='_blank' rel='noopener'>Colab ↗</a>" +
         "        <a class='btn btn-sm' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Repo ↗</a>" +
         "        <a class='btn btn-sm btn-primary' href='" + esc(launchHref) + "'>Open 3D</a>" +
         "      </div>" +

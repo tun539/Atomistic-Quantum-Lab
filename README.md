@@ -4,10 +4,10 @@
 
 [![GitHub Repository](https://img.shields.io/badge/GITHUB-tun539%2FAtomistic--Quantum--Lab-181717?style=for-the-badge&logo=github)](https://github.com/tun539/Atomistic-Quantum-Lab)
 [![Live 3D Studio](https://img.shields.io/badge/OPEN-3D%20WEBGL2%20STUDIO-113b31?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/)
-[![198 Sovereign Methods](https://img.shields.io/badge/METHODS-198%20BLUEPRINTS-1e4d92?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/methods.html)
+[![199 Sovereign Methods](https://img.shields.io/badge/METHODS-199%20BLUEPRINTS-1e4d92?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/methods.html)
 [![3D Protein QM/MM](https://img.shields.io/badge/3D%20QM%2FMM-1MBO%20%2B%201UBQ-0f766e?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/structure.html)
 [![9-Oracle CI & Evidence](https://img.shields.io/badge/ORACLES-VERIFIED%20IN%20CI-b85627?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html)
-[![Open Quickstart in Colab](https://img.shields.io/badge/COLAB-GPU%20QUICKSTART-f59e0b?style=for-the-badge)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb)
+[![Open Quickstart in Colab](https://img.shields.io/badge/COLAB-6%20ML%2FQUANTUM%20SUITES-f59e0b?style=for-the-badge)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb)
 [![Offline Studio ZIP](https://img.shields.io/badge/OFFLINE-STANDALONE%20ZIP-334155?style=for-the-badge)](https://tun539.github.io/Atomistic-Quantum-Lab/atomistic-quantum-lab-offline.zip)
 
 [GitHub Repository (`tun539/Atomistic-Quantum-Lab`)](https://github.com/tun539/Atomistic-Quantum-Lab) · [CompChem Hub Mirror](https://github.com/tun539/Atomistic-Machine-Learning-for-Computational-Chemistry) · [Environment & Tool Setup (`ENVIRONMENT_SETUP.md`)](ENVIRONMENT_SETUP.md) · [Quick Start (`PLAY.md`)](PLAY.md) · [MCP & Agent Protocol (`docs/COPILOT_MCP.md`)](docs/COPILOT_MCP.md) · [GSoC 2027 Track (`CONTRIBUTING.md`)](CONTRIBUTING.md)
@@ -16,11 +16,12 @@
 
 ## Why This Platform Replaces Fragmented Upstream Repos
 
-Traditional computational chemistry & quantum codebases scatter fragile scripts across incompatible third-party repos with broken installations, diverging integrators, and zero real-time 3D visualization. **Atomistic Quantum Lab** takes every domain cleanly in-house — fixing numerical bugs (RHF dissociation collapse, tunneling `E = V0` singularities, explicit GPE vortex blowups, symplectic MD drift, 21-column mmCIF failures) and unifying **9 live 60 FPS WebGL2 engines** + **198 runnable method blueprints** directly inside **`tun539/Atomistic-Quantum-Lab`**:
+Traditional computational chemistry & quantum codebases scatter fragile scripts across incompatible third-party repos with broken installations, typos, diverging integrators, and zero real-time 3D visualization. **Atomistic Quantum Lab** captures **all 187 curated atomistic ML/DFT/Force-Field/SQM/CG/Sampling/QMMM architectures** plus **Quantum Theory 9-Lab & 3D Quantum Turbulence** (`199` blueprints total), enriches every entry with its authentic scientific representation & target, fixes numerical & documentation bugs in-house, and runs **9 live 60 FPS WebGL2 engines** + **6 dual Colab/Jupyter ML/DL/RL notebooks** natively under **`tun539/Atomistic-Quantum-Lab`**:
 
 ```mermaid
 flowchart LR
   P[PDB 1MBO / 1UBQ & Quantum Fields] --> E[9 Sovereign Engines: 7 Atomistic-ML + 9-Lab Quantum Theory + Quantum Turbulence]
+  N[6 Colab & Jupyter ML/DL/RL Notebooks] <-->|"PyTorch / VQE / Active-FF / GPE JSON"| E
   E --> W[Hardware WebGL2 Additive Glow Viewport & 4 Workbenches]
   E --> V[Independent CI Oracles: ASE PySCF QuTiP pymatgen RDKit Biopython PyBaMM Split-Step GPE]
   E --> M[aql-mcp + AGENTS.md + .aiignore: 100x Fewer Agent Tokens]
@@ -44,36 +45,39 @@ flowchart LR
 
 ---
 
-## 2. Interactive Controls & Real-Time WebGL2 Studio
+## 2. Google Colab & Local Jupyter ML / AI / DL / Quantum Suite (6 Notebooks)
 
-- **3D Simulation Studio** (`https://tun539.github.io/Atomistic-Quantum-Lab/`): Additive neon WebGL2 glow shader + Phong lighting + cavity AO + 2D software fallback, independent **Auto-Spin** (60 FPS camera orbit), **Pause/Play Sim** (30 Hz real-time physics ticks), **Speed** (`1.0x`/`2.0x`/`0.5x`), pointer atom picking, Okabe–Ito colorblind switch, `EN/VI`, `Ctrl+K`, 30s guided tour, and SHA-256 tamper-evident packets.
-- **198 Method Blueprints (`methods.html`)**: Side-by-side upstream bug/gap vs sovereign fix hosted inside [`tun539/Atomistic-Quantum-Lab`](https://github.com/tun539/Atomistic-Quantum-Lab) with CLI runner flags & direct WebGL2 launch.
-- **3D Structure & QM/MM (`structure.html`)**: Real `1MBO` (`153` residues) & `1UBQ` (`76` residues) with B-factor elastic breathing, local `.pdb`/`.cif` dropzone, `R_qm` slider, and `8 Å` Cα contact maps.
-- **Oracle Evidence & Copilot (`evidence.html`)**: Live CI verification ledger, deterministic workflow recommender, Colab JSON bridge, and SHA-256 vault.
+Every notebook detects whether it is running on **Google Colab** (GPU/CPU auto-bootstrap) or locally in **JupyterLab** (`pip install -e ".[dev,ml]" && jupyter lab notebooks/`), executes shared optimizers in `src/atomistic_lab/ml_suite.py` + PyTorch neural networks, exports `aql-colab-*.json` for 3D WebGL2 Studio import, and is verified continuously by `python notebooks/verify_notebooks.py`:
+
+| Notebook | Models, ML/DL/RL & Quantum Workflows | Launch in Google Colab | Local Jupyter File |
+|---|---|---|---|
+| **00. Master Quickstart** | All 9 Sovereign Engines + all 5 optimizers + Studio JSON bridge | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb) | [`Atomistic_Quantum_Lab_Quickstart.ipynb`](./notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb) |
+| **01. Quantum DFT & VQE** | PyTorch Neural-XC residual net (`0.5..3.0 Å`), UCCSD-VQE optimizer (`<1e-4 Ha`) & Tunneling `R+T=1` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/01_Quantum_DFT_NeuralXC_VQE_DL.ipynb) | [`01_Quantum_DFT_NeuralXC_VQE_DL.ipynb`](./notebooks/01_Quantum_DFT_NeuralXC_VQE_DL.ipynb) |
+| **02. Equivariant MLIP & Sampling** | SO(3) force committee ensemble UQ, D-optimal active DFT reduction (`50-75%`) & WT-MetaD | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/02_Equivariant_MLIP_ActiveLearning_Suite.ipynb) | [`02_Equivariant_MLIP_ActiveLearning_Suite.ipynb`](./notebooks/02_Equivariant_MLIP_ActiveLearning_Suite.ipynb) |
+| **03. Quantum Dynamics & Turbulence DL** | MQB Lindblad trace conservation, Bell concurrence opt, 2D Split-Step GPE vortices & cascade net | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb) | [`03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb`](./notebooks/03_Quantum_Dynamics_Lindblad_Turbulence_DL.ipynb) |
+| **04. Bio CG Flow & QM/MM Battery** | `1UBQ` flow-matching contacts, `1MBO` polarizable Fe-Heme QM/MM & Chen2020 DFN PINN | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb) | [`04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb`](./notebooks/04_Biomolecular_CG_Flow_QMMM_Battery_AI.ipynb) |
+| **05. Deep RL Catalysis & BEC Control** | UCB1 Sabatier volcano search (`Pt/Cu(111)`) & REINFORCE policy gradient BEC vortex control | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/05_RL_Catalysis_Quantum_Control_Suite.ipynb) | [`05_RL_Catalysis_Quantum_Control_Suite.ipynb`](./notebooks/05_RL_Catalysis_Quantum_Control_Suite.ipynb) |
 
 ---
 
 ## 3. Environment Setup, Official Tools & Quickstart
 
-Detailed OS installers (`scripts/setup_env.sh`, `scripts/setup_env.ps1`), Windows/Linux wheel notes, and links to official runtimes (**[Python](https://www.python.org/downloads/)**, **[uv](https://docs.astral.sh/uv/)**, **[Node.js](https://nodejs.org/)**, **[Chrome](https://www.google.com/chrome/)**, **[PySCF](https://pyscf.org/)**, **[QuTiP](https://qutip.org/)**, **[ASE](https://wiki.fysik.dtu.dk/ase/)**, **[pymatgen](https://pymatgen.org/)**, **[RDKit](https://www.rdkit.org/)**, **[Biopython](https://biopython.org/)**, **[PyBaMM](https://www.pybamm.org/)**) are documented in **[`ENVIRONMENT_SETUP.md`](./ENVIRONMENT_SETUP.md)**.
+Full OS setup scripts (`scripts/setup_env.sh`, `scripts/setup_env.ps1`), Jupyter/PyTorch instructions, Windows vs Linux notes, and links to official runtimes (**[Python](https://www.python.org/downloads/)**, **[uv](https://docs.astral.sh/uv/)**, **[PyTorch](https://pytorch.org/)**, **[JupyterLab](https://jupyter.org/)**, **[Node.js](https://nodejs.org/)**, **[Chrome](https://www.google.com/chrome/)**, **[PySCF](https://pyscf.org/)**, **[QuTiP](https://qutip.org/)**, **[ASE](https://wiki.fysik.dtu.dk/ase/)**, **[pymatgen](https://pymatgen.org/)**, **[RDKit](https://www.rdkit.org/)**, **[Biopython](https://biopython.org/)**, **[PyBaMM](https://www.pybamm.org/)**) live in **[`ENVIRONMENT_SETUP.md`](./ENVIRONMENT_SETUP.md)**.
 
-### 60-Second Local Run (`pip install -e ".[dev]"`)
+### 60-Second Local Run (`CLI`, `MCP` & `ML Suite`)
 ```sh
 git clone https://github.com/tun539/Atomistic-Quantum-Lab.git
 cd Atomistic-Quantum-Lab
-pip install -e ".[dev]"
+pip install -e ".[dev,ml]"
 ruff check . && pytest -q
-aql map --agent
-aql run quantum_phenomena --param phenomenon=tunneling --agent
-aql run quantum_turbulence --param regime=vortex_box --agent
+aql optimize all --agent
+python notebooks/verify_notebooks.py
+jupyter lab notebooks/
 ```
-
-### AI Coding Agents (`aql-mcp` — 100x Token Reduction)
-Connect any MCP client (`stdio` JSON-RPC 2.0) to `aql-mcp` (`python -m atomistic_lab.mcp_server`) with [`AGENTS.md`](./AGENTS.md) (`< 900 B`), [`.aiignore`](./.aiignore), and [`llms.txt`](https://tun539.github.io/Atomistic-Quantum-Lab/llms.txt).
 
 <!-- AQL_CATALOG_START -->
 - **Sovereign Engines:** 9 (`quantum_dft`, `force_fields`, `sqm_vibronic`, `coarse_grained`, `enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`, `quantum_phenomena`, `quantum_turbulence`)
-- **Method Blueprints:** 198 sovereign blueprints in `data/method_blueprints.json`
+- **Method Blueprints:** 199 sovereign blueprints in `data/method_blueprints.json`
 - **Verification Oracles:** 9 gates in `studio/prds/benchmarks.prd.json`
 - **Live Studio:** https://tun539.github.io/Atomistic-Quantum-Lab/
 <!-- AQL_CATALOG_END -->

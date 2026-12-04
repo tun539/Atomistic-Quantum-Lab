@@ -43,7 +43,7 @@ for (const name of expectedFiles) {
 
 const buildInfo = JSON.parse(fs.readFileSync(path.join(SITE, "build-info.json"), "utf8"));
 assert.strictEqual(buildInfo.enginesCount, 9);
-assert.ok(buildInfo.blueprintsTotal >= 198, `Expected >=198 blueprints, got ${buildInfo.blueprintsTotal}`);
+assert.ok(buildInfo.blueprintsTotal >= 199, `Expected >=199 blueprints, got ${buildInfo.blueprintsTotal}`);
 assert.strictEqual(buildInfo.oraclesCount, 9);
 
 const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;

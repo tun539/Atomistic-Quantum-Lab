@@ -13,7 +13,7 @@
     en: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. 3D Simulation Studio",
-      nav_methods: "2. 198 Sovereign Methods",
+      nav_methods: "2. 199 Sovereign Methods",
       nav_structure: "3. 3D Structure & QM/MM",
       nav_evidence: "4. 9-Oracle Evidence",
       btn_jump: "Quick Jump",
@@ -30,7 +30,7 @@
     vi: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. Studio Mo Phong 3D",
-      nav_methods: "2. 198 Phuong Phap Doc Lap",
+      nav_methods: "2. 199 Phuong Phap Doc Lap",
       nav_structure: "3. Cau Truc 3D & QM/MM",
       nav_evidence: "4. Kiem Chung 9 Oracle",
       btn_jump: "Mo Nhanh",
@@ -502,13 +502,15 @@
       "  <div class='aql-modal-body'>" +
       "    <p class='panel-note'>All simulation engines, bug fixes, and benchmarks live inside our owned repository. Use official runtimes below to run locally or connect via <span class='mono'>aql-mcp</span>.</p>" +
       "    <div class='setup-grid'>" +
-      "      <div class='setup-card'><strong>1. Core CLI, MCP &amp; Web Studio</strong><pre>git clone " + esc(repoUrl) + ".git\ncd Atomistic-Quantum-Lab\npip install -e \".[dev]\"\naql map --agent &amp;&amp; aql run quantum_phenomena</pre></div>" +
-      "      <div class='setup-card'><strong>2. Full 9-Oracle Science Suite (Linux / WSL2 / CI)</strong><pre>pip install -e \".[science]\"\npython evidence/verify_science.py\npython scripts/build_site.py --out _site\nnode scripts/verify_live_chrome.cjs _site</pre></div>" +
+      "      <div class='setup-card'><strong>1. Core CLI, MCP &amp; Jupyter ML Suite</strong><pre>git clone " + esc(repoUrl) + ".git\ncd Atomistic-Quantum-Lab\npip install -e \".[dev,ml]\"\naql optimize all --agent &amp;&amp; jupyter lab notebooks/</pre></div>" +
+      "      <div class='setup-card'><strong>2. Full 9-Oracle Science Suite (Linux / WSL2 / CI)</strong><pre>pip install -e \".[science]\"\npython evidence/verify_science.py\npython notebooks/verify_notebooks.py\nnode scripts/verify_live_chrome.cjs _site</pre></div>" +
       "    </div>" +
       "    <div style='margin-top:12px;font-size:0.84rem;'><strong>Official Runtimes &amp; Package Docs (Non-Repo Setup Links):</strong></div>" +
       "    <div style='display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;'>" +
       "      <a class='tag' href='https://www.python.org/downloads/' target='_blank' rel='noopener'>Python 3.10–3.12 ↗</a>" +
       "      <a class='tag' href='https://docs.astral.sh/uv/' target='_blank' rel='noopener'>uv Installer ↗</a>" +
+      "      <a class='tag' href='https://pytorch.org/' target='_blank' rel='noopener'>PyTorch ↗</a>" +
+      "      <a class='tag' href='https://jupyter.org/' target='_blank' rel='noopener'>JupyterLab ↗</a>" +
       "      <a class='tag' href='https://nodejs.org/' target='_blank' rel='noopener'>Node.js 20+ ↗</a>" +
       "      <a class='tag' href='https://pyscf.org/' target='_blank' rel='noopener'>PySCF Docs ↗</a>" +
       "      <a class='tag' href='https://qutip.org/' target='_blank' rel='noopener'>QuTiP 5 Docs ↗</a>" +
@@ -591,7 +593,7 @@
     modal.innerHTML =
       "<div class='aql-modal'>" +
       "  <div class='aql-modal-head'>" +
-      "    <input id='aql-cmd-input' class='input' type='search' placeholder='Search 9 engines, 198 methods, 1MBO / 1UBQ, or pages...'>" +
+      "    <input id='aql-cmd-input' class='input' type='search' placeholder='Search 9 engines, 199 methods, 1MBO / 1UBQ, or pages...'>" +
       "    <button type='button' class='btn btn-sm' id='aql-cmd-close'>Esc</button>" +
       "  </div>" +
       "  <div class='aql-modal-body'>" +
@@ -605,7 +607,7 @@
 
     var staticEntries = [
       { title: "Page 1: 3D Simulation Studio", sub: "All 9 sovereign engines", href: "index.html" },
-      { id: "methods", title: "Page 2: 198 Sovereign Methods", sub: "Full architecture & fix matrix", href: "methods.html" },
+      { id: "methods", title: "Page 2: 199 Sovereign Methods", sub: "Full architecture & fix matrix", href: "methods.html" },
       { title: "Page 3: 3D Structure & QM/MM", sub: "1MBO, 1UBQ, PDB/CIF parser", href: "structure.html" },
       { title: "Page 4: 9-Oracle Evidence Vault", sub: "PRD matrix, Copilot, SHA-256", href: "evidence.html" },
       { title: "Quantum Theory 9-Lab (Superposition..Virtual)", sub: "Interactive 3D quantum suite", href: "index.html?engine=quantum_phenomena" },

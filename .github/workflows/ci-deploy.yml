@@ -36,7 +36,9 @@ jobs:
           aql run qmmm_bio --agent
           aql run quantum_phenomena --agent
           aql run quantum_turbulence --agent
+          aql optimize all --agent
           aql recommend battery --agent
+          python notebooks/verify_notebooks.py
 
   science-verifiers:
     runs-on: ubuntu-latest
@@ -48,8 +50,10 @@ jobs:
           cache: pip
       - name: Install 7 scientific oracles
         run: pip install -e . -r evidence/requirements.txt
-      - name: Run 7-oracle science parity verification
-        run: python evidence/verify_science.py
+      - name: Run 9-oracle science parity & notebook suite verification
+        run: |
+          python evidence/verify_science.py
+          python notebooks/verify_notebooks.py
 
   web-and-browser:
     runs-on: ubuntu-latest

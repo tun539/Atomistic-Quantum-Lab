@@ -10,7 +10,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from atomistic_lab import cli, copilot, mcp_server, method_matrix, registry  # noqa: E402
+from atomistic_lab import cli, copilot, mcp_server, method_matrix, ml_suite, registry  # noqa: E402
 from atomistic_lab.engines import ENGINES, run_all_engines, run_engine  # noqa: E402
 
 
@@ -59,9 +59,11 @@ def test_physics_invariants():
 def test_method_blueprints_and_copilot():
     meta, records = method_matrix.load_blueprints()
     assert meta["owner"] == "tun539"
-    assert len(records) >= 198
+    assert len(records) >= 199
     hits = method_matrix.search_blueprints(q="tunneling", limit=10)
     assert hits["total"] >= 1
+    mace_hit = method_matrix.search_blueprints(q="MACE", limit=5)["items"][0]
+    assert "Atomistic Quantum Lab" not in mace_hit["focus"][:15]
     tree = method_matrix.taxonomy_tree()
     assert len(tree["categories"]) == 7
     bib = method_matrix.bibtex_text(records[:3])
@@ -107,6 +109,17 @@ def test_cli_and_mcp_stdio(capsys):
     })
     audit_body = json.loads(audit_resp["result"]["content"][0]["text"])
     assert audit_body["passed"] is True
+
+    opt_res = ml_suite.run_optimizer("all")
+    assert opt_res["schema"] == "aql-ml/1"
+    assert opt_res["passed"] is True
+    assert opt_res["tasks"]["vqe_h2"]["metrics"]["vqe_fci_err_ha"] < 1e-4
+    assert opt_res["tasks"]["active_ff"]["metrics"]["dft_calls_saved_pct"] >= 45.0
+    assert opt_res["tasks"]["quantum_control"]["metrics"]["max_concurrence"] > 0.99
+
+    assert cli.main(["optimize", "vqe_h2", "--agent"]) == 0
+    opt_cli = json.loads(capsys.readouterr().out)
+    assert opt_cli["task"] == "vqe_h2"
 
 
 def test_zero_external_repo_links_and_agent_size():
