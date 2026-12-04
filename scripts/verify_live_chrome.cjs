@@ -651,7 +651,8 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     const sInfo = await evalJs(ws, `
       const c = document.getElementById("struct3d");
       const svp1 = document.getElementById("svp-time-label").textContent;
-      await new Promise(r => setTimeout(r, 200));
+      await new Promise(r => setTimeout(r, 320));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const svp2 = document.getElementById("svp-time-label").textContent;
       const mboRes = document.getElementById("struct-res-count").textContent;
       const cmap = document.querySelectorAll("#contact-map svg rect").length;
