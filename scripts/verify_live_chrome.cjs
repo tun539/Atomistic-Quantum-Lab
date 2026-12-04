@@ -52,6 +52,9 @@ const ALLOWED_EXTERNAL_PREFIXES = [
   "https://biopython.org/",
   "https://www.pybamm.org/",
   "https://pypi.org/",
+  "https://gnps2.org",
+  "https://doi.org/10.1038/nbt.3597",
+  "https://massbank.eu/",
   "http://www.w3.org/2000/svg",
   "http://www.sitemaps.org/schemas/sitemap/0.9"
 ];
@@ -710,6 +713,23 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       assert(tInfo.progText.startsWith("1 / 12"), `Kata toggle progress did not update: ${tInfo.progText}`);
       assert(badTutLinks.length === 0, `Forbidden outbound links on tutorials.html: ${badTutLinks.join(",")}`);
       await checkMobileWidth(ws, "tutorials.html");
+
+      // 6. Standalone Page 6: ms2_artifact.html
+      await ws.send("Page.navigate", { url: `${baseUrl}/ms2_artifact.html` });
+      await waitLoaded(ws);
+      const msInfo = await evalJs(ws, `
+        const lines1 = document.querySelectorAll("#ms2-mirror-svg .peak-line").length;
+        const cos1 = document.getElementById("kpi-cos").textContent;
+        document.querySelector('[data-preset="theo_analog"]').click();
+        await new Promise(r => setTimeout(r, 60));
+        const rows2 = document.querySelectorAll("#ms2-hits-tbody tr").length;
+        const cos2 = document.getElementById("kpi-cos").textContent;
+        return { lines1, cos1, rows2, cos2 };
+      `);
+      assert(msInfo.lines1 >= 10, `Expected >= 10 mirror peak lines on ms2_artifact.html, got ${msInfo.lines1}`);
+      assert(msInfo.cos1 === "1.0000", `Expected Caffeine cosine 1.0000, got ${msInfo.cos1}`);
+      assert(msInfo.rows2 >= 1 && Number(msInfo.cos2) >= 0.7, `Analog search failed: ${JSON.stringify(msInfo)}`);
+      await checkMobileWidth(ws, "ms2_artifact.html");
     }
 
     assert(errors.length === 0, `Console/runtime errors detected:\n${errors.join("\n")}`);

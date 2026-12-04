@@ -15,10 +15,10 @@ Install these standard runtime tools first before setting up local execution or 
 
 | Component | Recommended Version | Official Installation & Documentation | Purpose |
 |---|---|---|---|
-| **Python** | `3.10`, `3.11`, or `3.12` | https://www.python.org/downloads/ | Runs all 9 physics engines, CLI (`aql`), and MCP server (`aql-mcp`) |
+| **Python** | `3.10`, `3.11`, or `3.12` | https://www.python.org/downloads/ | Runs all 12 engines, CLI (`aql`), MS2 matcher & MCP (`aql-mcp`) |
 | **uv** *(fast installer)* | Latest | https://docs.astral.sh/uv/ | 10x faster `.venv` creation & reproducible dependency sync |
 | **PyTorch** | `>=2.2` | https://pytorch.org/ | Runs GPU/CPU Neural-XC, VQE autograd, Committee UQ & REINFORCE notebooks |
-| **JupyterLab** | `>=4.0` | https://jupyter.org/ | Runs all 8 local/interactive `.ipynb` notebooks under `notebooks/` |
+| **JupyterLab** | `>=4.0` | https://jupyter.org/ | Runs all 12 local/interactive `.ipynb` notebooks under `notebooks/` |
 | **Node.js** | `20+ LTS` | https://nodejs.org/ | Runs Web bundle checks (`tests/test_web.cjs`) and Chrome CDP E2E tests |
 | **Google Chrome** | Latest | https://www.google.com/chrome/ | Verifies WebGL2 hardware shaders and 2D software canvas fallback |
 | **Git** | Latest | https://git-scm.com/downloads | Clone & sync from `tun539/Atomistic-Quantum-Lab` |
@@ -42,7 +42,7 @@ cd Atomistic-Quantum-Lab
 .\scripts\setup_env.ps1
 ```
 
-> **Windows Note:** `pip install -e ".[dev]"` works natively on Windows in ~5 seconds (zero C++ compiler needed) and runs all **9 engines**, **CLI**, **MCP server**, `ruff`, `pytest`, static site build (`_site/`), and Chrome CDP WebGL2 E2E tests. The heavy C/Fortran scientific verification suite (`pip install -e ".[science]"`) has prebuilt manylinux wheels for Linux/WSL2/CI (or Conda-Forge on Windows).
+> **Windows Note:** `pip install -e ".[dev]"` works natively on Windows in ~5 seconds (zero C++ compiler needed) and runs all **12 engines**, MS2 spectral matcher (`aql ms2`), **CLI**, **MCP server**, `ruff`, `pytest`, static site build (`_site/`), and Chrome CDP WebGL2 E2E tests. The heavy C/Fortran scientific verification suite (`pip install -e ".[science]"`) has prebuilt manylinux wheels for Linux/WSL2/CI (or Conda-Forge on Windows).
 
 ---
 
@@ -59,7 +59,7 @@ When running `pip install -e ".[science]"` or `pip install -r evidence/requireme
 | **RDKit** (`>=2024.3`) | https://pypi.org/project/rdkit/ | https://www.rdkit.org/ | `coarse_grained`, `catalysis_kinetics` |
 | **Biopython** (`>=1.83`) | https://pypi.org/project/biopython/ | https://biopython.org/ | `qmmm_bio` (`1MBO`), `coarse_grained` (`1UBQ`) |
 | **PyBaMM** (`>=25.6.0`) | https://pypi.org/project/pybamm/ | https://www.pybamm.org/ | `qmmm_bio` (`Chen2020` SPM vs DFN) |
-| **NumPy / SciPy** | https://pypi.org/project/numpy/ | https://numpy.org/doc/ | All 9 engines & 2D FFT split-step GPE vortex verifier |
+| **NumPy / SciPy** | https://pypi.org/project/numpy/ | https://numpy.org/doc/ | All 12 engines & 2D FFT split-step GPE vortex verifier |
 
 ---
 
@@ -74,17 +74,18 @@ Instead of cloning dozens of broken upstream research repos, all fixes are unifi
 
 ---
 
-## 5. Connecting AI Agents (`aql-mcp`, 100x Token Reduction) & Local Jupyter ML Suite
+## 5. Google Antigravity (`agy`) IDE, CLI & MCP Agent Integration
 
 Install ML/DL/Jupyter extras (`torch`, `scikit-learn`, `scipy`, `matplotlib`, `jupyterlab`, `nbformat`):
 ```sh
 pip install -e ".[dev,ml]"
 python notebooks/verify_notebooks.py
 aql optimize all --agent
+aql ms2 --analog --agent
 jupyter lab notebooks/
 ```
 
-Add this `stdio` MCP entry to Antigravity, Cursor, VS Code, or Claude Desktop after installing `pip install -e ".[dev]"`:
+Register `aql-mcp` (14 tools, stdio JSON-RPC 2.0) in `~/.gemini/config/mcp_config.json` for Google Antigravity (`agy` IDE/App/CLI — see https://antigravity.google/docs/mcp.md and https://antigravity.google/docs/skills.md):
 
 ```json
 {
@@ -95,6 +96,8 @@ Add this `stdio` MCP entry to Antigravity, Cursor, VS Code, or Claude Desktop af
   }
 }
 ```
+
+Use compact `--agent` JSON flags (`aql map --agent`, `aql model MACE --agent`, `aql ms2 --agent`) guided by the sub-900 B `AGENTS.md` map to cut agent token overhead by >100x while keeping tool discovery automatic.
 
 Verify locally at any time:
 ```sh

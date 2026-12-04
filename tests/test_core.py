@@ -190,6 +190,15 @@ def test_cli_and_mcp_stdio(capsys):
     assert cli.main(["chemai", "--agent"]) == 0
     assert json.loads(capsys.readouterr().out)["passed"] is True
 
+    from atomistic_lab import chem_ai
+
+    assert chem_ai.adduct_precursor_mz(194.08038, "[M+H]+")[0] > 195.08
+    ms2_res = chem_ai.run_ms2_benchmark(analog=True)
+    assert ms2_res["passed"] is True
+    assert ms2_res["polarity_guard_hits"] == 0
+    assert cli.main(["ms2", "--agent"]) == 0
+    assert json.loads(capsys.readouterr().out)["passed"] is True
+
     assert cli.main(["tutorial", "run", "all", "--agent"]) == 0
     assert json.loads(capsys.readouterr().out)["passed"] is True
 

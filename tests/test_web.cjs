@@ -17,6 +17,7 @@ const expectedFiles = [
   "structure.html",
   "evidence.html",
   "tutorials.html",
+  "ms2_artifact.html",
   "mol3d_webgl.js",
   "quantum_showcase_3d.js",
   "scene3d_200.js",
@@ -54,7 +55,7 @@ assert.strictEqual(buildInfo.notebooksCount, 12);
 assert.strictEqual(buildInfo.tutorialsCount, 12);
 
 const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;
-for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "tutorials.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
+for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "tutorials.html", "ms2_artifact.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
   const body = fs.readFileSync(path.join(SITE, page), "utf8");
   assert.ok(!forbidden.test(body), `Disallowed external repo URL found in ${page}`);
 }

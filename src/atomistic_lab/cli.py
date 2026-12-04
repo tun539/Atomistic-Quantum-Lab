@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from atomistic_lab.chem_ai import compute_descriptors, run_chemai_suite
+from atomistic_lab.chem_ai import compute_descriptors, run_chemai_suite, run_ms2_benchmark
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import _cached_engine_payload, run_all_engines, run_engine
 from atomistic_lab.method_matrix import (
@@ -163,7 +163,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_ch = sub.add_parser("chemai", parents=[shared], help="Run OpenChem SMILES/Graph QSAR, DTI & RL")
     p_ch.add_argument("--smiles", default="CC(=O)Oc1ccccc1C(=O)O", help="Input SMILES string")
-    p_ch.add_argument("--mode", default="all", help="Mode (all, descriptors, qsar, dti, rl)")
+    p_ch.add_argument("--mode", default="all", help="Mode (all, descriptors, qsar, dti, rl, ms2)")
+
+    p_ms2 = sub.add_parser("ms2", parents=[shared], help="Run GNPS-aligned MS2 spectral benchmark")
+    p_ms2.add_argument("--analog", action="store_true", help="Include shifted mass-analog hits")
 
     p_tut = sub.add_parser("tutorial", parents=[shared], help="List or verify beginner katas (1..12)")
     p_tut.add_argument("action", nargs="?", default="list", help="'list' or 'run'")
@@ -331,6 +334,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         else:
             res = run_chemai_suite(task=args.mode, smiles=args.smiles)
         _emit(res, not as_agent, as_agent)
+        return 0
+
+    if args.command == "ms2":
+        _emit(run_ms2_benchmark(analog=bool(args.analog)), not as_agent, as_agent)
         return 0
 
     if args.command == "tutorial":

@@ -332,6 +332,10 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
             f"- [Beginner Academy & Live Katas]({LIVE_URL}tutorials.html): "
             "SMILES/Graph playground, PQC sandbox, FeMoco QRE & 12 guided katas"
         ),
+        (
+            f"- [MS2 Spectral Workbench]({LIVE_URL}ms2_artifact.html): "
+            "Single-file GNPS2-verified mirror plotter & monoisotopic adduct calculator"
+        ),
         "",
         "## Sovereign Engines",
     ]
@@ -441,6 +445,7 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "structure.html",
         "evidence.html",
         "tutorials.html",
+        "ms2_artifact.html",
         "llms.txt",
         "catalog.json",
     ]
@@ -571,6 +576,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "structure.js",
         "evidence_page.js",
         "tutorials.js",
+        "ms2_artifact.html",
     ]
     for name in static_assets:
         shutil.copy2(STUDIO_DIR / name, out_dir / name)

@@ -26,6 +26,12 @@ from atomistic_lab.chem_ai.models import (
     SiameseDrugNet,
     Smiles2Label,
 )
+from atomistic_lab.chem_ai.ms2_spectral import (
+    adduct_precursor_mz,
+    match_ms2_library,
+    modified_cosine_score,
+    run_ms2_benchmark,
+)
 from atomistic_lab.chem_ai.smiles_data_layer import (
     SmilesDataset,
     SmilesEnumerator,
@@ -56,6 +62,10 @@ __all__ = [
     "MoleculeProtein2Label",
     "SiameseDrugNet",
     "GenerativeDrugRL",
+    "adduct_precursor_mz",
+    "modified_cosine_score",
+    "match_ms2_library",
+    "run_ms2_benchmark",
     "run_chemai_suite",
 ]
 
@@ -67,6 +77,8 @@ def run_chemai_suite(
     rl_steps: int = 18,
 ) -> Dict[str, Any]:
     """Run OpenChem SMILES/Graph data layers, QSAR/DTI training, Siamese & Generative RL."""
+    if str(task).strip().lower() == "ms2":
+        return run_ms2_benchmark()
     desc = compute_descriptors(smiles)
     aug = SmilesEnumerator().enumerate_many(smiles, n=3, seed=42)
     logp_raw = load_dataset("logp")
