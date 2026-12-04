@@ -184,56 +184,40 @@
   }
 
   /* Live Physics Evaluators for all 7 Sovereign Engines */
-  function evaluateEngine(engineId, p) {
+  function evaluateEngine(engineId, p, t, skipCharts) {
     var okabe = Core.getPrefs().okabe;
+    var simT = t || 0;
+    var fast = Boolean(skipCharts);
     if (engineId === "quantum_dft") {
-      return evalQuantumDft(p, okabe);
+      return evalQuantumDft(p, okabe, simT, fast);
     }
     if (engineId === "force_fields") {
-      return evalForceFields(p, okabe);
+      return evalForceFields(p, okabe, simT, fast);
     }
     if (engineId === "sqm_vibronic") {
-      return evalSqmVibronic(p, okabe);
+      return evalSqmVibronic(p, okabe, simT, fast);
     }
     if (engineId === "coarse_grained") {
-      return evalCoarseGrained(p, okabe);
+      return evalCoarseGrained(p, okabe, simT, fast);
     }
     if (engineId === "enhanced_sampling") {
-      return evalEnhancedSampling(p, okabe);
+      return evalEnhancedSampling(p, okabe, simT, fast);
     }
     if (engineId === "qmmm_bio") {
-      return evalQmmmBio(p, okabe);
+      return evalQmmmBio(p, okabe, simT, fast);
     }
-    return evalCatalysis(p, okabe);
+    return evalCatalysis(p, okabe, simT, fast);
   }
 
-  function evalQuantumDft(p, okabe) {
+  function evalQuantumDft(p, okabe, simT, skipCharts) {
     var rCur = p.r_ang || 0.74;
     var alpha = p.xc_mix == null ? 0.35 : p.xc_mix;
     var cuspB = p.cusp_b || 0.5;
-    var rGrid = [];
-    var fci = [];
-    var rhf = [];
-    var nxc = [];
-    var vqe = [];
+    var rDyn = Math.max(0.42, rCur * (1 + (simT ? 0.14 * Math.sin(simT * 2.8) / (1 + cuspB * 0.4) : 0)));
 
     function eFci(r) {
       var dr = r - 0.735;
       return -1.1373 + 0.174 * (1 - Math.exp(-1.95 * dr)) * (1 - Math.exp(-1.95 * dr)) - 0.044 * Math.exp(-0.9 * (r - 0.74) * (r - 0.74));
-    }
-
-    for (var i = 0; i <= 27; i++) {
-      var r = 0.50 + i * 0.10;
-      rGrid.push(Number(r.toFixed(2)));
-      var ef = eFci(r);
-      var statErr = 0.24 * Math.pow(Math.max(0, r - 0.85) / 2.2, 1.55);
-      var er = ef + 0.020 + statErr;
-      var en = ef + (1 - alpha) * 0.018 + (1 - 0.65 * alpha) * statErr * 0.32;
-      var ev = ef + 0.004 * Math.exp(-0.4 * r) + 0.008 * Math.abs(cuspB - 0.52);
-      fci.push(ef);
-      rhf.push(er);
-      nxc.push(en);
-      vqe.push(ev);
     }
 
     var efCur = eFci(rCur);
@@ -241,46 +225,63 @@
     var erCur = efCur + 0.020 + statCur;
     var enCur = efCur + (1 - alpha) * 0.018 + (1 - 0.65 * alpha) * statCur * 0.32;
     var evCur = efCur + 0.004 * Math.exp(-0.4 * rCur) + 0.008 * Math.abs(cuspB - 0.52);
-    var forceMag = -2 * 0.174 * 1.95 * (1 - Math.exp(-1.95 * (rCur - 0.735))) * Math.exp(-1.95 * (rCur - 0.735));
+    var forceMag = -2 * 0.174 * 1.95 * (1 - Math.exp(-1.95 * (rDyn - 0.735))) * Math.exp(-1.95 * (rDyn - 0.735));
 
     // Build 3D scene: H2 atoms + sigma orbital lobes + density grid + Hellmann-Feynman forces
     var b = new Mol3D.MeshBuilder();
-    var sep = rCur * 1.85;
+    var sep = rDyn * 1.85;
     var h1 = [-sep * 0.5, 0.35, 0];
     var h2 = [sep * 0.5, 0.35, 0];
-    b.pushSphere(h1[0], h1[1], h1[2], 0.42, Mol3D.elementColor("H", okabe), 1.0, 14, 18);
-    b.pushSphere(h2[0], h2[1], h2[2], 0.42, Mol3D.elementColor("H", okabe), 1.0, 14, 18);
-    b.addPick(h1, "H1 Nucleus", "r=" + fmt(rCur, 2) + " A | FCI=" + fmt(efCur, 4) + " Ha");
+    b.pushSphere(h1[0], h1[1], h1[2], 0.42, Mol3D.elementColor("H", okabe), 1.0, 12, 16);
+    b.pushSphere(h2[0], h2[1], h2[2], 0.42, Mol3D.elementColor("H", okabe), 1.0, 12, 16);
+    b.addPick(h1, "H1 Nucleus", "r(t)=" + fmt(rDyn, 2) + " A | FCI=" + fmt(eFci(rDyn), 4) + " Ha");
     b.addPick(h2, "H2 Nucleus", "alpha_XC=" + fmt(alpha, 2) + " | Cusp b=" + fmt(cuspB, 2));
 
-    var bondFade = Math.max(0.03, 0.18 * Math.exp(-0.7 * Math.max(0, rCur - 0.74)));
-    b.pushCylinder(h1, h2, bondFade, [0.80, 0.88, 0.85], 0.92, 12);
+    var bondFade = Math.max(0.03, 0.18 * Math.exp(-0.7 * Math.max(0, rDyn - 0.74)));
+    b.pushCylinder(h1, h2, bondFade, [0.80, 0.88, 0.85], 0.92, 10);
 
-    // Translucent bonding/antibonding orbital lobes
-    var overlap = Math.exp(-0.55 * (rCur - 0.74));
+    // Translucent bonding/antibonding orbital lobes pulsing with VQE Rabi phase
+    var overlap = Math.exp(-0.55 * (rDyn - 0.74));
+    var rabi = simT ? 0.08 * Math.cos(simT * 3.6) : 0;
     var lobeColA = okabe ? [0.0, 0.45, 0.70] : [0.18, 0.46, 0.82];
     var lobeColB = okabe ? [0.84, 0.37, 0.0] : [0.76, 0.36, 0.18];
-    b.pushSphere(0, 0.35, 0, 1.05 + 0.55 * overlap, lobeColA, 0.9, 14, 18, true);
-    b.pushSphere(h1[0] - 0.55, 0.35, 0, 0.72 + 0.35 * (1 - overlap), lobeColA, 0.9, 12, 16, true);
-    b.pushSphere(h2[0] + 0.55, 0.35, 0, 0.72 + 0.35 * (1 - overlap), rCur > 1.7 ? lobeColB : lobeColA, 0.9, 12, 16, true);
+    b.pushSphere(0, 0.35, 0, Math.max(0.4, 1.05 + 0.55 * overlap + rabi), lobeColA, 0.9, 12, 16, true);
+    b.pushSphere(h1[0] - 0.55, 0.35, 0, 0.72 + 0.35 * (1 - overlap) - rabi * 0.5, lobeColA, 0.9, 10, 14, true);
+    b.pushSphere(h2[0] + 0.55, 0.35, 0, 0.72 + 0.35 * (1 - overlap) - rabi * 0.5, rDyn > 1.7 ? lobeColB : lobeColA, 0.9, 10, 14, true);
 
-    // Force arrows showing attraction or compression
     var fArrow = Math.max(-1.4, Math.min(1.4, forceMag * 4.5));
     b.pushArrow(h1, [-fArrow, 0, 0], 1.0, lobeColB, 0.07);
     b.pushArrow(h2, [fArrow, 0, 0], 1.0, lobeColB, 0.07);
 
-    // Electron density heightfield plane beneath molecule
-    b.pushSurfaceGrid(26, 26, function (u, v) {
+    var phaseShift = simT ? 0.12 * Math.sin(simT * 3.1) : 0;
+    b.pushSurfaceGrid(22, 22, function (u, v) {
       var x = (u - 0.5) * 9.0;
       var z = (v - 0.5) * 6.5;
       var d1 = Math.hypot(x - h1[0], z);
       var d2 = Math.hypot(x - h2[0], z);
-      var rho = Math.pow(Math.exp(-cuspB * d1) + (1 - 0.3 * alpha) * Math.exp(-cuspB * d2), 2);
+      var rho = Math.pow(Math.exp(-cuspB * d1) + (1 - 0.3 * alpha + phaseShift) * Math.exp(-cuspB * d2), 2);
       return [x, -1.65 + rho * 0.95, z];
     }, function (_u, _v, pt) {
       var h = Math.max(0, Math.min(1, (pt[1] + 1.65) / 1.8));
       return [0.12 + 0.32 * h, 0.28 + 0.52 * h, 0.38 + 0.52 * h];
     }, false);
+
+    var timeLabel = "t = " + fmt(simT * 4.2, 2) + " fs · r(t) = " + fmt(rDyn, 2) + " A";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var rGrid = [], fci = [], rhf = [], nxc = [], vqe = [];
+    for (var i = 0; i <= 27; i++) {
+      var r = 0.50 + i * 0.10;
+      rGrid.push(Number(r.toFixed(2)));
+      var ef = eFci(r);
+      var statErr = 0.24 * Math.pow(Math.max(0, r - 0.85) / 2.2, 1.55);
+      fci.push(ef);
+      rhf.push(ef + 0.020 + statErr);
+      nxc.push(ef + (1 - alpha) * 0.018 + (1 - 0.65 * alpha) * statErr * 0.32);
+      vqe.push(ef + 0.004 * Math.exp(-0.4 * r) + 0.008 * Math.abs(cuspB - 0.52));
+    }
 
     return {
       kpis: [
@@ -313,55 +314,42 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 10.8, yaw: 0.42, pitch: 0.36, target: [0, -0.35, 0] }
     };
   }
 
-  function evalForceFields(p, okabe) {
+  function evalForceFields(p, okabe, simT, skipCharts) {
     var T = p.temp_k || 300;
     var strain = p.strain_pct || 0;
     var budget = p.al_budget || 15;
-
-    var tGrid = [];
-    var msdCurve = [];
-    var uncCurve = [];
-    for (var i = 0; i <= 22; i++) {
-      var tk = 100 + i * 50;
-      tGrid.push(tk);
-      var msd = 0.008 * (tk / 300) * (1 + 0.04 * Math.abs(strain)) + 0.025 * Math.pow(Math.max(0, tk - 850) / 350, 2);
-      var unc = (18 + 6.5 * Math.abs(strain)) * Math.exp(-0.045 * budget) * (0.6 + tk / 700);
-      msdCurve.push(msd);
-      uncCurve.push(unc);
-    }
-
-    var msdCur = 0.008 * (T / 300) * (1 + 0.04 * Math.abs(strain)) + 0.025 * Math.pow(Math.max(0, T - 850) / 350, 2);
-    var rmsStatic = 48.0 + 11.5 * Math.abs(strain);
-    var rmsSo3 = 18.4 + 3.2 * Math.abs(strain);
     var rmsActive = (12.2 + 2.4 * Math.abs(strain)) * Math.exp(-0.032 * (budget - 5));
 
-    // 3x3x3 Cu supercell with vacancy defect + thermal displacement & force arrows
+    // 3x3x3 Cu supercell with vacancy defect + Verlet lattice thermal MD & dynamic restoring arrows
     var b = new Mol3D.MeshBuilder();
     var a0 = 2.45 * (1 + strain / 100);
-    var vibAmp = 0.08 * Math.sqrt(T / 300);
+    var vibAmp = 0.14 * Math.sqrt(T / 300);
+    var omega = 2.6 + Math.sqrt(T / 300) * 1.4;
     var idx = 0;
     for (var ix = -1; ix <= 1; ix++) {
       for (var iy = -1; iy <= 1; iy++) {
         for (var iz = -1; iz <= 1; iz++) {
           idx++;
-          if (ix === 0 && iy === 0 && iz === 0) continue; // central vacancy
+          if (ix === 0 && iy === 0 && iz === 0) continue;
           var phase = idx * 1.73;
-          var dx = vibAmp * Math.sin(phase);
-          var dy = vibAmp * Math.cos(phase * 1.3);
-          var dz = vibAmp * Math.sin(phase * 0.7);
+          var dx = vibAmp * Math.sin(simT * omega + phase);
+          var dy = vibAmp * Math.cos(simT * omega * 1.15 + phase * 1.3);
+          var dz = vibAmp * Math.sin(simT * omega * 0.85 + phase * 0.7);
           var pos = [ix * a0 + dx, iy * a0 + dy, iz * a0 + dz];
           var distVac = Math.hypot(ix, iy, iz);
           var isShell = distVac <= 1.45;
           var col = isShell
             ? (okabe ? [0.84, 0.37, 0.0] : [0.82, 0.36, 0.16])
             : Mol3D.elementColor("CU", okabe);
-          b.pushSphere(pos[0], pos[1], pos[2], isShell ? 0.44 : 0.38, col, 0.96, 10, 14);
+          b.pushSphere(pos[0], pos[1], pos[2], isShell ? 0.44 : 0.38, col, 0.96, 8, 12);
           if (isShell) {
-            var fVec = [-ix * 0.42 * (1 + Math.abs(strain) * 0.12), -iy * 0.42, -iz * 0.42];
+            var kStiff = 1 + Math.abs(strain) * 0.12;
+            var fVec = [-ix * 0.34 * kStiff - dx * 2.4, -iy * 0.34 - dy * 2.4, -iz * 0.34 - dz * 2.4];
             b.pushArrow(pos, fVec, 1.0, okabe ? [0.0, 0.45, 0.70] : [0.22, 0.56, 0.88], 0.055);
           }
           if (idx % 2 === 0 || isShell) {
@@ -370,7 +358,23 @@
         }
       }
     }
-    b.pushSphere(0, 0, 0, 0.55, [0.95, 0.75, 0.30], 0.8, 10, 12, true);
+    var vacRad = 0.55 + (simT ? 0.06 * Math.sin(simT * 2.2) : 0);
+    b.pushSphere(0, 0, 0, vacRad, [0.95, 0.75, 0.30], 0.8, 10, 12, true);
+
+    var timeLabel = "t = " + fmt(simT * 0.5, 2) + " ps · Verlet Phonon MD";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var tGrid = [], msdCurve = [];
+    for (var i = 0; i <= 22; i++) {
+      var tk = 100 + i * 50;
+      tGrid.push(tk);
+      msdCurve.push(0.008 * (tk / 300) * (1 + 0.04 * Math.abs(strain)) + 0.025 * Math.pow(Math.max(0, tk - 850) / 350, 2));
+    }
+    var msdCur = 0.008 * (T / 300) * (1 + 0.04 * Math.abs(strain)) + 0.025 * Math.pow(Math.max(0, T - 850) / 350, 2);
+    var rmsStatic = 48.0 + 11.5 * Math.abs(strain);
+    var rmsSo3 = 18.4 + 3.2 * Math.abs(strain);
 
     return {
       kpis: [
@@ -401,41 +405,19 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 12.2, yaw: 0.65, pitch: 0.42, target: [0, 0, 0] }
     };
   }
 
-  function evalSqmVibronic(p, okabe) {
+  function evalSqmVibronic(p, okabe, simT, skipCharts) {
     var lam = p.lambda_ev || 0.16;
     var gam = p.gamma_fs || 0.03;
     var bz = p.b_tesla || 2.5;
 
-    var tGrid = [];
-    var p1Curve = [];
-    var p0Curve = [];
-    var omega = 0.24 + 1.8 * lam;
-    for (var i = 0; i <= 30; i++) {
-      var tFs = i * 4.0;
-      tGrid.push(tFs);
-      var env = Math.exp(-gam * tFs * 0.45);
-      var p1 = 0.5 * (1 + env * Math.cos(omega * tFs));
-      p1Curve.push(p1);
-      p0Curve.push(1.0 - p1);
-    }
-
-    var bGrid = [];
-    var zeemanUp = [];
-    var zeemanDn = [];
-    for (var j = 0; j <= 16; j++) {
-      var bt = j * 0.5;
-      bGrid.push(bt);
-      zeemanUp.push(0.115 * bt);
-      zeemanDn.push(-0.115 * bt);
-    }
-
-    // 3D Conical Intersection E_+(Q1, Q6) & E_-(Q1, Q6) surfaces
+    // 3D Conical Intersection E_+(Q1, Q6) & E_-(Q1, Q6) surfaces + spiraling MQB wavepacket + Larmor spin
     var b = new Mol3D.MeshBuilder();
-    b.pushSurfaceGrid(24, 24, function (u, v) {
+    b.pushSurfaceGrid(20, 20, function (u, v) {
       var q1 = (u - 0.5) * 7.0;
       var q6 = (v - 0.5) * 7.0;
       var r = Math.hypot(q1, q6);
@@ -446,7 +428,7 @@
       return okabe ? [0.0, 0.32 + 0.3 * k, 0.55 + 0.25 * k] : [0.08 + 0.16 * k, 0.35 + 0.36 * k, 0.32 + 0.30 * k];
     }, false);
 
-    b.pushSurfaceGrid(22, 22, function (u, v) {
+    b.pushSurfaceGrid(18, 18, function (u, v) {
       var q1 = (u - 0.5) * 6.4;
       var q6 = (v - 0.5) * 6.4;
       var r = Math.hypot(q1, q6);
@@ -457,11 +439,50 @@
       return okabe ? [0.84, 0.37 + 0.3 * k, 0.0] : [0.76, 0.32 + 0.26 * k, 0.16];
     }, true);
 
-    // Chromophore core + SMM Zeeman spin vectors at CI seam
-    b.pushSphere(0, -0.25, 0, 0.34, [0.95, 0.85, 0.35], 1.0, 12, 16);
-    b.addPick([0, -0.25, 0], "Conical Intersection Seam (S1/S0)", "lambda=" + fmt(lam, 2) + " eV | gamma=" + fmt(gam, 2) + " fs^-1");
+    var omegaWave = 1.4 + lam * 4.5;
+    var cyc = (simT * 0.28) % 1.0;
+    var radWave = Math.max(0.2, 2.2 * Math.exp(-cyc * (1.1 + gam * 8.0)));
+    var wq1 = radWave * Math.cos(simT * omegaWave);
+    var wq6 = radWave * Math.sin(simT * omegaWave);
+    var wE = (0.08 * (wq1 * wq1 + wq6 * wq6) + (cyc < 0.5 ? 1 : -0.6) * (0.35 + 2.4 * lam) * radWave) * 0.55 - 0.1;
+
+    b.pushSphere(0, -0.25, 0, 0.32, [0.95, 0.85, 0.35], 1.0, 10, 14);
+    b.pushSphere(wq1, wE, wq6, 0.30, cyc < 0.5 ? [0.98, 0.55, 0.18] : [0.22, 0.88, 0.72], 1.0, 10, 14);
+    b.addPick([wq1, wE, wq6], "MQB Wavepacket (Q1, Q6)", (cyc < 0.5 ? "Excited S1" : "Ground S0 funnel") + " | lambda=" + fmt(lam, 2));
+
     var tilt = Math.min(1.4, bz * 0.17);
-    b.pushArrow([0, -0.25, 0], [Math.sin(tilt) * 1.4, Math.cos(tilt) * 1.8, 0.3], 1.0, [0.95, 0.88, 0.30], 0.08);
+    var spinPhi = simT * (0.8 + bz * 0.65);
+    b.pushArrow(
+      [0, -0.25, 0],
+      [Math.sin(tilt) * Math.cos(spinPhi) * 1.4, Math.cos(tilt) * 1.8, Math.sin(tilt) * Math.sin(spinPhi) * 1.4],
+      1.0,
+      [0.95, 0.88, 0.30],
+      0.08
+    );
+
+    var timeLabel = "t = " + fmt((simT * 16) % 120, 1) + " fs · MQB Wavepacket + Larmor Spin";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var tGrid = [], p1Curve = [], p0Curve = [];
+    var omega = 0.24 + 1.8 * lam;
+    for (var i = 0; i <= 30; i++) {
+      var tFs = i * 4.0;
+      tGrid.push(tFs);
+      var env = Math.exp(-gam * tFs * 0.45);
+      var p1 = 0.5 * (1 + env * Math.cos(omega * tFs));
+      p1Curve.push(p1);
+      p0Curve.push(1.0 - p1);
+    }
+
+    var bGrid = [], zeemanUp = [], zeemanDn = [];
+    for (var j = 0; j <= 16; j++) {
+      var bt = j * 0.5;
+      bGrid.push(bt);
+      zeemanUp.push(0.115 * bt);
+      zeemanDn.push(-0.115 * bt);
+    }
 
     return {
       kpis: [
@@ -492,11 +513,12 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 12.6, yaw: 0.72, pitch: 0.38, target: [0, 0.2, 0] }
     };
   }
 
-  function evalCoarseGrained(p, okabe) {
+  function evalCoarseGrained(p, okabe, simT, skipCharts) {
     var T = p.temp_k || 310;
     var w = p.cfg_scale || 1.6;
     var stride = Math.max(1, Math.round(p.bead_stride || 2));
@@ -504,10 +526,43 @@
     var ubq = bundle.structures && bundle.structures["1UBQ"];
     var caList = (ubq && ubq.ca) || [];
 
-    // Free energy profile along native contact fraction Q
-    var qGrid = [];
-    var fFlow = [];
-    var fUnbiased = [];
+    var b = new Mol3D.MeshBuilder();
+    if (caList.length >= 2) {
+      var nrmAmp = simT ? 0.14 * (T / 310) / Math.max(0.65, w * 0.55) : 0;
+      var pts = caList.map(function (c, i) {
+        return [
+          c[2] * 0.42 + nrmAmp * Math.sin(simT * 2.1 + i * 0.22),
+          c[3] * 0.42 + nrmAmp * Math.cos(simT * 1.8 + i * 0.28),
+          c[4] * 0.42 + nrmAmp * Math.sin(simT * 2.4 - i * 0.19)
+        ];
+      });
+      b.pushRibbon(pts, 0.22, function (t) {
+        return okabe
+          ? [0.0 + 0.5 * t, 0.45 + 0.15 * (1 - t), 0.70 * (1 - t) + 0.45 * t]
+          : [0.08 + 0.22 * t, 0.36 + 0.34 * (1 - t), 0.30 + 0.50 * t];
+      }, 3, 8);
+
+      for (var k = 0; k < pts.length; k += stride) {
+        var cItem = caList[k];
+        var pt = pts[k];
+        var beadCol = okabe ? [0.84, 0.37, 0.0] : [0.76, 0.34, 0.16];
+        b.pushSphere(pt[0], pt[1], pt[2], 0.34 + 0.08 * stride, beadCol, 0.96, 8, 10);
+        var scoreLen = 0.25 * w * (T / 310) * (0.85 + 0.25 * Math.sin(simT * 3.0 + k));
+        b.pushArrow(pt, [Math.sin(k + simT) * scoreLen, Math.cos(k - simT) * scoreLen, 0.2 * scoreLen], 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.64, 0.82], 0.045);
+        if (k % (stride * 2) === 0) {
+          b.addPick(pt, cItem[0] + " " + cItem[1] + " (CG Bead)", "B-factor=" + fmt(cItem[5], 1) + " | stride=" + stride);
+        }
+      }
+    } else {
+      b.pushSphere(0, 0, 0, 1.8, [0.2, 0.6, 0.5], 1.0, 14, 18);
+    }
+
+    var timeLabel = "t = " + fmt(simT * 2.5, 2) + " ns · 1UBQ Boltzmann Flow";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var qGrid = [], fFlow = [], fUnbiased = [];
     for (var i = 0; i <= 24; i++) {
       var qv = i / 24;
       qGrid.push(Number(qv.toFixed(2)));
@@ -515,30 +570,6 @@
       var unfoldedWell = -2.1 * (T / 310) * Math.exp(-18 * Math.pow(qv - 0.24, 2));
       fFlow.push(nativeWell + unfoldedWell + 1.8);
       fUnbiased.push(nativeWell * 0.72 + unfoldedWell * 1.15 + 2.0);
-    }
-
-    var b = new Mol3D.MeshBuilder();
-    if (caList.length >= 2) {
-      var pts = caList.map(function (c) { return [c[2] * 0.42, c[3] * 0.42, c[4] * 0.42]; });
-      b.pushRibbon(pts, 0.22, function (t) {
-        return okabe
-          ? [0.0 + 0.5 * t, 0.45 + 0.15 * (1 - t), 0.70 * (1 - t) + 0.45 * t]
-          : [0.08 + 0.22 * t, 0.36 + 0.34 * (1 - t), 0.30 + 0.50 * t];
-      }, 4, 8);
-
-      for (var k = 0; k < pts.length; k += stride) {
-        var cItem = caList[k];
-        var pt = pts[k];
-        var beadCol = okabe ? [0.84, 0.37, 0.0] : [0.76, 0.34, 0.16];
-        b.pushSphere(pt[0], pt[1], pt[2], 0.34 + 0.08 * stride, beadCol, 0.96, 10, 12);
-        var scoreLen = 0.25 * w * (T / 310);
-        b.pushArrow(pt, [Math.sin(k) * scoreLen, Math.cos(k) * scoreLen, 0.2 * scoreLen], 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.64, 0.82], 0.045);
-        if (k % (stride * 2) === 0) {
-          b.addPick(pt, cItem[0] + " " + cItem[1] + " (CG Bead)", "B-factor=" + fmt(cItem[5], 1) + " | stride=" + stride);
-        }
-      }
-    } else {
-      b.pushSphere(0, 0, 0, 1.8, [0.2, 0.6, 0.5], 1.0, 14, 18);
     }
 
     var contactRec = Math.max(76, 98.5 - 4.2 * (stride - 1) - 1.5 * Math.abs(w - 1.6));
@@ -571,11 +602,12 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 21.0, yaw: 0.52, pitch: 0.28, target: [0, 0, 0] }
     };
   }
 
-  function evalEnhancedSampling(p, okabe) {
+  function evalEnhancedSampling(p, okabe, simT, skipCharts) {
     var hill = p.hill_ev || 0.10;
     var gammaWt = p.gamma_wt || 6.0;
     var T = p.temp_k || 350;
@@ -584,19 +616,7 @@
       return 0.65 * Math.pow(s * s - 1, 2) + 0.12 * s - 0.15 * Math.exp(-12 * Math.pow(s + 0.9, 2));
     }
 
-    var sGrid = [];
-    var fExact = [];
-    var fRecon = [];
-    for (var i = 0; i <= 32; i++) {
-      var s = -1.5 + i * 0.095;
-      sGrid.push(Number(s.toFixed(2)));
-      var ex = mb1D(s);
-      var noise = (0.045 / Math.sqrt(hill * 10)) * Math.sin(s * 5.0) * (350 / T);
-      fExact.push(ex);
-      fRecon.push(ex + noise);
-    }
-
-    // 3D 2D-Muller-Brown potential energy landscape + deposited hills raising Basin A
+    // 3D 2D-Muller-Brown potential energy landscape + real-time growing Gaussian bias hill & escaping walker
     var b = new Mol3D.MeshBuilder();
     function mb2D(x, y) {
       var A = [-2.0, -1.0, -1.7, 0.15];
@@ -614,7 +634,10 @@
       return Math.max(-1.6, Math.min(2.2, sum * 0.95));
     }
 
-    b.pushSurfaceGrid(28, 28, function (u, v) {
+    var cycle = simT ? (simT * 0.22) % 1.0 : 0.85;
+    var hillGain = hill * 8.5 * Math.min(1.0, cycle * 1.4);
+
+    b.pushSurfaceGrid(22, 22, function (u, v) {
       var x = -1.6 + u * 2.8;
       var y = -0.3 + v * 2.2;
       var e = mb2D(x, y);
@@ -626,33 +649,51 @@
         : [0.09 + 0.68 * h, 0.34 + 0.22 * (1 - h), 0.42 * (1 - h) + 0.15];
     }, false);
 
-    // Translucent Gaussian hill overlay inside Basin A (-0.55, 1.45) rising with hill_ev
-    b.pushSurfaceGrid(18, 18, function (u, v) {
+    b.pushSurfaceGrid(16, 16, function (u, v) {
       var x = -1.4 + u * 2.4;
       var y = 0.0 + v * 1.9;
       var e = mb2D(x, y);
-      var bias = hill * 8.5 * Math.exp(-2.8 * (Math.pow(x + 0.55, 2) + Math.pow(y - 1.42, 2)));
+      var bias = hillGain * Math.exp(-2.8 * (Math.pow(x + 0.55, 2) + Math.pow(y - 1.42, 2)));
       return [(x + 0.2) * 2.6, (e + bias) * 1.45 + 0.05, (y - 0.8) * 2.6];
     }, function () {
       return okabe ? [0.90, 0.62, 0.0] : [0.85, 0.58, 0.20];
     }, true);
 
-    // Unbiased MD trapped particle vs MetaD escaped trajectory ribbon
+    var nTrail = 10;
+    var walkProg = Math.min(1.0, Math.max(0.05, cycle * 1.12));
     var metaPts = [];
-    for (var t = 0; t <= 10; t++) {
-      var frac = t / 10;
-      var mx = -0.55 + frac * 1.18;
-      var my = 1.42 - frac * 1.38;
-      var me = mb2D(mx, my) * 1.45 + 0.24;
+    for (var ti = 0; ti <= nTrail; ti++) {
+      var frac = (ti / nTrail) * walkProg;
+      var mx = -0.55 + frac * 1.18 + 0.06 * Math.sin(simT * 2.5 + ti);
+      var my = 1.42 - frac * 1.38 + 0.06 * Math.cos(simT * 2.3 + ti);
+      var me = mb2D(mx, my) * 1.45 + 0.25;
       metaPts.push([(mx + 0.2) * 2.6, me, (my - 0.8) * 2.6]);
     }
-    b.pushRibbon(metaPts, 0.11, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.85, 0.65], 3, 8);
+    b.pushRibbon(metaPts, 0.11, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.85, 0.65], 2, 7);
+
+    var trapX = -0.55 + (simT ? 0.06 * Math.sin(simT * 7.2) : 0);
+    var trapY = 1.42 + (simT ? 0.05 * Math.cos(simT * 6.5) : 0);
+    var pTrap = [(trapX + 0.2) * 2.6, mb2D(trapX, trapY) * 1.45 + 0.24, (trapY - 0.8) * 2.6];
     var pEsc = metaPts[metaPts.length - 1];
-    var pTrap = [(-0.55 + 0.2) * 2.6, mb2D(-0.55, 1.42) * 1.45 + 0.24, (1.42 - 0.8) * 2.6];
-    b.pushSphere(pTrap[0], pTrap[1], pTrap[2], 0.25, [0.86, 0.26, 0.18], 1.0, 10, 14);
-    b.pushSphere(pEsc[0], pEsc[1], pEsc[2], 0.28, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.86, 0.66], 1.0, 10, 14);
+    b.pushSphere(pTrap[0], pTrap[1], pTrap[2], 0.26, [0.86, 0.26, 0.18], 1.0, 10, 14);
+    b.pushSphere(pEsc[0], pEsc[1], pEsc[2], 0.29, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.86, 0.66], 1.0, 10, 14);
     b.addPick(pTrap, "Unbiased MD (Trapped in Basin A)", "Needs >10^6 steps at T=" + T + " K");
-    b.addPick(pEsc, "Well-Tempered MetaD Escape (Basin B)", "Hill=" + fmt(hill, 2) + " eV | gamma=" + fmt(gammaWt, 1));
+    b.addPick(pEsc, "Well-Tempered MetaD Walker", "Escape progress " + Math.round(walkProg * 100) + "% | W=" + fmt(hill, 2) + " eV");
+
+    var timeLabel = "t = " + fmt(simT * 1.5, 1) + " ns · Basin A→B Escape " + Math.round(walkProg * 100) + "%";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var sGrid = [], fExact = [], fRecon = [];
+    for (var i = 0; i <= 32; i++) {
+      var s = -1.5 + i * 0.095;
+      sGrid.push(Number(s.toFixed(2)));
+      var ex = mb1D(s);
+      var noise = (0.045 / Math.sqrt(hill * 10)) * Math.sin(s * 5.0) * (350 / T);
+      fExact.push(ex);
+      fRecon.push(ex + noise);
+    }
 
     var speedup = Math.round(140 * (hill / 0.10) * (gammaWt / 6.0) * (T / 350));
     return {
@@ -683,11 +724,12 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 12.0, yaw: 0.62, pitch: 0.56, target: [0, 0, 0] }
     };
   }
 
-  function evalQmmmBio(p, okabe) {
+  function evalQmmmBio(p, okabe, simT, skipCharts) {
     var rad = p.qm_radius_ang || 5.5;
     var alpha = p.alpha_pol == null ? 1.0 : p.alpha_pol;
     var cRate = p.c_rate || 1.0;
@@ -696,25 +738,6 @@
     var caList = (mbo && mbo.ca) || [];
     var qmAtoms = (mbo && mbo.qm_atoms) || [];
 
-    // Chen2020 SPM vs DFN electrochemistry discharge curve
-    var soc = [];
-    var vDfn = [];
-    var vSpm = [];
-    for (var i = 0; i <= 20; i++) {
-      var frac = i / 20;
-      soc.push(Number((frac * 5.0).toFixed(2)));
-      var ocv = 4.18 - 0.65 * frac - 0.14 * Math.pow(frac, 4);
-      var polLoss = 0.065 * cRate * (1 + 0.25 * frac);
-      vDfn.push(ocv - polLoss - 0.018 * alpha);
-      vSpm.push(ocv - polLoss * 0.82);
-    }
-
-    // QM/MM stabilization energy across boundary radius
-    var rSweep = [3.5, 4.5, 5.5, 6.5, 7.5, 9.0];
-    var ePol = rSweep.map(function (rv) { return -14.2 - 3.6 * alpha * (1 - Math.exp(-(rv - 3.0) * 0.55)); });
-    var eMech = rSweep.map(function (rv) { return -8.5 - 0.9 * (1 - Math.exp(-(rv - 3.0) * 0.4)); });
-
-    // Build real 1MBO Oxymyoglobin 3D scene centered around Fe atom
     var b = new Mol3D.MeshBuilder();
     var fe = [0.949, 7.3, -3.581];
     for (var q = 0; q < qmAtoms.length; q++) {
@@ -726,8 +749,13 @@
 
     var scale = 0.42;
     if (caList.length >= 2) {
-      var pts = caList.map(function (c) {
-        return [(c[2] - fe[0]) * scale, (c[3] - fe[1]) * scale, (c[4] - fe[2]) * scale];
+      var pts = caList.map(function (c, i) {
+        var vib = simT ? 0.045 * Math.min(1.8, Math.sqrt(Math.max(8, c[5] || 16) / 20)) : 0;
+        return [
+          (c[2] - fe[0]) * scale + vib * Math.sin(simT * 2.0 + i * 0.25),
+          (c[3] - fe[1]) * scale + vib * Math.cos(simT * 1.7 + i * 0.31),
+          (c[4] - fe[2]) * scale + vib * Math.sin(simT * 2.2 - i * 0.18)
+        ];
       });
       b.pushRibbon(pts, 0.19, function (t) {
         return okabe
@@ -735,7 +763,6 @@
           : [0.12, 0.44 + 0.22 * t, 0.38 + 0.18 * t];
       }, 3, 7);
 
-      // Induced dipole arrows from MM pocket residues inside R_qm
       for (var m = 0; m < caList.length; m += 2) {
         var c = caList[m];
         var dFe = Math.hypot(c[2] - fe[0], c[3] - fe[1], c[4] - fe[2]);
@@ -744,28 +771,34 @@
           var dir = [-pCa[0], -pCa[1], -pCa[2]];
           var l = Math.hypot(dir[0], dir[1], dir[2]) || 1;
           if (alpha > 0.05) {
-            b.pushArrow(pCa, [dir[0] / l * 0.85 * alpha, dir[1] / l * 0.85 * alpha, dir[2] / l * 0.85 * alpha], 1.0, okabe ? [0.90, 0.62, 0.0] : [0.92, 0.64, 0.18], 0.045);
+            var polPulse = 0.85 * alpha * (simT ? 0.86 + 0.26 * Math.sin(simT * 2.8 + m) : 1.0);
+            b.pushArrow(pCa, [dir[0] / l * polPulse, dir[1] / l * polPulse, dir[2] / l * polPulse], 1.0, okabe ? [0.90, 0.62, 0.0] : [0.92, 0.64, 0.18], 0.045);
           }
           b.addPick(pCa, c[0] + " " + c[1] + " (MM Pocket)", "d_Fe=" + fmt(dFe, 2) + " A | Inside shell");
         }
       }
     }
 
-    // QM Active Site Atoms (Fe-Heme-O2 + HIS64 + HIS93)
     var qmPositions = [];
     for (var qi = 0; qi < qmAtoms.length; qi++) {
       var qa = qmAtoms[qi];
       var qp = [(qa[4] - fe[0]) * scale, (qa[5] - fe[1]) * scale, (qa[6] - fe[2]) * scale];
+      if (simT && (qa[0] === "OXY" || qa[3] === "O")) {
+        qp = [
+          qp[0] + 0.07 * Math.sin(simT * 3.8 + qi * 0.8),
+          qp[1] + 0.05 * Math.cos(simT * 3.4 + qi),
+          qp[2] + 0.06 * Math.sin(simT * 3.1 - qi)
+        ];
+      }
       qmPositions.push(qp);
       var col = Mol3D.elementColor(qa[3], okabe);
       var rAt = qa[3] === "FE" ? 0.42 : 0.22;
-      b.pushSphere(qp[0], qp[1], qp[2], rAt, col, 1.0, 10, 14);
+      b.pushSphere(qp[0], qp[1], qp[2], rAt, col, 1.0, 9, 13);
       if (qa[3] === "FE" || qa[0] === "OXY" || qa[2] === "NE2") {
         b.addPick(qp, qa[0] + " " + qa[1] + " " + qa[2], "QM Element: " + qa[3]);
       }
     }
 
-    // Covalent bonds inside QM pocket
     for (var a = 0; a < qmPositions.length; a++) {
       for (var c2 = a + 1; c2 < qmPositions.length; c2++) {
         var d2 = Math.hypot(
@@ -779,8 +812,27 @@
       }
     }
 
-    // Translucent QM/MM boundary sphere scaled by qm_radius_ang
-    b.pushSphere(0, 0, 0, rad * scale, okabe ? [0.0, 0.45, 0.70] : [0.20, 0.56, 0.88], 0.85, 16, 22, true);
+    var shellR = rad * scale * (simT ? 1 + 0.02 * Math.sin(simT * 2.2) : 1.0);
+    b.pushSphere(0, 0, 0, shellR, okabe ? [0.0, 0.45, 0.70] : [0.20, 0.56, 0.88], 0.85, 16, 22, true);
+
+    var timeLabel = "t = " + fmt(simT * 1.2, 2) + " ps · 1MBO O2 Libration + Dipoles";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var soc = [], vDfn = [], vSpm = [];
+    for (var i = 0; i <= 20; i++) {
+      var frac = i / 20;
+      soc.push(Number((frac * 5.0).toFixed(2)));
+      var ocv = 4.18 - 0.65 * frac - 0.14 * Math.pow(frac, 4);
+      var polLoss = 0.065 * cRate * (1 + 0.25 * frac);
+      vDfn.push(ocv - polLoss - 0.018 * alpha);
+      vSpm.push(ocv - polLoss * 0.82);
+    }
+
+    var rSweep = [3.5, 4.5, 5.5, 6.5, 7.5, 9.0];
+    var ePol = rSweep.map(function (rv) { return -14.2 - 3.6 * alpha * (1 - Math.exp(-(rv - 3.0) * 0.55)); });
+    var eMech = rSweep.map(function (rv) { return -8.5 - 0.9 * (1 - Math.exp(-(rv - 3.0) * 0.4)); });
 
     var nPocket = caList.filter(function (c) {
       return Math.hypot(c[2] - fe[0], c[3] - fe[1], c[4] - fe[2]) <= rad + 2.2;
@@ -791,7 +843,7 @@
         { label: "1MBO QM/MM Shell", value: nPocket + " res (<" + fmt(rad, 1) + " A)" },
         { label: "Polarization Shift", value: fmt(-3.6 * alpha, 2) + " kcal/mol" },
         { label: "SPM-DFN RMSE", value: fmt(14.5 * cRate, 1) + " mV" },
-        { label: "Fe-O1 Distance", value: "1.81 A" }
+        { label: "Fe-O1 Distance", value: "1.83 A" }
       ],
       primaryChart: {
         title: "Chen2020 Li-Ion SPM vs DFN Discharge at " + fmt(cRate, 1) + "C",
@@ -815,18 +867,15 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 16.5, yaw: 0.45, pitch: 0.32, target: [0, 0, 0] }
     };
   }
 
-  function evalCatalysis(p, okabe) {
+  function evalCatalysis(p, okabe, simT, skipCharts) {
     var eAds = p.e_ads_ev == null ? -1.10 : p.e_ads_ev;
     var T = p.temp_k || 550;
     var omega = p.omega_ev == null ? 0.18 : p.omega_ev;
-
-    var eGrid = [];
-    var tofCov = [];
-    var tofStatic = [];
     var kb = 8.6173e-5;
 
     function logTof(e, useCov) {
@@ -837,23 +886,16 @@
       return Math.max(-8.0, 2.2 + left + right + tTerm + 2.4);
     }
 
-    for (var i = 0; i <= 24; i++) {
-      var ev = -2.2 + i * 0.1;
-      eGrid.push(Number(ev.toFixed(2)));
-      tofCov.push(logTof(ev, true));
-      tofStatic.push(logTof(ev, false));
-    }
-
-    // Coverage steady state
     var thetaCo = 1.0 / (1.0 + Math.exp((eAds + 0.95 - omega * 0.6) / (kb * T * 4)));
     var thetaO = (1 - thetaCo) * (1.0 / (1.0 + Math.exp(-(eAds + 0.55) / (kb * T * 5))));
     var thetaStar = Math.max(0.02, 1 - thetaCo - thetaO);
 
-    // 3-layer Pt/Cu(111) catalytic slab + adsorbed CO* & O* intermediates
+    // 3-layer Pt/Cu(111) slab + vibrating adsorbates & periodic reactive Sabatier desorption lift
     var b = new Mol3D.MeshBuilder();
     var surfCol = okabe ? [0.34, 0.71, 0.91] : [0.66, 0.72, 0.78];
     var subCol = [0.42, 0.48, 0.54];
     var topSites = [];
+    var vibSpeed = 2.0 + T / 350;
 
     for (var layer = 0; layer < 3; layer++) {
       var y = -1.2 - layer * 1.15;
@@ -863,8 +905,9 @@
         for (var iz = 0; iz < 4; iz++) {
           var sx = (ix - 1.5) * 1.65 + shiftX;
           var sz = (iz - 1.5) * 1.45 + shiftZ;
-          b.pushSphere(sx, y, sz, 0.58, layer === 0 ? surfCol : subCol, layer === 0 ? 1.0 : 0.72, 10, 14);
-          if (layer === 0) topSites.push([sx, y + 0.58, sz]);
+          var sy = y + (simT && layer === 0 ? 0.03 * Math.sin(simT * vibSpeed + ix + iz) : 0);
+          b.pushSphere(sx, sy, sz, 0.58, layer === 0 ? surfCol : subCol, layer === 0 ? 1.0 : 0.72, 8, 12);
+          if (layer === 0) topSites.push([sx, sy + 0.58, sz]);
         }
       }
     }
@@ -873,21 +916,39 @@
     var nO = Math.max(1, Math.round(thetaO * 6));
     for (var s = 0; s < topSites.length; s++) {
       var site = topSites[s];
+      var wobbleX = simT ? 0.09 * Math.sin(simT * vibSpeed + s * 1.3) : 0;
+      var wobbleZ = simT ? 0.09 * Math.cos(simT * vibSpeed * 1.1 - s) : 0;
+      var lift = simT && s % 3 === 0 ? Math.pow(Math.max(0, Math.sin(simT * 0.9 + s * 1.7)), 6) * 1.35 : 0;
       if (s < nCo) {
-        var cPos = [site[0], site[1] + 0.65, site[2]];
-        var oPos = [site[0], site[1] + 1.48, site[2]];
-        b.pushCylinder(site, cPos, 0.11, [0.75, 0.80, 0.78], 0.95, 8);
-        b.pushSphere(cPos[0], cPos[1], cPos[2], 0.34, Mol3D.elementColor("C", okabe), 1.0, 10, 14);
+        var cPos = [site[0] + wobbleX, site[1] + 0.65 + lift, site[2] + wobbleZ];
+        var oPos = [site[0] + wobbleX * 1.4, site[1] + 1.48 + lift, site[2] + wobbleZ * 1.4];
+        if (lift < 0.25) {
+          b.pushCylinder(site, cPos, 0.11, [0.75, 0.80, 0.78], 0.95, 8);
+        }
+        b.pushSphere(cPos[0], cPos[1], cPos[2], 0.34, Mol3D.elementColor("C", okabe), 1.0, 9, 13);
         b.pushCylinder(cPos, oPos, 0.10, [0.85, 0.88, 0.88], 0.95, 8);
-        b.pushSphere(oPos[0], oPos[1], oPos[2], 0.32, Mol3D.elementColor("O", okabe), 1.0, 10, 14);
-        b.pushArrow(oPos, [0, 0.95, 0], 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.72, 0.56], 0.055);
+        b.pushSphere(oPos[0], oPos[1], oPos[2], 0.32, Mol3D.elementColor("O", okabe), 1.0, 9, 13);
+        b.pushArrow(oPos, [0, 0.85 + 0.25 * Math.sin(simT * 3 + s), 0], 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.72, 0.56], 0.055);
         b.addPick(cPos, "CO* Adsorbate (Site #" + (s + 1) + ")", "dE_CO*=" + fmt(eAds, 2) + " eV | theta_CO=" + fmt(thetaCo, 2));
       } else if (s >= topSites.length - nO) {
-        var oxPos = [site[0], site[1] + 0.55, site[2]];
+        var oxPos = [site[0] - wobbleX * 0.7, site[1] + 0.55 + lift * 0.5, site[2] + wobbleZ * 0.7];
         b.pushCylinder(site, oxPos, 0.10, [0.75, 0.80, 0.78], 0.95, 8);
-        b.pushSphere(oxPos[0], oxPos[1], oxPos[2], 0.34, Mol3D.elementColor("O", okabe), 1.0, 10, 14);
+        b.pushSphere(oxPos[0], oxPos[1], oxPos[2], 0.34, Mol3D.elementColor("O", okabe), 1.0, 9, 13);
         b.addPick(oxPos, "O* Intermediate (Site #" + (s + 1) + ")", "theta_O=" + fmt(thetaO, 2));
       }
+    }
+
+    var timeLabel = "t = " + fmt(simT * 0.8, 2) + " ps · Sabatier CO* Turnover";
+    if (skipCharts) {
+      return { mesh: b, timeLabel: timeLabel };
+    }
+
+    var eGrid = [], tofCov = [], tofStatic = [];
+    for (var i = 0; i <= 24; i++) {
+      var ev = -2.2 + i * 0.1;
+      eGrid.push(Number(ev.toFixed(2)));
+      tofCov.push(logTof(ev, true));
+      tofStatic.push(logTof(ev, false));
     }
 
     return {
@@ -919,6 +980,7 @@
         ]
       },
       mesh: b,
+      timeLabel: timeLabel,
       cam: { dist: 12.6, yaw: 0.62, pitch: 0.44, target: [0, -0.4, 0] }
     };
   }
@@ -982,7 +1044,8 @@
     var methodsBtn = $("#btn-open-methods");
     if (methodsBtn) methodsBtn.href = "methods.html?engine=" + encodeURIComponent(state.engineId);
 
-    var out = evaluateEngine(state.engineId, state.params);
+    var curT = viewer ? viewer.simTime : 0;
+    var out = evaluateEngine(state.engineId, state.params, curT, false);
 
     if (state.jsonOverride && state.jsonOverride.series && state.jsonOverride.engine === state.engineId) {
       out.primaryChart = state.jsonOverride.series;
@@ -1002,6 +1065,9 @@
       Core.renderLineChart($("#chart-secondary"), out.secondaryChart);
     }
 
+    var tm = $("#vp-time-label");
+    if (tm && out.timeLabel) tm.textContent = out.timeLabel;
+
     if (viewer) {
       viewer.setMesh(out.mesh, out.cam);
     }
@@ -1009,6 +1075,7 @@
 
   function selectEngine(engineId, customParams) {
     state.engineId = engineId;
+    if (viewer) viewer.resetSimTime();
     var spec = findSpec(engineId);
     resetParams(spec);
     if (customParams) {
@@ -1095,9 +1162,39 @@
         var t = $("#vp-tri-label");
         if (m) m.textContent = st.mode;
         if (t) t.textContent = st.triangles.toLocaleString() + " tris";
+      },
+      onSimTick: function (simTime) {
+        var dyn = evaluateEngine(state.engineId, state.params, simTime, true);
+        viewer.updateMesh(dyn.mesh);
+        var tm = $("#vp-time-label");
+        if (tm && dyn.timeLabel) tm.textContent = dyn.timeLabel;
       }
     });
 
+    var playBtn = $("#vp-play-btn");
+    if (playBtn) {
+      playBtn.setAttribute("aria-pressed", viewer.playing ? "true" : "false");
+      playBtn.textContent = viewer.playing ? "Pause Sim" : "Play Sim";
+      playBtn.addEventListener("click", function () {
+        var next = !viewer.playing;
+        viewer.setPlaying(next);
+        this.setAttribute("aria-pressed", next ? "true" : "false");
+        this.textContent = next ? "Pause Sim" : "Play Sim";
+      });
+    }
+
+    var speedBtn = $("#vp-speed-btn");
+    if (speedBtn) {
+      var speeds = [1.0, 2.0, 0.5];
+      var sIdx = 0;
+      speedBtn.addEventListener("click", function () {
+        sIdx = (sIdx + 1) % speeds.length;
+        viewer.setSimSpeed(speeds[sIdx]);
+        this.textContent = speeds[sIdx].toFixed(1) + "x";
+      });
+    }
+
+    $("#vp-spin-btn").setAttribute("aria-pressed", viewer.autoSpin ? "true" : "false");
     $("#vp-spin-btn").addEventListener("click", function () {
       var next = !viewer.autoSpin;
       viewer.setAutoSpin(next);

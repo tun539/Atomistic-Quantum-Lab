@@ -161,7 +161,8 @@
     };
   }
 
-  function buildScene(st) {
+  function buildScene(st, t) {
+    var simT = t || 0;
     var okabe = Core.getPrefs().okabe;
     var b = new Mol3D.MeshBuilder();
     var center = findActiveCenter(st);
@@ -170,35 +171,56 @@
     var ca = st.ca || [];
     var qm = st.qm_atoms || [];
 
+    var vibPos = function (base, phase, bfac) {
+      if (!simT) return base;
+      var amp = 0.055 * Math.min(2.0, Math.sqrt(Math.max(8, bfac || 18) / 20));
+      return [
+        base[0] + amp * Math.sin(simT * 2.1 + phase),
+        base[1] + amp * Math.cos(simT * 1.7 + phase * 1.3),
+        base[2] + amp * Math.sin(simT * 2.4 - phase * 0.7)
+      ];
+    };
+
     if (state.showRibbon && ca.length >= 2) {
-      var pts = ca.map(function (c) {
-        return [(c[2] - center[0]) * scale, (c[3] - center[1]) * scale, (c[4] - center[2]) * scale];
+      var pts = ca.map(function (c, i) {
+        var raw = [(c[2] - center[0]) * scale, (c[3] - center[1]) * scale, (c[4] - center[2]) * scale];
+        return vibPos(raw, i * 0.25, c[5]);
       });
-      b.pushRibbon(pts, 0.21, function (t) {
+      b.pushRibbon(pts, 0.21, function (tNorm) {
         return okabe
-          ? [0.08 + 0.34 * t, 0.44, 0.70 - 0.24 * t]
-          : [0.10, 0.42 + 0.28 * t, 0.36 + 0.22 * t];
+          ? [0.08 + 0.34 * tNorm, 0.44, 0.70 - 0.24 * tNorm]
+          : [0.10, 0.42 + 0.28 * tNorm, 0.36 + 0.22 * tNorm];
       }, 3, 8);
     }
 
     var shellCount = 0;
-    ca.forEach(function (c) {
+    var dipScale = 0.75 * (0.86 + 0.24 * Math.sin(simT * 2.8));
+    ca.forEach(function (c, idx) {
       var d = Math.hypot(c[2] - center[0], c[3] - center[1], c[4] - center[2]);
-      var p = [(c[2] - center[0]) * scale, (c[3] - center[1]) * scale, (c[4] - center[2]) * scale];
+      var p = vibPos([(c[2] - center[0]) * scale, (c[3] - center[1]) * scale, (c[4] - center[2]) * scale], idx * 0.25, c[5]);
       if (d <= rad + 2.2) {
         shellCount++;
         b.pushSphere(p[0], p[1], p[2], 0.22, okabe ? [0.90, 0.62, 0.0] : [0.82, 0.42, 0.18], 1.0, 8, 12);
         if (state.showDipoles) {
           var l = Math.hypot(p[0], p[1], p[2]) || 1;
-          b.pushArrow(p, [-p[0] / l * 0.75, -p[1] / l * 0.75, -p[2] / l * 0.75], 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.74, 0.56], 0.04);
+          var arrowEnd = [-p[0] / l * dipScale, -p[1] / l * dipScale, -p[2] / l * dipScale];
+          b.pushArrow(p, arrowEnd, 1.0, okabe ? [0.0, 0.62, 0.45] : [0.22, 0.74, 0.56], 0.04);
         }
       }
       b.addPick(p, c[0] + " " + c[1] + " (Chain " + c[6] + ")", "d_center=" + fmt(d, 2) + " A | B=" + fmt(c[5], 1));
     });
 
     var qmPts = [];
-    qm.forEach(function (a) {
-      var p = [(a[4] - center[0]) * scale, (a[5] - center[1]) * scale, (a[6] - center[2]) * scale];
+    qm.forEach(function (a, qi) {
+      var base = [(a[4] - center[0]) * scale, (a[5] - center[1]) * scale, (a[6] - center[2]) * scale];
+      var isLig = a[0] === "OXY" || a[0] === "CO" || a[3] === "O";
+      var p = simT && isLig
+        ? [
+          base[0] + 0.065 * Math.sin(simT * 3.8 + qi * 0.9),
+          base[1] + 0.045 * Math.cos(simT * 3.4 + qi),
+          base[2] + 0.055 * Math.sin(simT * 3.1 - qi)
+        ]
+        : base;
       qmPts.push(p);
       var col = Mol3D.elementColor(a[3], okabe);
       var rAt = a[3] === "FE" ? 0.42 : 0.23;
@@ -215,7 +237,8 @@
       }
     }
 
-    b.pushSphere(0, 0, 0, rad * scale, okabe ? [0.0, 0.45, 0.70] : [0.20, 0.56, 0.88], 0.85, 16, 22, true);
+    var radPulse = simT ? rad * scale * (1 + 0.018 * Math.sin(simT * 2.2)) : rad * scale;
+    b.pushSphere(0, 0, 0, radPulse, okabe ? [0.0, 0.45, 0.70] : [0.20, 0.56, 0.88], 0.85, 16, 22, true);
     return { builder: b, shellCount: shellCount, center: center };
   }
 
@@ -321,7 +344,7 @@
       btn.className = "btn btn-sm" + (on ? " btn-primary" : "");
     });
 
-    var res = buildScene(st);
+    var res = buildScene(st, state.viewer ? state.viewer.simTime : 0);
     $("#struct-shell-count").textContent = res.shellCount + " res";
 
     if (state.viewer) {
@@ -448,8 +471,27 @@
       onStats: function (st) {
         $("#svp-mode").textContent = st.mode;
         $("#svp-tris").textContent = st.triangles.toLocaleString() + " tris";
+      },
+      onSimTick: function (simTime) {
+        var st = getStruct(state.activeId);
+        if (!st) return;
+        state.viewer.updateMesh(buildScene(st, simTime).builder);
+        var tm = $("#svp-time-label");
+        if (tm) tm.textContent = "t = " + fmt(simTime * 1.2, 2) + " ps · B-factor MD";
       }
     });
+
+    var playBtn = $("#svp-play-btn");
+    if (playBtn) {
+      playBtn.setAttribute("aria-pressed", state.viewer.playing ? "true" : "false");
+      playBtn.textContent = state.viewer.playing ? "Pause MD" : "Play MD";
+      playBtn.addEventListener("click", function () {
+        var next = !state.viewer.playing;
+        state.viewer.setPlaying(next);
+        this.setAttribute("aria-pressed", next ? "true" : "false");
+        this.textContent = next ? "Pause MD" : "Play MD";
+      });
+    }
 
     document.querySelectorAll("[data-struct]").forEach(function (btn) {
       btn.addEventListener("click", function () {

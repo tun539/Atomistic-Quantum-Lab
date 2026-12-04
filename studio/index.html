@@ -58,6 +58,8 @@
                 <span class="mono" id="vp-tri-label">0 tris</span>
               </div>
               <div class="viewport-controls">
+                <button type="button" class="vp-btn" id="vp-play-btn" aria-pressed="true">Pause Sim</button>
+                <button type="button" class="vp-btn" id="vp-speed-btn" title="Playback speed">1.0x</button>
                 <button type="button" class="vp-btn" id="vp-spin-btn" aria-pressed="true">Auto-Spin</button>
                 <button type="button" class="vp-btn" id="vp-wire-btn" aria-pressed="false">Wireframe</button>
                 <button type="button" class="vp-btn" id="vp-reset-btn">Reset Camera</button>
@@ -65,6 +67,7 @@
             </div>
             <div class="viewport-hud-bottom">
               <div class="pick-readout" id="vp-pick-readout">Drag to orbit · Scroll to zoom · Hover or click atoms to inspect</div>
+              <div class="pick-readout" id="vp-time-label">t = 0.00 fs</div>
             </div>
           </div>
 

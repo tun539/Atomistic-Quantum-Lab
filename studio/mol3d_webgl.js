@@ -565,13 +565,19 @@
 
     var reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.autoSpin = opts && typeof opts.autoSpin === "boolean" ? (opts.autoSpin && !reduceMotion) : !reduceMotion;
+    this.playing = opts && typeof opts.playing === "boolean" ? (opts.playing && !reduceMotion) : !reduceMotion;
+    this.simTime = 0;
+    this.simSpeed = (opts && Number(opts.simSpeed)) || 1.0;
 
     this.onPick = opts && opts.onPick ? opts.onPick : null;
     this.onStats = opts && opts.onStats ? opts.onStats : null;
+    this.onSimTick = opts && opts.onSimTick ? opts.onSimTick : null;
 
     this.mesh = null;
     this.pickItems = [];
     this.stats = { mode: "init", triangles: 0, drawCalls: 0, picks: 0 };
+    this._lastStatsKey = "";
+    this._simAccum = 0;
     this._dragging = false;
     this._lastPtr = [0, 0];
     this._lastTs = 0;
@@ -635,21 +641,32 @@
     return { vao: vao, vbo: vbo, ibo: ibo, count: 0 };
   };
 
-  Viewer.prototype._uploadBucket = function (gpuObj, bucket) {
+  Viewer.prototype._uploadBucket = function (gpuObj, bucket, isDynamic) {
     var gl = this.gl;
     if (!gl) return;
+    var usage = isDynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW;
     gl.bindVertexArray(gpuObj.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gpuObj.vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bucket.verts), gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bucket.verts), usage);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gpuObj.ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(bucket.idx), gl.STATIC_DRAW);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(bucket.idx), usage);
     gl.bindVertexArray(null);
     gpuObj.count = bucket.idx.length;
   };
 
-  Viewer.prototype.setMesh = function (builder, cameraHint) {
+  Viewer.prototype._applyMesh = function (builder, isDynamic) {
     this.mesh = builder;
     this.pickItems = builder.pickItems || [];
+    var triCount = Math.floor((builder.opaque.idx.length + builder.alpha.idx.length) / 3);
+    this.stats.triangles = triCount;
+    this.stats.picks = this.pickItems.length;
+    if (this.gl) {
+      this._uploadBucket(this.vaoOpaque, builder.opaque, isDynamic);
+      this._uploadBucket(this.vaoAlpha, builder.alpha, isDynamic);
+    }
+  };
+
+  Viewer.prototype.setMesh = function (builder, cameraHint) {
     if (cameraHint) {
       if (cameraHint.target) this.target = cameraHint.target.slice();
       if (cameraHint.dist) {
@@ -665,15 +682,12 @@
         this.defaultCam.pitch = cameraHint.pitch;
       }
     }
+    this._applyMesh(builder, false);
+    this.renderOnce();
+  };
 
-    var triCount = Math.floor((builder.opaque.idx.length + builder.alpha.idx.length) / 3);
-    this.stats.triangles = triCount;
-    this.stats.picks = this.pickItems.length;
-
-    if (this.gl) {
-      this._uploadBucket(this.vaoOpaque, builder.opaque);
-      this._uploadBucket(this.vaoAlpha, builder.alpha);
-    }
+  Viewer.prototype.updateMesh = function (builder) {
+    this._applyMesh(builder, true);
     this.renderOnce();
   };
 
@@ -686,6 +700,18 @@
 
   Viewer.prototype.setAutoSpin = function (flag) {
     this.autoSpin = Boolean(flag);
+  };
+
+  Viewer.prototype.setPlaying = function (flag) {
+    this.playing = Boolean(flag);
+  };
+
+  Viewer.prototype.setSimSpeed = function (speed) {
+    this.simSpeed = Math.max(0.1, Number(speed) || 1.0);
+  };
+
+  Viewer.prototype.resetSimTime = function () {
+    this.simTime = 0;
   };
 
   Viewer.prototype.setWireframe = function (flag) {
@@ -821,7 +847,11 @@
     }
 
     if (this.onStats) {
-      this.onStats(this.getStats());
+      var statsKey = this.stats.mode + ":" + this.stats.triangles;
+      if (statsKey !== this._lastStatsKey) {
+        this._lastStatsKey = statsKey;
+        this.onStats(this.getStats());
+      }
     }
   };
 
@@ -939,10 +969,27 @@
     var self = this;
     function tick(ts) {
       if (!self._lastTs) self._lastTs = ts;
-      var dt = Math.min(0.05, (ts - self._lastTs) / 1000);
+      var dt = Math.min(0.05, Math.max(0, (ts - self._lastTs) / 1000));
       self._lastTs = ts;
+
+      var dirtyCam = false;
       if (self.autoSpin && !self._dragging) {
-        self.yaw += dt * 0.36;
+        self.yaw += dt * 0.34;
+        dirtyCam = true;
+      }
+
+      var didSimRender = false;
+      if (self.playing && self.onSimTick) {
+        self.simTime += dt * self.simSpeed;
+        self._simAccum += dt;
+        if (self._simAccum >= 0.032) {
+          self._simAccum = 0;
+          self.onSimTick(self.simTime, dt);
+          didSimRender = true;
+        }
+      }
+
+      if (dirtyCam && !didSimRender) {
         self.renderOnce();
       }
       self._raf = root.requestAnimationFrame(tick);

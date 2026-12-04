@@ -425,13 +425,43 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       assert(idxInfo.mode.includes("2D"), `Expected 2D fallback mode, got ${idxInfo.mode}`);
     }
 
+    // Verify continuous time-evolving simulation + independent Auto-Spin & Speed controls
+    const animRes = await evalJs(ws, `
+      const spinInit = document.getElementById("vp-spin-btn").getAttribute("aria-pressed");
+      const playInit = document.getElementById("vp-play-btn").getAttribute("aria-pressed");
+      const tm1 = document.getElementById("vp-time-label").textContent;
+      await new Promise(r => setTimeout(r, 240));
+      const tm2 = document.getElementById("vp-time-label").textContent;
+
+      // Turning Auto-Spin OFF must keep live simulation advancing
+      document.getElementById("vp-spin-btn").click();
+      const spinOff = document.getElementById("vp-spin-btn").getAttribute("aria-pressed");
+      document.getElementById("vp-speed-btn").click();
+      const speedText = document.getElementById("vp-speed-btn").textContent;
+      const tm3 = document.getElementById("vp-time-label").textContent;
+      await new Promise(r => setTimeout(r, 180));
+      const tm4 = document.getElementById("vp-time-label").textContent;
+
+      // Turning Play OFF pauses sim while Auto-Spin can be restored
+      document.getElementById("vp-play-btn").click();
+      const playOff = document.getElementById("vp-play-btn").getAttribute("aria-pressed");
+      document.getElementById("vp-spin-btn").click();
+      document.getElementById("vp-play-btn").click();
+      return { spinInit, playInit, spinOff, playOff, speedText, tm1, tm2, tm3, tm4 };
+    `);
+    assert(animRes.spinInit === "true" && animRes.playInit === "true", "Initial Auto-Spin/Play not active");
+    assert(animRes.spinOff === "false" && animRes.playOff === "false", "Control toggles failed");
+    assert(animRes.speedText === "2.0x", `Expected 2.0x speed toggle, got ${animRes.speedText}`);
+    assert(animRes.tm1 !== animRes.tm2, `Simulation did not evolve over time: '${animRes.tm1}' vs '${animRes.tm2}'`);
+    assert(animRes.tm3 !== animRes.tm4, `Simulation paused when Auto-Spin toggled off: '${animRes.tm3}' vs '${animRes.tm4}'`);
+
     // Switch through all 7 engines and move slider
     const engineSwitchOk = await evalJs(ws, `
       const btns = Array.from(document.querySelectorAll("[data-engine]"));
       const titles = [];
       for (const b of btns) {
         b.click();
-        await new Promise(r => setTimeout(r, 35));
+        await new Promise(r => setTimeout(r, 45));
         const slider = document.querySelector("#param-list input[type='range']");
         if (slider) {
           slider.value = slider.max;
@@ -497,6 +527,9 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     await waitLoaded(ws);
     const sInfo = await evalJs(ws, `
       const c = document.getElementById("struct3d");
+      const svp1 = document.getElementById("svp-time-label").textContent;
+      await new Promise(r => setTimeout(r, 200));
+      const svp2 = document.getElementById("svp-time-label").textContent;
       const mboRes = document.getElementById("struct-res-count").textContent;
       const cmap = document.querySelectorAll("#contact-map svg rect").length;
       const slider = document.getElementById("qmmm-radius");
@@ -506,8 +539,9 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       document.querySelector('[data-struct="1UBQ"]').click();
       await new Promise(r => setTimeout(r, 80));
       const ubqRes = document.getElementById("struct-res-count").textContent;
-      return { mboRes, ubqRes, radText, cmap, dataLen: c.toDataURL().length };
+      return { mboRes, ubqRes, radText, cmap, dataLen: c.toDataURL().length, svp1, svp2 };
     `);
+    assert(sInfo.svp1 !== sInfo.svp2, `structure.html B-factor MD did not advance: '${sInfo.svp1}' vs '${sInfo.svp2}'`);
     assert(sInfo.mboRes === "153", `Expected 153 residues for 1MBO, got ${sInfo.mboRes}`);
     assert(sInfo.ubqRes === "76", `Expected 76 residues for 1UBQ, got ${sInfo.ubqRes}`);
     assert(sInfo.radText.includes("7.50"), `QM/MM radius slider did not update (${sInfo.radText})`);
