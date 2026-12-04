@@ -14,12 +14,12 @@
   <main class="aql-main">
     <section class="page-header">
       <div class="page-header-copy">
-        <h1>Sovereign 3D Atomistic &amp; Quantum Simulation Studio</h1>
-        <p>Interactive hardware-accelerated WebGL2 workbench bridging exact quantum chemistry, equivariant force fields, non-adiabatic vibronic dynamics, coarse-grained backmapping, enhanced sampling, polarizable QM/MM, and microkinetic catalysis.</p>
+        <h1>Sovereign 3D Atomistic, Quantum &amp; Turbulence Studio</h1>
+        <p>Interactive hardware-accelerated WebGL2 workbench bridging exact quantum chemistry, equivariant force fields, non-adiabatic vibronic dynamics, coarse-grained backmapping, enhanced sampling, polarizable QM/MM, microkinetic catalysis, all 9 foundational quantum phenomena, and 3D quantum vortex turbulence.</p>
       </div>
       <div class="header-meta">
-        <span class="meta-chip">Engines: <strong>7 Sovereign</strong></span>
-        <span class="meta-chip">Catalog: <strong>186 Blueprints</strong></span>
+        <span class="meta-chip">Engines: <strong id="engine-count-chip">9 Sovereign</strong></span>
+        <span class="meta-chip">Catalog: <strong id="blueprint-chip-count">198 Blueprints</strong></span>
         <span class="meta-chip">Vault: <strong id="vault-count">0 packets</strong></span>
         <span id="active-method-chip" class="meta-chip" hidden>Method: <strong id="active-method-name">—</strong></span>
       </div>
@@ -92,6 +92,7 @@
             <h3>Interactive Physics Parameters</h3>
             <button type="button" class="btn btn-sm" id="btn-reset-params">Defaults</button>
           </div>
+          <div id="mode-matrix-panel" class="mode-matrix-panel" hidden></div>
           <div id="param-list" class="param-list"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);">
             <button type="button" class="btn btn-primary" id="btn-save-evidence">Save SHA-256 Evidence</button>
@@ -145,6 +146,7 @@
   </script>
   <script src="studio_core.js"></script>
   <script src="mol3d_webgl.js"></script>
+  <script src="quantum_scenes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

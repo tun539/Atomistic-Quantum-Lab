@@ -17,6 +17,7 @@ const expectedFiles = [
   "structure.html",
   "evidence.html",
   "mol3d_webgl.js",
+  "quantum_scenes.js",
   "studio_core.js",
   "studio.css",
   "app.js",
@@ -41,11 +42,11 @@ for (const name of expectedFiles) {
 }
 
 const buildInfo = JSON.parse(fs.readFileSync(path.join(SITE, "build-info.json"), "utf8"));
-assert.strictEqual(buildInfo.enginesCount, 7);
-assert.ok(buildInfo.blueprintsTotal >= 180, `Expected >=180 blueprints, got ${buildInfo.blueprintsTotal}`);
-assert.strictEqual(buildInfo.oraclesCount, 8);
+assert.strictEqual(buildInfo.enginesCount, 9);
+assert.ok(buildInfo.blueprintsTotal >= 198, `Expected >=198 blueprints, got ${buildInfo.blueprintsTotal}`);
+assert.strictEqual(buildInfo.oraclesCount, 9);
 
-const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/Atomistic-Quantum-Lab\b)/i;
+const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;
 for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
   const body = fs.readFileSync(path.join(SITE, page), "utf8");
   assert.ok(!forbidden.test(body), `Disallowed external repo URL found in ${page}`);

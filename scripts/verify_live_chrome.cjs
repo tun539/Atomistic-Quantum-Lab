@@ -33,7 +33,22 @@ const MIME = {
 
 const ALLOWED_EXTERNAL_PREFIXES = [
   "https://github.com/tun539/Atomistic-Quantum-Lab",
+  "https://github.com/tun539/Atomistic-Machine-Learning-for-Computational-Chemistry",
   "https://tun539.github.io/Atomistic-Quantum-Lab",
+  "https://tun539.github.io/Atomistic-Machine-Learning-for-Computational-Chemistry",
+  "https://colab.research.google.com/github/tun539/",
+  "https://www.python.org/",
+  "https://docs.astral.sh/",
+  "https://nodejs.org/",
+  "https://www.google.com/chrome",
+  "https://pyscf.org/",
+  "https://qutip.org/",
+  "https://wiki.fysik.dtu.dk/ase",
+  "https://pymatgen.org/",
+  "https://www.rdkit.org/",
+  "https://biopython.org/",
+  "https://www.pybamm.org/",
+  "https://pypi.org/",
   "http://www.w3.org/2000/svg",
   "http://www.sitemaps.org/schemas/sitemap/0.9"
 ];
@@ -417,7 +432,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     `);
 
     assert(idxInfo.w > 200 && idxInfo.h > 200, `scene3d too small: ${idxInfo.w}x${idxInfo.h}`);
-    assert(idxInfo.tabs === 7, `Expected 7 engines, got ${idxInfo.tabs}`);
+    assert(idxInfo.tabs === 9, `Expected 9 engines, got ${idxInfo.tabs}`);
     assert(idxInfo.svgs === 2, `Expected 2 SVG charts, got ${idxInfo.svgs}`);
     assert(!/^0\s+tris/.test(idxInfo.tris), `Zero 3D triangles rendered (${idxInfo.tris})`);
     assert(idxInfo.dataLen > 1200, `scene3d canvas appears blank (dataURL len=${idxInfo.dataLen})`);
@@ -455,7 +470,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     assert(animRes.tm1 !== animRes.tm2, `Simulation did not evolve over time: '${animRes.tm1}' vs '${animRes.tm2}'`);
     assert(animRes.tm3 !== animRes.tm4, `Simulation paused when Auto-Spin toggled off: '${animRes.tm3}' vs '${animRes.tm4}'`);
 
-    // Switch through all 7 engines and move slider
+    // Switch through all 9 engines, interactive Quantum Theory 9-tiles, Turbulence modes & Setup modal
     const engineSwitchOk = await evalJs(ws, `
       const btns = Array.from(document.querySelectorAll("[data-engine]"));
       const titles = [];
@@ -469,9 +484,43 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         }
         titles.push(document.getElementById("engine-title").textContent);
       }
-      return titles;
+
+      document.querySelector('[data-engine="quantum_phenomena"]').click();
+      await new Promise(r => setTimeout(r, 60));
+      const qTiles = Array.from(document.querySelectorAll('#mode-matrix-panel [data-qmode]'));
+      for (const idx of [1, 3, 7, 8]) {
+        if (qTiles[idx]) {
+          qTiles[idx].click();
+          await new Promise(r => setTimeout(r, 35));
+        }
+      }
+      const qTm1 = document.getElementById('vp-time-label').textContent;
+      await new Promise(r => setTimeout(r, 280));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const qTm2 = document.getElementById('vp-time-label').textContent;
+
+      document.querySelector('[data-engine="quantum_turbulence"]').click();
+      await new Promise(r => setTimeout(r, 60));
+      const tTiles = Array.from(document.querySelectorAll('#mode-matrix-panel [data-qmode]'));
+      if (tTiles[1]) tTiles[1].click();
+      await new Promise(r => setTimeout(r, 45));
+      if (tTiles[2]) tTiles[2].click();
+      await new Promise(r => setTimeout(r, 45));
+
+      const ghHref = document.getElementById('aql-btn-github').getAttribute('href');
+      document.getElementById('aql-btn-setup').click();
+      const setupOpen = document.getElementById('aql-setup-modal').classList.contains('is-open');
+      document.getElementById('aql-setup-close').click();
+
+      return { count: titles.length, qTileCount: qTiles.length, tTileCount: tTiles.length, qTm1, qTm2, qMoved: qTm1 !== qTm2, ghHref, setupOpen };
     `);
-    assert(engineSwitchOk.length === 7, "Engine switching did not traverse all 7 engines");
+    assert(errors.length === 0, `Console/runtime errors before engineSwitchOk assert:\n${errors.join("\n")}`);
+    assert(engineSwitchOk.count === 9, "Engine switching did not traverse all 9 engines");
+    assert(engineSwitchOk.qTileCount === 9, `Expected 9 quantum phenomenon tiles, got ${engineSwitchOk.qTileCount}`);
+    assert(engineSwitchOk.tTileCount === 3, `Expected 3 turbulence regime tiles, got ${engineSwitchOk.tTileCount}`);
+    assert(engineSwitchOk.qMoved, `Quantum Theory 3D animation did not tick forward: '${engineSwitchOk.qTm1}' vs '${engineSwitchOk.qTm2}'`);
+    assert(engineSwitchOk.ghHref.includes("github.com/tun539/"), `Missing user GitHub link: ${engineSwitchOk.ghHref}`);
+    assert(engineSwitchOk.setupOpen, "Setup & Tools modal did not open");
 
     // Test Okabe-Ito, EN/VI, and Ctrl+K command palette
     const uiRes = await evalJs(ws, `
@@ -511,14 +560,13 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         const cbs = Array.from(document.querySelectorAll(".js-compare")).slice(0, 2);
         cbs.forEach(c => { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
         const cmpRows = document.querySelectorAll("#compare-body table tbody tr").length;
-        const badLinks = Array.from(document.querySelectorAll("a[href]"))
-          .map(a => a.getAttribute("href"))
-          .filter(h => /^https?:/i.test(h) && !h.startsWith("https://github.com/tun539/Atomistic-Quantum-Lab") && !h.startsWith("https://tun539.github.io/Atomistic-Quantum-Lab"));
-        return { cards, cmpRows, badLinks };
+        const links = Array.from(document.querySelectorAll("a[href]")).map(a => a.getAttribute("href"));
+        return { cards, cmpRows, links };
       `);
-      assert(mInfo.cards === 186, `Expected 186 method cards, got ${mInfo.cards}`);
+      const badLinks = (mInfo.links || []).filter(h => /^https?:/i.test(h) && !isAllowedUrl(h));
+      assert(mInfo.cards === 198, `Expected 198 method cards, got ${mInfo.cards}`);
       assert(mInfo.cmpRows >= 4, "Side-by-side compare table did not populate");
-      assert(mInfo.badLinks.length === 0, `Forbidden outbound links on methods.html: ${mInfo.badLinks.join(",")}`);
+      assert(badLinks.length === 0, `Forbidden outbound links on methods.html: ${badLinks.join(",")}`);
       await checkMobileWidth(ws, "methods.html");
     }
 
@@ -559,7 +607,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         const vault = document.querySelectorAll("#vault-tbody tr").length;
         return { oracles, copilot, vault };
       `);
-      assert(eInfo.oracles === 8, `Expected 8 oracle rows, got ${eInfo.oracles}`);
+      assert(eInfo.oracles === 9, `Expected 9 oracle rows, got ${eInfo.oracles}`);
       assert(eInfo.copilot > 40, "AI Copilot recommendation output missing");
       assert(eInfo.vault >= 1, "SHA-256 evidence vault empty after tour");
       await checkMobileWidth(ws, "evidence.html");

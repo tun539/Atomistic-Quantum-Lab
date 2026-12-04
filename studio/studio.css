@@ -1044,3 +1044,107 @@ input[type="range"] {
     background: #ffffff;
   }
 }
+
+/* Dark Cosmic Quantum 9-Phenomena & Turbulence Mode Selector Grids */
+.mode-matrix-panel {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 20% 0%, #102a2e 0%, #060d14 68%, #04070c 100%);
+  border: 1px solid #1e3f47;
+  color: #eaf6f9;
+}
+
+.mode-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: #9edce8;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.q-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.q-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(90, 200, 230, 0.22);
+  background: rgba(11, 23, 34, 0.85);
+  color: #dff4fa;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.q-tile:hover {
+  border-color: #38e2f8;
+  background: rgba(18, 42, 58, 0.94);
+  transform: translateY(-1px);
+}
+
+.q-tile.is-active {
+  border-color: #3df2ff;
+  background: linear-gradient(160deg, rgba(20, 74, 96, 0.95), rgba(32, 22, 68, 0.95));
+  box-shadow: 0 0 14px rgba(45, 228, 255, 0.35);
+}
+
+.q-tile svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.q-tile-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.q-tile-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #8cc4d4;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.setup-card {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.setup-card pre {
+  margin: 6px 0 0;
+  padding: 8px;
+  border-radius: 4px;
+  background: #0d221e;
+  color: #eaf3ef;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 680px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -13,13 +13,15 @@
     en: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. 3D Simulation Studio",
-      nav_methods: "2. 186 Sovereign Methods",
+      nav_methods: "2. 198 Sovereign Methods",
       nav_structure: "3. 3D Structure & QM/MM",
-      nav_evidence: "4. 7-Oracle Evidence",
+      nav_evidence: "4. 9-Oracle Evidence",
       btn_jump: "Quick Jump",
       btn_tour: "30s Guided Tour",
       btn_share: "Share State URL",
       btn_okabe: "Okabe-Ito",
+      btn_setup: "Setup & Tools",
+      btn_github: "GitHub ↗",
       btn_lang: "EN / VI",
       tour_done: "Tour completed and SHA-256 packet saved to vault.",
       copied_url: "State permalink copied to clipboard.",
@@ -28,13 +30,15 @@
     vi: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. Studio Mo Phong 3D",
-      nav_methods: "2. 186 Phuong Phap Doc Lap",
+      nav_methods: "2. 198 Phuong Phap Doc Lap",
       nav_structure: "3. Cau Truc 3D & QM/MM",
-      nav_evidence: "4. Kiem Chung 7 Oracle",
+      nav_evidence: "4. Kiem Chung 9 Oracle",
       btn_jump: "Mo Nhanh",
       btn_tour: "Huong Dan 30s",
       btn_share: "Chia Se URL",
       btn_okabe: "Okabe-Ito",
+      btn_setup: "Cai Dat & Tool",
+      btn_github: "GitHub ↗",
       btn_lang: "VI / EN",
       tour_done: "Da hoan tat huong dan va luu goi bang chung SHA-256.",
       copied_url: "Da sao chep lien ket trang thai.",
@@ -423,6 +427,8 @@
   function buildChrome(activePage) {
     if (typeof document === "undefined") return;
     var bundle = getBundle();
+    var repoUrl = (bundle.repo && bundle.repo.url) || REPO_URL;
+    var repoSlug = (bundle.repo && bundle.repo.slug) || "tun539/Atomistic-Quantum-Lab";
     var navItems = [
       { id: "index", href: "index.html", key: "nav_studio" },
       { id: "methods", href: "methods.html", key: "nav_methods" },
@@ -448,9 +454,11 @@
         "  <div class='aql-actions'>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-cmd'><span data-i18n='btn_jump'>" + esc(t("btn_jump")) + "</span> <span class='kbd'>Ctrl+K</span></button>" +
         "    <button type='button' class='btn btn-sm btn-cobalt' id='btn-tour' data-i18n='btn_tour'>" + esc(t("btn_tour")) + "</button>" +
+        "    <button type='button' class='btn btn-sm' id='aql-btn-setup' data-i18n='btn_setup'>" + esc(t("btn_setup")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-share' data-i18n='btn_share'>" + esc(t("btn_share")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-okabe' aria-pressed='false' data-i18n='btn_okabe'>" + esc(t("btn_okabe")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-lang'>EN / VI</button>" +
+        "    <a class='btn btn-sm btn-primary' id='aql-btn-github' href='" + esc(repoUrl) + "' target='_blank' rel='noopener' data-i18n='btn_github'>" + esc(t("btn_github")) + "</a>" +
         "  </div>" +
         "</div>";
     }
@@ -460,19 +468,78 @@
       var rev = (bundle.repo && bundle.repo.revision) || "local";
       footer.className = "aql-footer";
       footer.innerHTML =
-        "<div>Atomistic Quantum Lab (<span class='mono'>tun539/Atomistic-Quantum-Lab</span> · rev <span class='mono'>" + esc(rev) + "</span>)</div>" +
+        "<div>Atomistic Quantum Lab (<a class='mono' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>" + esc(repoSlug) + "</a> · rev <span class='mono'>" + esc(rev) + "</span>)</div>" +
         "<div class='aql-footer-links'>" +
         "  <a href='llms.txt'>llms.txt</a>" +
         "  <a href='catalog.json'>catalog.json</a>" +
         "  <a href='catalog.bib'>catalog.bib</a>" +
         "  <a href='atomistic-quantum-lab-offline.zip'>Offline ZIP</a>" +
-        "  <a href='" + esc(REPO_URL) + "' rel='noopener'>Repository</a>" +
+        "  <a href='" + esc(repoUrl + "/blob/main/ENVIRONMENT_SETUP.md") + "' target='_blank' rel='noopener'>Setup Guide</a>" +
+        "  <a href='https://github.com/tun539/Atomistic-Quantum-Lab' target='_blank' rel='noopener'>GitHub</a>" +
         "</div>";
     }
 
+    initSetupModal(repoUrl);
     initCommandPalette(bundle);
     bindChromeEvents(activePage);
     applyPrefs(getPrefs());
+  }
+
+  function initSetupModal(repoUrl) {
+    if ($("#aql-setup-modal")) return;
+    var modal = document.createElement("div");
+    modal.id = "aql-setup-modal";
+    modal.className = "aql-modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Environment setup and official scientific tools");
+    modal.innerHTML =
+      "<div class='aql-modal'>" +
+      "  <div class='aql-modal-head'>" +
+      "    <strong>Environment Setup, Scientific Tools &amp; Source Repo</strong>" +
+      "    <button type='button' class='btn btn-sm' id='aql-setup-close'>Close</button>" +
+      "  </div>" +
+      "  <div class='aql-modal-body'>" +
+      "    <p class='panel-note'>All simulation engines, bug fixes, and benchmarks live inside our owned repository. Use official runtimes below to run locally or connect via <span class='mono'>aql-mcp</span>.</p>" +
+      "    <div class='setup-grid'>" +
+      "      <div class='setup-card'><strong>1. Core CLI, MCP &amp; Web Studio</strong><pre>git clone " + esc(repoUrl) + ".git\ncd Atomistic-Quantum-Lab\npip install -e \".[dev]\"\naql map --agent &amp;&amp; aql run quantum_phenomena</pre></div>" +
+      "      <div class='setup-card'><strong>2. Full 9-Oracle Science Suite (Linux / WSL2 / CI)</strong><pre>pip install -e \".[science]\"\npython evidence/verify_science.py\npython scripts/build_site.py --out _site\nnode scripts/verify_live_chrome.cjs _site</pre></div>" +
+      "    </div>" +
+      "    <div style='margin-top:12px;font-size:0.84rem;'><strong>Official Runtimes &amp; Package Docs (Non-Repo Setup Links):</strong></div>" +
+      "    <div style='display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;'>" +
+      "      <a class='tag' href='https://www.python.org/downloads/' target='_blank' rel='noopener'>Python 3.10–3.12 ↗</a>" +
+      "      <a class='tag' href='https://docs.astral.sh/uv/' target='_blank' rel='noopener'>uv Installer ↗</a>" +
+      "      <a class='tag' href='https://nodejs.org/' target='_blank' rel='noopener'>Node.js 20+ ↗</a>" +
+      "      <a class='tag' href='https://pyscf.org/' target='_blank' rel='noopener'>PySCF Docs ↗</a>" +
+      "      <a class='tag' href='https://qutip.org/' target='_blank' rel='noopener'>QuTiP 5 Docs ↗</a>" +
+      "      <a class='tag' href='https://wiki.fysik.dtu.dk/ase/' target='_blank' rel='noopener'>ASE Docs ↗</a>" +
+      "      <a class='tag' href='https://pymatgen.org/' target='_blank' rel='noopener'>pymatgen ↗</a>" +
+      "      <a class='tag' href='https://www.rdkit.org/' target='_blank' rel='noopener'>RDKit ↗</a>" +
+      "      <a class='tag' href='https://biopython.org/' target='_blank' rel='noopener'>Biopython ↗</a>" +
+      "      <a class='tag' href='https://www.pybamm.org/' target='_blank' rel='noopener'>PyBaMM ↗</a>" +
+      "    </div>" +
+      "    <div style='margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;'>" +
+      "      <a class='btn btn-sm btn-primary' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Open GitHub Repo ↗</a>" +
+      "      <a class='btn btn-sm' href='" + esc(repoUrl + "/blob/main/ENVIRONMENT_SETUP.md") + "' target='_blank' rel='noopener'>Full ENVIRONMENT_SETUP.md ↗</a>" +
+      "      <a class='btn btn-sm' href='https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb' target='_blank' rel='noopener'>Open Colab Notebook ↗</a>" +
+      "    </div>" +
+      "  </div>" +
+      "</div>";
+    document.body.appendChild(modal);
+
+    function closeSetup() {
+      modal.classList.remove("is-open");
+    }
+    $("#aql-setup-close", modal).addEventListener("click", closeSetup);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeSetup();
+    });
+    var btn = $("#aql-btn-setup");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        modal.classList.add("is-open");
+      });
+    }
   }
 
   function bindChromeEvents(activePage) {
@@ -524,7 +591,7 @@
     modal.innerHTML =
       "<div class='aql-modal'>" +
       "  <div class='aql-modal-head'>" +
-      "    <input id='aql-cmd-input' class='input' type='search' placeholder='Search 7 engines, 186 methods, 1MBO / 1UBQ, or pages...'>" +
+      "    <input id='aql-cmd-input' class='input' type='search' placeholder='Search 9 engines, 198 methods, 1MBO / 1UBQ, or pages...'>" +
       "    <button type='button' class='btn btn-sm' id='aql-cmd-close'>Esc</button>" +
       "  </div>" +
       "  <div class='aql-modal-body'>" +
@@ -537,10 +604,12 @@
     var listEl = $("#aql-cmd-list", modal);
 
     var staticEntries = [
-      { title: "Page 1: 3D Simulation Studio", sub: "All 7 sovereign engines", href: "index.html" },
-      { id: "methods", title: "Page 2: 186 Sovereign Methods", sub: "Full architecture matrix", href: "methods.html" },
+      { title: "Page 1: 3D Simulation Studio", sub: "All 9 sovereign engines", href: "index.html" },
+      { id: "methods", title: "Page 2: 198 Sovereign Methods", sub: "Full architecture & fix matrix", href: "methods.html" },
       { title: "Page 3: 3D Structure & QM/MM", sub: "1MBO, 1UBQ, PDB/CIF parser", href: "structure.html" },
-      { title: "Page 4: 7-Oracle Evidence Vault", sub: "PRD matrix, Copilot, SHA-256", href: "evidence.html" }
+      { title: "Page 4: 9-Oracle Evidence Vault", sub: "PRD matrix, Copilot, SHA-256", href: "evidence.html" },
+      { title: "Quantum Theory 9-Lab (Superposition..Virtual)", sub: "Interactive 3D quantum suite", href: "index.html?engine=quantum_phenomena" },
+      { title: "Quantum Turbulence (GPE Vortex Tangle)", sub: "3D filaments & BEC cascade", href: "index.html?engine=quantum_turbulence" }
     ];
 
     var pillarEntries = (bundle.pillars || []).map(function (p) {

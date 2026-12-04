@@ -416,6 +416,122 @@ PILLARS: List[Dict[str, Any]] = [
             },
         ),
     },
+    {
+        "id": "quantum_phenomena",
+        "index": 8,
+        "title": "Quantum Theory 9-Lab (Superposition, Entanglement, Tunneling & Casimir)",
+        "short_title": "Quantum Theory (9-Lab)",
+        "category": "Quantum Chemistry Method",
+        "legacy_gap": (
+            "Static textbook diagrams hide interference phases, barrier tunneling "
+            "evanescent decay, and unitary Bloch state evolution"
+        ),
+        "sovereign_upgrade": (
+            "Unifies all 9 live quantum phenomena in 60 FPS WebGL2 with exact transfer-matrix "
+            "T(E), Bell concurrence, and Heisenberg invariance"
+        ),
+        "oracles": ("qutip",),
+        "scene3d": "quantum_phenomena",
+        "controls": (
+            {
+                "name": "phenomenon",
+                "label": "Quantum Phenomenon Mode",
+                "type": "choice",
+                "default": "superposition",
+                "choices": (
+                    "superposition",
+                    "entanglement",
+                    "wave_particle",
+                    "tunneling",
+                    "uncertainty",
+                    "quantization",
+                    "spin",
+                    "hilbert",
+                    "virtual_particles",
+                ),
+            },
+            {
+                "name": "barrier_ev",
+                "label": "Barrier / Potential V0 (eV)",
+                "type": "float",
+                "default": 4.5,
+                "min": 1.0,
+                "max": 10.0,
+                "step": 0.25,
+            },
+            {
+                "name": "energy_ev",
+                "label": "Wavepacket Energy E (eV)",
+                "type": "float",
+                "default": 3.1,
+                "min": 0.4,
+                "max": 9.5,
+                "step": 0.1,
+            },
+            {
+                "name": "coupling_theta",
+                "label": "Mixing / Squeezing Angle (rad)",
+                "type": "float",
+                "default": 0.7854,
+                "min": 0.05,
+                "max": 1.57,
+                "step": 0.05,
+            },
+        ),
+    },
+    {
+        "id": "quantum_turbulence",
+        "index": 9,
+        "title": "Quantum Turbulence, Driven BEC & 3D Quantized Vortex Tangles",
+        "short_title": "Quantum Turbulence",
+        "category": "Enhanced Sampling Method",
+        "legacy_gap": (
+            "Classical Navier-Stokes solvers omit quantized circulation kappa=h/m, "
+            "Kelvin-wave cascades, and topological vortex reconnections"
+        ),
+        "sovereign_upgrade": (
+            "Models Biot-Savart vortex tangle boxes, 5-stage driven BEC cylinders, "
+            "and Kolmogorov k^(-5/3) to Kelvin k^(-3) spectra"
+        ),
+        "oracles": ("quantum_fields",),
+        "scene3d": "quantum_turbulence",
+        "controls": (
+            {
+                "name": "regime",
+                "label": "Turbulence Visualization Regime",
+                "type": "choice",
+                "default": "vortex_box",
+                "choices": ("vortex_box", "bec_cylinder", "vortex_funnel"),
+            },
+            {
+                "name": "drive_amp",
+                "label": "Oscillatory Drive Force",
+                "type": "float",
+                "default": 1.8,
+                "min": 0.2,
+                "max": 4.0,
+                "step": 0.1,
+            },
+            {
+                "name": "temp_ratio",
+                "label": "Temperature Ratio T / Tc",
+                "type": "float",
+                "default": 0.35,
+                "min": 0.05,
+                "max": 0.9,
+                "step": 0.05,
+            },
+            {
+                "name": "vortex_count",
+                "label": "Quantized Vortex Filaments",
+                "type": "int",
+                "default": 12,
+                "min": 4,
+                "max": 28,
+                "step": 2,
+            },
+        ),
+    },
 ]
 
 PILLAR_MAP: Dict[str, Dict[str, Any]] = {p["id"]: p for p in PILLARS}

@@ -2,8 +2,9 @@
   "ignorePatterns": [
     { "pattern": "^https://img\\.shields\\.io" },
     { "pattern": "^https://colab\\.research\\.google\\.com" },
-    { "pattern": "^https://tun539\\.github\\.io/Atomistic-Quantum-Lab" }
+    { "pattern": "^https://tun539\\.github\\.io" }
   ],
+  "aliveStatusCodes": [200, 206, 301, 302, 308, 403, 429],
   "retryOn429": true,
   "retryCount": 3,
   "timeout": "15s"

@@ -150,10 +150,12 @@
   function MeshBuilder() {
     this.opaque = { verts: [], idx: [] };
     this.alpha = { verts: [], idx: [] };
+    this.glow = { verts: [], idx: [] };
     this.pickItems = [];
   }
 
   MeshBuilder.prototype._bucket = function (translucent) {
+    if (translucent === "glow") return this.glow;
     return translucent ? this.alpha : this.opaque;
   };
 
@@ -320,7 +322,7 @@
   };
 
   /* Catmull-Rom smooth helical ribbon extrusion with parallel transport frames */
-  MeshBuilder.prototype.pushRibbon = function (points, radius, colorFn, samplesPerSeg, radialSeg) {
+  MeshBuilder.prototype.pushRibbon = function (points, radius, colorFn, samplesPerSeg, radialSeg, translucent) {
     if (!points || points.length < 2) return;
     var steps = samplesPerSeg || 4;
     var nRad = radialSeg || 8;
@@ -354,7 +356,7 @@
     spline.push(points[points.length - 1]);
     splineT.push(1.0);
 
-    var b = this._bucket(false);
+    var b = this._bucket(translucent);
     var base = b.verts.length / 10;
     var prevTan = v3Norm(v3Sub(spline[1], spline[0]));
     var ref = Math.abs(prevTan[1]) < 0.85 ? [0, 1, 0] : [1, 0, 0];
@@ -473,6 +475,40 @@
     }
   };
 
+  MeshBuilder.prototype.pushRing = function (center, axis, rMajor, rTube, color, segMajor, segTube, translucent) {
+    var seg = Math.max(8, segMajor || 28);
+    var basis = orthoBasis(axis || [0, 1, 0]);
+    var u = basis[0];
+    var v = basis[1];
+    var pts = [];
+    for (var i = 0; i <= seg + 1; i++) {
+      var ang = (i % seg) * 2 * Math.PI / seg;
+      var ca = Math.cos(ang) * rMajor;
+      var sa = Math.sin(ang) * rMajor;
+      pts.push([
+        center[0] + u[0] * ca + v[0] * sa,
+        center[1] + u[1] * ca + v[1] * sa,
+        center[2] + u[2] * ca + v[2] * sa
+      ]);
+    }
+    this.pushRibbon(pts, rTube || 0.045, color, 1, segTube || 5, translucent);
+  };
+
+  MeshBuilder.prototype.pushWireBox = function (hx, hy, hz, rTube, color, translucent) {
+    var c = [
+      [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+      [-hx, -hy, hz],  [hx, -hy, hz],  [hx, hy, hz],  [-hx, hy, hz]
+    ];
+    var edges = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
+    ];
+    for (var i = 0; i < edges.length; i++) {
+      this.pushCylinder(c[edges[i][0]], c[edges[i][1]], rTube || 0.032, color, 1.0, 6, translucent);
+    }
+  };
+
   var VS_SRC = [
     "#version 300 es",
     "precision highp float;",
@@ -505,6 +541,7 @@
     "in float vAo;",
     "uniform float uAlpha;",
     "uniform float uDepthCue;",
+    "uniform float uGlow;",
     "out vec4 fragColor;",
     "void main() {",
     "  vec3 N = normalize(vNormView);",
@@ -521,7 +558,9 @@
     "  float dist = length(vPosView);",
     "  float fog = clamp((dist - 12.0) * uDepthCue, 0.0, 0.52);",
     "  vec3 bgTint = vec3(0.045, 0.115, 0.105);",
-    "  vec3 col = mix(lit, bgTint, fog);",
+    "  vec3 baseCol = mix(lit, bgTint, fog);",
+    "  vec3 glowCol = vCol * (0.72 + 0.62 * pow(1.0 - max(dot(N, V), 0.0), 1.6));",
+    "  vec3 col = mix(baseCol, glowCol, uGlow);",
     "  fragColor = vec4(clamp(col, 0.0, 1.0), uAlpha);",
     "}"
   ].join("\n");
@@ -608,8 +647,10 @@
         this.uProj = gl.getUniformLocation(this.program, "uProj");
         this.uAlpha = gl.getUniformLocation(this.program, "uAlpha");
         this.uDepthCue = gl.getUniformLocation(this.program, "uDepthCue");
+        this.uGlow = gl.getUniformLocation(this.program, "uGlow");
         this.vaoOpaque = this._makeVao(gl);
         this.vaoAlpha = this._makeVao(gl);
+        this.vaoGlow = this._makeVao(gl);
         this.stats.mode = "WebGL2 Hardware";
         return;
       } catch (_err) {
@@ -657,12 +698,13 @@
   Viewer.prototype._applyMesh = function (builder, isDynamic) {
     this.mesh = builder;
     this.pickItems = builder.pickItems || [];
-    var triCount = Math.floor((builder.opaque.idx.length + builder.alpha.idx.length) / 3);
+    var triCount = Math.floor((builder.opaque.idx.length + builder.alpha.idx.length + builder.glow.idx.length) / 3);
     this.stats.triangles = triCount;
     this.stats.picks = this.pickItems.length;
     if (this.gl) {
       this._uploadBucket(this.vaoOpaque, builder.opaque, isDynamic);
       this._uploadBucket(this.vaoAlpha, builder.alpha, isDynamic);
+      this._uploadBucket(this.vaoGlow, builder.glow, isDynamic);
     }
   };
 
@@ -873,6 +915,7 @@
     if (this.vaoOpaque.count > 0) {
       gl.disable(gl.BLEND);
       gl.depthMask(true);
+      gl.uniform1f(this.uGlow, 0.0);
       gl.uniform1f(this.uAlpha, 1.0);
       gl.bindVertexArray(this.vaoOpaque.vao);
       gl.drawElements(mode, this.vaoOpaque.count, gl.UNSIGNED_INT, 0);
@@ -883,9 +926,23 @@
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
+      gl.uniform1f(this.uGlow, 0.0);
       gl.uniform1f(this.uAlpha, 0.42);
       gl.bindVertexArray(this.vaoAlpha.vao);
       gl.drawElements(mode, this.vaoAlpha.count, gl.UNSIGNED_INT, 0);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+      draws++;
+    }
+
+    if (this.vaoGlow.count > 0) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.depthMask(false);
+      gl.uniform1f(this.uGlow, 1.0);
+      gl.uniform1f(this.uAlpha, 0.78);
+      gl.bindVertexArray(this.vaoGlow.vao);
+      gl.drawElements(mode, this.vaoGlow.count, gl.UNSIGNED_INT, 0);
       gl.depthMask(true);
       gl.disable(gl.BLEND);
       draws++;
@@ -912,14 +969,16 @@
 
     var tris = [];
     var buckets = [
-      { data: this.mesh.opaque, alpha: 1.0 },
-      { data: this.mesh.alpha, alpha: 0.44 }
+      { data: this.mesh.opaque, alpha: 1.0, glow: false },
+      { data: this.mesh.alpha, alpha: 0.44, glow: false },
+      { data: this.mesh.glow, alpha: 0.68, glow: true }
     ];
 
     for (var b = 0; b < buckets.length; b++) {
       var v = buckets[b].data.verts;
       var ix = buckets[b].data.idx;
       var al = buckets[b].alpha;
+      var isGlow = buckets[b].glow;
       var step = ix.length > 18000 ? 6 : 3;
       for (var t = 0; t < ix.length; t += step) {
         var i0 = ix[t] * 10;
@@ -937,7 +996,7 @@
         var nvx = view[0] * nx + view[4] * ny + view[8] * nz;
         var nvy = view[1] * nx + view[5] * ny + view[9] * nz;
         var nvz = view[2] * nx + view[6] * ny + view[10] * nz;
-        var lambert = Math.max(0.18, Math.abs(nvx * 0.45 + nvy * 0.72 + nvz * 0.55));
+        var lambert = isGlow ? 1.05 : Math.max(0.18, Math.abs(nvx * 0.45 + nvy * 0.72 + nvz * 0.55));
         var cr = Math.round(Math.min(255, ((v[i0 + 6] + v[i1 + 6] + v[i2 + 6]) / 3) * 255 * lambert));
         var cg = Math.round(Math.min(255, ((v[i0 + 7] + v[i1 + 7] + v[i2 + 7]) / 3) * 255 * lambert));
         var cb = Math.round(Math.min(255, ((v[i0 + 8] + v[i1 + 8] + v[i2 + 8]) / 3) * 255 * lambert));
@@ -946,6 +1005,7 @@
           p0: p0,
           p1: p1,
           p2: p2,
+          glow: isGlow,
           fill: "rgba(" + cr + "," + cg + "," + cb + "," + al + ")"
         });
       }
@@ -954,6 +1014,7 @@
     tris.sort(function (a, b) { return a.z - b.z; });
     for (var k = 0; k < tris.length; k++) {
       var tr = tris[k];
+      ctx.globalCompositeOperation = tr.glow ? "lighter" : "source-over";
       ctx.beginPath();
       ctx.moveTo(tr.p0.sx, tr.p0.sy);
       ctx.lineTo(tr.p1.sx, tr.p1.sy);
@@ -962,6 +1023,7 @@
       ctx.fillStyle = tr.fill;
       ctx.fill();
     }
+    ctx.globalCompositeOperation = "source-over";
     this.stats.drawCalls = tris.length ? 1 : 0;
   };
 

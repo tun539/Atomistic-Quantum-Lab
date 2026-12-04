@@ -1,4 +1,4 @@
-"""Unified dispatcher for all 7 sovereign computational physics engines."""
+"""Unified dispatcher for all 9 sovereign computational physics engines."""
 
 import time
 from typing import Any, Callable, Dict
@@ -10,6 +10,7 @@ from atomistic_lab.engines.atomistic import (
 )
 from atomistic_lab.engines.biomolecular import run_coarse_grained, run_qmmm_bio
 from atomistic_lab.engines.quantum import run_quantum_dft, run_sqm_vibronic
+from atomistic_lab.engines.quantum_fields import run_quantum_phenomena, run_quantum_turbulence
 
 ENGINES: Dict[str, Callable[..., Dict[str, Any]]] = {
     "quantum_dft": run_quantum_dft,
@@ -19,6 +20,8 @@ ENGINES: Dict[str, Callable[..., Dict[str, Any]]] = {
     "enhanced_sampling": run_enhanced_sampling,
     "qmmm_bio": run_qmmm_bio,
     "catalysis_kinetics": run_catalysis_kinetics,
+    "quantum_phenomena": run_quantum_phenomena,
+    "quantum_turbulence": run_quantum_turbulence,
 }
 
 
@@ -39,5 +42,5 @@ def run_engine(engine_id: str, **kwargs: Any) -> Dict[str, Any]:
 
 
 def run_all_engines() -> Dict[str, Dict[str, Any]]:
-    """Run all 7 registered sovereign engines with default parameters."""
+    """Run all 9 registered sovereign engines with default parameters."""
     return {eid: run_engine(eid) for eid in ENGINES}

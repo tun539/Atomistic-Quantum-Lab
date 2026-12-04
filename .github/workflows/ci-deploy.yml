@@ -34,6 +34,8 @@ jobs:
           aql engines --agent
           aql run quantum_dft --agent
           aql run qmmm_bio --agent
+          aql run quantum_phenomena --agent
+          aql run quantum_turbulence --agent
           aql recommend battery --agent
 
   science-verifiers:

@@ -1,7 +1,7 @@
 {
  "schema": "aql-blueprints/1",
  "owner": "tun539",
- "total": 186,
+ "total": 198,
  "blueprints": [
   {
    "id": "532e678226c7",
@@ -3552,6 +3552,162 @@
    "tags": [
     "Core"
    ]
+  },
+  {
+   "id": "qp_superposition_01",
+   "name": "Quantum Superposition & Two-Slit Interference",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Coherent dual-state Gaussian superposition and time-dependent two-slit interference hosted in tun539/Atomistic-Quantum-Lab.",
+   "legacy_gap": "Static probability bar charts hide phase-sensitive constructive/destructive interference fringes.",
+   "sovereign_upgrade": "Live 60 FPS WebGL2 interference carpet + phase slider & analytical fringe visibility fixed in AQL.",
+   "tags": ["Quantum Theory", "Wavefunction", "Interference"]
+  },
+  {
+   "id": "qp_entanglement_02",
+   "name": "Two-Qubit Bell Entanglement & Concurrence",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Anti-correlated Bell-pair spinor evolution, von Neumann entropy S(rho_A) & Wootters concurrence C verified against QuTiP.",
+   "legacy_gap": "Decoupled classical single-particle views omit non-local subsystem correlation and Schmidt entanglement bounds.",
+   "sovereign_upgrade": "Paired glowing spinors with coupled phase ribbons + exact QuTiP-checked entanglement entropy.",
+   "tags": ["Quantum Theory", "Entanglement", "QuTiP Verified"]
+  },
+  {
+   "id": "qp_duality_03",
+   "name": "De Broglie Wave-Particle Duality Soliton",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Propagating 3D dispersive de Broglie wavepacket surface synchronized with localized soliton transport.",
+   "legacy_gap": "Fragmented optics diagrams treat wave phase velocity and particle group propagation separately.",
+   "sovereign_upgrade": "Unified 3D thermal heightfield wavepacket carrying a group-velocity soliton bead in WebGL2.",
+   "tags": ["Quantum Theory", "Wavepacket", "Duality"]
+  },
+  {
+   "id": "qp_tunneling_04",
+   "name": "Quantum Barrier Tunneling (Exact Transfer Matrix)",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Exact 1D transfer-matrix barrier scattering solving above- and below-barrier resonance with R+T=1 unitarity.",
+   "legacy_gap": "Naive WKB approximations diverge near turning points (E approx V0) and break reflection-transmission conservation.",
+   "sovereign_upgrade": "Regularized analytical transfer matrix at E->V0 + live 3D evanescent barrier decay in WebGL2.",
+   "tags": ["Quantum Theory", "Tunneling", "Unitarity"]
+  },
+  {
+   "id": "qp_uncertainty_05",
+   "name": "Heisenberg Uncertainty & Squeezed Conjugates",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Conjugate Fourier wavepacket squeezing enforcing Delta_x * Delta_p >= hbar/2 across all mixing angles.",
+   "legacy_gap": "Static minimum-width ellipses fail to demonstrate dynamic reciprocal broadening when pinching position spread.",
+   "sovereign_upgrade": "Continuously breathing orthogonal x-p quantum lobes strictly preserving Heisenberg bound in Python & WebGL2.",
+   "tags": ["Quantum Theory", "Uncertainty", "Fourier"]
+  },
+  {
+   "id": "qp_quantization_06",
+   "name": "Hydrogenic Energy Quantization & Standing Orbits",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Quantized Bohr-Sommerfeld radial shells E_n = -13.6057/n^2 eV with de Broglie standing wave closure.",
+   "legacy_gap": "Classical planetary sketches allow continuous orbital decay instead of discrete standing wavelength constraints.",
+   "sovereign_upgrade": "Concentric n=1..4 phase-locked shells with active photon transition arrows in 3D.",
+   "tags": ["Quantum Theory", "Quantization", "Orbitals"]
+  },
+  {
+   "id": "qp_spin_07",
+   "name": "Quantum Spinor Larmor Precession & Ring Harmonics",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Coaxial m_s magnetic harmonic discs precessing under external Larmor torque with SU(2) expectation vector.",
+   "legacy_gap": "Classical arrow analogies conflate spatial dipole spinning with discrete quantized projection rings.",
+   "sovereign_upgrade": "Layered glowing spinor ring harmonics precessing continuously in real time.",
+   "tags": ["Quantum Theory", "Spin", "Larmor"]
+  },
+  {
+   "id": "qp_hilbert_08",
+   "name": "Projective Hilbert Space & Unitary State Flow",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "SU(2) unitary state trajectory |psi(t)> = exp(-iHt)|psi(0)> inside wireframe Bloch eigen-manifolds.",
+   "legacy_gap": "Matrix-only diagonalization obscures geometric phase and continuous purity conservation Tr(rho^2)=1.",
+   "sovereign_upgrade": "Live 3D meridian manifold cage, eigenstate planes, and continuous unitary orbit arrow.",
+   "tags": ["Quantum Theory", "Hilbert Space", "Unitary"]
+  },
+  {
+   "id": "qp_virtual_09",
+   "name": "Casimir Vacuum Fluctuations & Virtual Pairs",
+   "category": "Quantum Chemistry Method",
+   "categories": ["Quantum Chemistry Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_phenomena",
+   "focus": "Zero-point electromagnetic boundary oscillations and transient virtual geodesic pair fluctuations (u_C ~ -d^-4).",
+   "legacy_gap": "Standard molecular mechanics assumes an inert empty vacuum without zero-point cavity pressure.",
+   "sovereign_upgrade": "Coupled top/bottom vacuum wave sheets with breathing virtual pair cage in luminous WebGL2 glow.",
+   "tags": ["Quantum Theory", "Casimir", "Vacuum"]
+  },
+  {
+   "id": "qt_vortex_box_10",
+   "name": "3D Quantized Vortex Tangle (Biot-Savart & Kelvin)",
+   "category": "Enhanced Sampling Method",
+   "categories": ["Enhanced Sampling Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_turbulence",
+   "focus": "Periodic 3D quantized vortex filament tangle evolving via Biot-Savart + Kelvin-wave cascade & Vinen ODE.",
+   "legacy_gap": "Classical Euler turbulence lacks topological kappa=h/m circulation quantization and discrete vortex reconnections.",
+   "sovereign_upgrade": "RK4 Vinen density solver + Kolmogorov k^(-5/3) to Kelvin k^(-3) spectrum & glowing 3D tangle box.",
+   "tags": ["Quantum Turbulence", "Vortex Tangle", "Biot-Savart"]
+  },
+  {
+   "id": "qt_bec_cyl_11",
+   "name": "Driven Cylindrical BEC Turbulence Cascade",
+   "category": "Enhanced Sampling Method",
+   "categories": ["Enhanced Sampling Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_turbulence",
+   "focus": "5-stage progressive driven cylindrical Bose-Einstein condensate transition from laminar core to developed turbulence.",
+   "legacy_gap": "Single-snapshot density slices miss the dynamical progression triggered by periodic shaking forces.",
+   "sovereign_upgrade": "Animated 5-cylinder progression synced to an oscillatory Force drive wave & vorticity nucleation.",
+   "tags": ["Quantum Turbulence", "Driven BEC", "GPE"]
+  },
+  {
+   "id": "qt_funnel_12",
+   "name": "2D/3D Split-Step GPE Superfluid Vortex Funnel",
+   "category": "Enhanced Sampling Method",
+   "categories": ["Enhanced Sampling Method"],
+   "subsection": "Core",
+   "sections": ["Core"],
+   "engine": "quantum_turbulence",
+   "focus": "Swirling superfluid vortex core drain with v_theta ~ kappa/(2*pi*r) validated by FFT split-step GPE norm conservation.",
+   "legacy_gap": "Explicit finite-difference GPE integrators blow up L2 norm at steep vortex core density gradients.",
+   "sovereign_upgrade": "Unconditionally unitary spectral FFT split-step GPE verifier (<1e-11 drift) + WebGL2 glowing drain core.",
+   "tags": ["Quantum Turbulence", "Split-Step GPE", "Superfluid"]
   }
  ]
 }

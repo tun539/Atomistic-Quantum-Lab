@@ -137,6 +137,43 @@ _SYSTEM_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
             "co",
         ),
     ),
+    (
+        "quantum_phenomena",
+        (
+            "superposition",
+            "entanglement",
+            "bell",
+            "duality",
+            "tunneling",
+            "uncertainty",
+            "heisenberg",
+            "quantization",
+            "hilbert",
+            "bloch",
+            "casimir",
+            "virtual",
+            "qubit",
+            "wavepacket",
+        ),
+    ),
+    (
+        "quantum_turbulence",
+        (
+            "turbulence",
+            "vortex",
+            "vortices",
+            "superfluid",
+            "bec",
+            "condensate",
+            "gpe",
+            "gross-pitaevskii",
+            "kelvin",
+            "kolmogorov",
+            "biot-savart",
+            "tangle",
+            "vinen",
+        ),
+    ),
 )
 
 

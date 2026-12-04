@@ -17,12 +17,12 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "engines",
-        "description": "List all 7 sovereign computational physics engines and their parameter schemas.",
+        "description": "List all 9 sovereign computational physics engines and their parameter schemas.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "run_engine",
-        "description": "Execute one of the 7 sovereign physics engines with optional parameter overrides.",
+        "description": "Execute one of the 9 sovereign physics engines with optional parameter overrides.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -62,14 +62,14 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "audit_suite",
-        "description": "Execute all 7 sovereign engines at defaults and audit physical invariants.",
+        "description": "Execute all 9 sovereign engines at defaults and audit physical invariants.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
 )
 
 
 def _audit_suite() -> Dict[str, Any]:
-    """Run all 7 sovereign engines and verify physical invariants."""
+    """Run all 9 sovereign engines and verify physical invariants."""
     results: Dict[str, Dict[str, Any]] = {}
     for p in PILLARS:
         eid = p["id"]
@@ -82,6 +82,8 @@ def _audit_suite() -> Dict[str, Any]:
     es = results["enhanced_sampling"]["metrics"]
     qm = results["qmmm_bio"]["metrics"]
     ck = results["catalysis_kinetics"]["metrics"]
+    qp = results["quantum_phenomena"]["metrics"]
+    qt_m = results["quantum_turbulence"]["metrics"]
 
     checks = {
         "quantum_fci_below_rhf": qd["fci_eh"] < qd["rhf_eh"],
@@ -91,6 +93,12 @@ def _audit_suite() -> Dict[str, Any]:
         "wtmd_beats_unbiased": es["wtmd_transitions"] > es["unbiased_transitions"],
         "qmmm_1mbo_fe_o1_bond": 1.75 <= qm["fe_o1_ang"] <= 1.95,
         "catalysis_sabatier_positive": ck["max_tof_s_inv"] > 0.0,
+        "quantum_unitarity_and_heisenberg": (
+            qp["unitarity_err"] < 1e-11 and qp["heisenberg_dx_dp_hbar"] >= 0.249
+        ),
+        "turbulence_kolmogorov_and_norm": (
+            qt_m["vortex_line_density"] > 0.0 and qt_m["norm_conservation_err"] < 1e-11
+        ),
     }
     return {
         "schema": "aql-audit/1",

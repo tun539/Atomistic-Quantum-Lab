@@ -17,7 +17,9 @@
     coarse_grained: "Coarse-Grained Flow",
     enhanced_sampling: "Enhanced Sampling MetaD",
     qmmm_bio: "Polarizable QM/MM & Electrochem",
-    catalysis_kinetics: "Catalysis & Sabatier Kinetics"
+    catalysis_kinetics: "Catalysis & Sabatier Kinetics",
+    quantum_phenomena: "Quantum Theory (9 Phenomena)",
+    quantum_turbulence: "Quantum Turbulence & GPE"
   };
 
   function uniqueSorted(list) {
@@ -135,6 +137,7 @@
       return;
     }
 
+    var repoUrl = (bundle.repo && bundle.repo.url) || "https://github.com/tun539/Atomistic-Quantum-Lab";
     grid.innerHTML = items.map(function (r) {
       var checked = ids.indexOf(r.id) !== -1 ? " checked" : "";
       var launchHref = "index.html?engine=" + encodeURIComponent(r.engine) + "&method=" + encodeURIComponent(r.name);
@@ -153,15 +156,18 @@
         "    </div>" +
         "    <p class='blueprint-focus'>" + esc(r.focus) + "</p>" +
         "    <div class='blueprint-diff'>" +
-        "      <div class='gap-line'><strong>Legacy Gap:</strong> " + esc(r.legacy_gap) + "</div>" +
-        "      <div class='upg-line'><strong>Sovereign Upgrade:</strong> " + esc(r.sovereign_upgrade) + "</div>" +
+        "      <div class='gap-line'><strong>Legacy Bug / Gap:</strong> " + esc(r.legacy_gap) + "</div>" +
+        "      <div class='upg-line'><strong>Fixed &amp; Hosted in tun539:</strong> " + esc(r.sovereign_upgrade) + "</div>" +
         "    </div>" +
         "  </div>" +
         "  <div>" +
-        "    <div class='tag-row' style='margin-bottom:8px;'>" + tagHtml + "</div>" +
+        "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>CLI: aql run " + esc(r.engine) + "</span>" + tagHtml + "</div>" +
         "    <div class='blueprint-foot'>" +
         "      <label class='compare-check'><input type='checkbox' class='js-compare' data-id='" + esc(r.id) + "'" + checked + "> Compare</label>" +
-        "      <a class='btn btn-sm btn-primary' href='" + esc(launchHref) + "'>Open in 3D Engine</a>" +
+        "      <div style='display:flex;gap:6px;'>" +
+        "        <a class='btn btn-sm' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Repo ↗</a>" +
+        "        <a class='btn btn-sm btn-primary' href='" + esc(launchHref) + "'>Open 3D</a>" +
+        "      </div>" +
         "    </div>" +
         "  </div>" +
         "</article>"

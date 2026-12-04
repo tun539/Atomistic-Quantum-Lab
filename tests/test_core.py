@@ -14,9 +14,9 @@ from atomistic_lab import cli, copilot, mcp_server, method_matrix, registry  # n
 from atomistic_lab.engines import ENGINES, run_all_engines, run_engine  # noqa: E402
 
 
-def test_all_seven_engines_and_scene3d():
+def test_all_nine_engines_and_scene3d():
     results = run_all_engines()
-    assert len(results) == 7
+    assert len(results) == 9
     assert set(results) == {p["id"] for p in registry.PILLARS}
     for eid, payload in results.items():
         assert payload["schema"] == "aql-sim/1"
@@ -46,12 +46,21 @@ def test_physics_invariants():
     assert qm["metrics"]["n_ca_residues"] == 153
     assert 1.6 <= qm["metrics"]["fe_o1_ang"] <= 2.1
 
+    qp = run_engine("quantum_phenomena", phenomenon="tunneling", barrier_ev=4.5, energy_ev=4.5)
+    assert qp["metrics"]["unitarity_err"] < 1e-11
+    assert 0.0 < qp["metrics"]["transmission_prob"] < 1.0
+    assert qp["metrics"]["heisenberg_dx_dp_hbar"] >= 0.249
+
+    qt_res = run_engine("quantum_turbulence", regime="vortex_box", drive_amp=2.0)
+    assert qt_res["metrics"]["vortex_line_density"] > 0.0
+    assert qt_res["metrics"]["norm_conservation_err"] < 1e-11
+
 
 def test_method_blueprints_and_copilot():
     meta, records = method_matrix.load_blueprints()
     assert meta["owner"] == "tun539"
-    assert len(records) >= 180
-    hits = method_matrix.search_blueprints(q="equivariant", limit=10)
+    assert len(records) >= 198
+    hits = method_matrix.search_blueprints(q="tunneling", limit=10)
     assert hits["total"] >= 1
     tree = method_matrix.taxonomy_tree()
     assert len(tree["categories"]) == 7
@@ -62,6 +71,9 @@ def test_method_blueprints_and_copilot():
     assert rec["schema"] == "aql-copilot/1"
     assert rec["recommended_engine"] in ENGINES
 
+    rec_turb = copilot.recommend(system="superfluid vortex turbulence", budget="cpu")
+    assert rec_turb["recommended_engine"] == "quantum_turbulence"
+
 
 def test_cli_and_mcp_stdio(capsys):
     assert cli.main(["map", "--agent"]) == 0
@@ -70,7 +82,7 @@ def test_cli_and_mcp_stdio(capsys):
 
     assert cli.main(["engines", "--agent"]) == 0
     eng_out = json.loads(capsys.readouterr().out)
-    assert len(eng_out["engines"]) == 7
+    assert len(eng_out["engines"]) == 9
 
     init_resp = mcp_server.handle_message({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
     assert init_resp["result"]["serverInfo"]["name"] == registry.REPO_SLUG
@@ -82,10 +94,10 @@ def test_cli_and_mcp_stdio(capsys):
         "jsonrpc": "2.0",
         "id": 3,
         "method": "tools/call",
-        "params": {"name": "run_engine", "arguments": {"engine": "quantum_dft"}},
+        "params": {"name": "run_engine", "arguments": {"engine": "quantum_phenomena"}},
     })
     body = json.loads(call_resp["result"]["content"][0]["text"])
-    assert body["engine"] == "quantum_dft"
+    assert body["engine"] == "quantum_phenomena"
 
     audit_resp = mcp_server.handle_message({
         "jsonrpc": "2.0",
@@ -102,7 +114,8 @@ def test_zero_external_repo_links_and_agent_size():
     assert agents_lf < 900, f"AGENTS.md exceeds 900 B ({agents_lf} B)"
 
     disallowed = re.compile(
-        r"https?://(?:github\.com|gitlab\.com|huggingface\.co)/(?!tun539/Atomistic-Quantum-Lab\b)",
+        r"https?://(?:github\.com|gitlab\.com|huggingface\.co)/"
+        r"(?!tun539/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)",
         re.IGNORECASE,
     )
     skip_parts = {"_site", "__pycache__", ".git", ".pytest_cache", ".ruff_cache", "fixtures"}

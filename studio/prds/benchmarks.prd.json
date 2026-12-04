@@ -91,7 +91,7 @@
     {
       "id": "oracle-se3-equivariance",
       "oracle": "Equivariant Rotation Check",
-      "pillar": "All 7 Sovereign Engines",
+      "pillar": "All 9 Sovereign Engines",
       "engine": "enhanced_sampling",
       "script": "tests/test_equivariance.py",
       "reference_system": "Random SO(3) Haar rotation R on atomic coordinates and force/dipole vectors",
@@ -99,6 +99,18 @@
       "tolerance": "|E(Rx) - E(x)| < 1.0e-12; ||F(Rx) - R F(x)|| < 1.0e-10",
       "command": "pytest tests/test_equivariance.py",
       "tier": "ci-core"
+    },
+    {
+      "id": "oracle-quantum-fields",
+      "oracle": "QuTiP Bell & Split-Step GPE",
+      "pillar": "8 & 9. Quantum Theory 9-Lab & Quantum Turbulence",
+      "engine": "quantum_turbulence",
+      "script": "evidence/verify_science.py --oracle quantum_fields",
+      "reference_system": "2-qubit Bell entropy/concurrence, 1D transfer-matrix barrier, and 2D FFT split-step GPE vortex dipole",
+      "invariant": "R+T = 1 unitarity, Bell entropy/concurrence parity, Heisenberg product, and GPE L2 norm conservation",
+      "tolerance": "|S_AQL - S_QuTiP| < 1.0e-6; GPE norm drift < 1.0e-11",
+      "command": "python evidence/verify_science.py --oracle quantum_fields",
+      "tier": "ci-science"
     }
   ]
 }

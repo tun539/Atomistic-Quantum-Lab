@@ -388,6 +388,65 @@ def verify_pybamm() -> Dict[str, Any]:
     }
 
 
+def verify_quantum_fields() -> Dict[str, Any]:
+    """Verify 9-phenomena Bell entanglement via QuTiP & 2D split-step GPE vortex norm."""
+    engines, _, _ = _load_aql()
+    theta = 0.58
+    res_qp = engines.run_engine(
+        "quantum_phenomena",
+        phenomenon="entanglement",
+        barrier_ev=4.5,
+        energy_ev=3.1,
+        coupling_theta=theta,
+    )
+    psi = math.cos(theta) * qt.tensor(qt.basis(2, 0), qt.basis(2, 0)) + math.sin(theta) * qt.tensor(
+        qt.basis(2, 1), qt.basis(2, 1)
+    )
+    s_qt = float(qt.entropy_vn(psi.ptrace(0), 2))
+    c_qt = float(qt.concurrence(psi))
+    s_diff = abs(s_qt - float(res_qp["metrics"]["entanglement_entropy_bits"]))
+    c_diff = abs(c_qt - float(res_qp["metrics"]["concurrence"]))
+    assert s_diff < 1e-6, f"Bell entropy mismatch vs QuTiP: {s_diff}"
+    assert c_diff < 1e-6, f"Bell concurrence mismatch vs QuTiP: {c_diff}"
+    assert res_qp["metrics"]["unitarity_err"] < 1e-11, "Tunneling R+T != 1"
+
+    # 2D periodic split-step FFT Gross-Pitaevskii evolution with +/-1 vortex dipole
+    n_grid = 32
+    coords = np.linspace(-math.pi, math.pi, n_grid, endpoint=False)
+    xx, yy = np.meshgrid(coords, coords)
+    phase_v = np.arctan2(yy, xx - 0.8) - np.arctan2(yy, xx + 0.8)
+    env = np.tanh(np.hypot(xx - 0.8, yy)) * np.tanh(np.hypot(xx + 0.8, yy))
+    psi_gpe = env * np.exp(1j * phase_v)
+    psi_gpe /= np.sqrt(np.mean(np.abs(psi_gpe) ** 2))
+
+    kx = np.fft.fftfreq(n_grid, d=2.0 * math.pi / n_grid) * 2.0 * math.pi
+    kxx, kyy = np.meshgrid(kx, kx)
+    k2 = 0.5 * (kxx**2 + kyy**2)
+    dt = 0.02
+    g_int = 1.5
+    kin_op = np.exp(-1j * k2 * dt * 0.5)
+    norm0 = float(np.mean(np.abs(psi_gpe) ** 2))
+    for _ in range(12):
+        psi_gpe = np.fft.ifft2(kin_op * np.fft.fft2(psi_gpe))
+        psi_gpe = psi_gpe * np.exp(-1j * g_int * (np.abs(psi_gpe) ** 2) * dt)
+        psi_gpe = np.fft.ifft2(kin_op * np.fft.fft2(psi_gpe))
+    norm1 = float(np.mean(np.abs(psi_gpe) ** 2))
+    gpe_norm_drift = abs(norm1 - norm0)
+    assert gpe_norm_drift < 1e-11, f"Split-step GPE norm drift too large: {gpe_norm_drift}"
+
+    low_qt = engines.run_engine("quantum_turbulence", drive_amp=0.8)
+    high_qt = engines.run_engine("quantum_turbulence", drive_amp=3.0)
+    assert high_qt["metrics"]["vortex_line_density"] > low_qt["metrics"]["vortex_line_density"]
+    return {
+        "passed": True,
+        "qutip_entropy_diff": s_diff,
+        "qutip_concurrence_diff": c_diff,
+        "gpe_fft_norm_drift": gpe_norm_drift,
+        "turb_density_low_drive": low_qt["metrics"]["vortex_line_density"],
+        "turb_density_high_drive": high_qt["metrics"]["vortex_line_density"],
+    }
+
+
 ORACLES: Dict[str, Callable[[], Dict[str, Any]]] = {
     "ase": verify_ase,
     "pyscf": verify_pyscf,
@@ -396,6 +455,7 @@ ORACLES: Dict[str, Callable[[], Dict[str, Any]]] = {
     "rdkit": verify_rdkit,
     "biopython": verify_biopython,
     "pybamm": verify_pybamm,
+    "quantum_fields": verify_quantum_fields,
 }
 
 

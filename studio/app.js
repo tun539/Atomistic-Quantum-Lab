@@ -115,6 +115,38 @@
         { id: "temp_k", label: "Reactor Temperature T (K)", min: 350, max: 850, step: 25, unit: "K", value: 550 },
         { id: "omega_ev", label: "Lateral Repulsion omega (eV)", min: 0.00, max: 0.45, step: 0.03, unit: "eV", value: 0.18 }
       ]
+    },
+    {
+      id: "quantum_phenomena",
+      shortTitle: "Quantum Theory (9-Lab)",
+      sub: "Superposition · Tunneling · Spin",
+      title: "Quantum Theory 9-Phenomena Interactive Simulator",
+      subtitle: "Live 3D wavefunctions, Bell entanglement, wave-particle solitons, barrier tunneling, uncertainty, Bohr shells, spinor stacks, Hilbert space & Casimir fluctuations.",
+      verifier: "QuTiP Bell & Unitarity",
+      legacy_gap: "Static textbook diagrams hide interference phases, barrier tunneling evanescent decay, and unitary Bloch state evolution.",
+      sovereign_upgrade: "Unifies all 9 live quantum phenomena in 60 FPS WebGL2 with exact transfer-matrix T(E), Bell concurrence, and Heisenberg invariance.",
+      modeKind: "phenomenon",
+      controls: [
+        { id: "barrier_ev", label: "Potential Barrier V0 (eV)", min: 1.0, max: 10.0, step: 0.25, unit: "eV", value: 4.5 },
+        { id: "energy_ev", label: "Incident Energy E (eV)", min: 0.4, max: 9.5, step: 0.1, unit: "eV", value: 3.1 },
+        { id: "coupling_theta", label: "Mixing / Squeezing Angle (rad)", min: 0.05, max: 1.57, step: 0.05, unit: "rad", value: 0.7854 }
+      ]
+    },
+    {
+      id: "quantum_turbulence",
+      shortTitle: "Quantum Turbulence",
+      sub: "GPE Vortex Tangle · BEC",
+      title: "Quantum Turbulence, Driven BEC & Vortex Tangles",
+      subtitle: "3D quantized vortex filament tangles (kappa=h/m), 5-stage oscillatory-force BEC transition cylinders, vortex core drain funnel & Kolmogorov k^(-5/3) cascade.",
+      verifier: "2D Split-Step GPE & Vinen",
+      legacy_gap: "Classical Navier-Stokes solvers omit quantized circulation kappa=h/m, Kelvin-wave cascades, and topological vortex reconnections.",
+      sovereign_upgrade: "Models Biot-Savart vortex tangle boxes, 5-stage driven BEC cylinders, and Kolmogorov k^(-5/3) to Kelvin k^(-3) spectra.",
+      modeKind: "regime",
+      controls: [
+        { id: "drive_amp", label: "Oscillatory Drive Force", min: 0.2, max: 4.0, step: 0.1, unit: "", value: 1.8 },
+        { id: "temp_ratio", label: "Temperature Ratio T / Tc", min: 0.05, max: 0.90, step: 0.05, unit: "", value: 0.35 },
+        { id: "vortex_count", label: "Quantized Vortex Filaments", min: 4, max: 28, step: 2, unit: "", value: 12 }
+      ]
     }
   ];
 
@@ -152,6 +184,11 @@
     var raw = (bundle.engines && bundle.engines[spec.id]) || {};
     var defs = raw.defaults || {};
     state.params = {};
+    if (spec.id === "quantum_phenomena") {
+      state.params.phenomenon = state.initialMode || "superposition";
+    } else if (spec.id === "quantum_turbulence") {
+      state.params.regime = state.initialRegime || "vortex_box";
+    }
     spec.controls.forEach(function (c) {
       state.params[c.id] = typeof defs[c.id] === "number" ? defs[c.id] : c.value;
     });
@@ -162,11 +199,26 @@
     var q = new URLSearchParams(root.location.search);
     var eng = q.get("engine");
     var method = q.get("method");
+    var mode = q.get("mode");
     if (eng && ENGINE_SPECS.some(function (s) { return s.id === eng; })) {
       state.engineId = eng;
     }
+    if (mode) {
+      state.initialMode = mode;
+      state.initialRegime = mode;
+    }
     if (method) {
       state.methodFilter = method;
+      var lm = method.toLowerCase();
+      var pHits = ["superposition", "entanglement", "wave_particle", "tunneling", "uncertainty", "quantization", "spin", "hilbert", "virtual_particles"];
+      for (var i = 0; i < pHits.length; i++) {
+        if (lm.indexOf(pHits[i].replace("_", " ")) !== -1 || lm.indexOf(pHits[i]) !== -1) {
+          state.initialMode = pHits[i];
+          break;
+        }
+      }
+      if (lm.indexOf("cylinder") !== -1) state.initialRegime = "bec_cylinder";
+      else if (lm.indexOf("funnel") !== -1) state.initialRegime = "vortex_funnel";
       var chip = $("#active-method-chip");
       var nm = $("#active-method-name");
       if (chip && nm) {
@@ -178,12 +230,21 @@
 
   function updateVaultCount() {
     var el = $("#vault-count");
-    if (!el) return;
-    var count = Core.getPackets().length;
-    el.textContent = count + (count === 1 ? " packet" : " packets");
+    if (el) {
+      var count = Core.getPackets().length;
+      el.textContent = count + (count === 1 ? " packet" : " packets");
+    }
+    var bpChip = $("#blueprint-chip-count");
+    if (bpChip && bundle.blueprints && bundle.blueprints.total) {
+      bpChip.textContent = bundle.blueprints.total + " Blueprints";
+    }
+    var engChip = $("#engine-count-chip");
+    if (engChip) {
+      engChip.textContent = ENGINE_SPECS.length + " Sovereign";
+    }
   }
 
-  /* Live Physics Evaluators for all 7 Sovereign Engines */
+  /* Live Physics Evaluators for all 9 Sovereign Engines */
   function evaluateEngine(engineId, p, t, skipCharts) {
     var okabe = Core.getPrefs().okabe;
     var simT = t || 0;
@@ -205,6 +266,12 @@
     }
     if (engineId === "qmmm_bio") {
       return evalQmmmBio(p, okabe, simT, fast);
+    }
+    if (engineId === "quantum_phenomena" && root.AqlQuantumScenes) {
+      return root.AqlQuantumScenes.evalQuantumPhenomena(p, okabe, simT, fast);
+    }
+    if (engineId === "quantum_turbulence" && root.AqlQuantumScenes) {
+      return root.AqlQuantumScenes.evalQuantumTurbulence(p, okabe, simT, fast);
     }
     return evalCatalysis(p, okabe, simT, fast);
   }
@@ -1073,6 +1140,71 @@
     }
   }
 
+  function iconForMode(sym) {
+    var icons = {
+      psi: "<circle cx='12' cy='18' r='5' fill='#2878ff' opacity='.85'/><circle cx='24' cy='18' r='5' fill='#28f0ff' opacity='.85'/>",
+      bell: "<circle cx='9' cy='18' r='4' fill='#28f0ff'/><circle cx='27' cy='18' r='4' fill='#ff4090'/><path d='M13 18 Q18 11 23 18 Q18 25 13 18' stroke='#3df2ff' fill='none' stroke-width='1.8'/>",
+      wave: "<path d='M3 22 Q9 10 15 18 T27 14 T33 20' stroke='#fbbf24' fill='none' stroke-width='2'/><circle cx='21' cy='15' r='3.5' fill='#34d399'/>",
+      tun: "<rect x='15' y='6' width='6' height='24' fill='#22d3ee' opacity='.35'/><path d='M3 18 Q8 10 13 18 L15 18 L21 18 Q27 22 33 18' stroke='#f87171' fill='none' stroke-width='2'/>",
+      unc: "<ellipse cx='18' cy='18' rx='11' ry='6' fill='#fb923c' opacity='.5'/><ellipse cx='18' cy='18' rx='6' ry='11' fill='#38bdf8' opacity='.5'/>",
+      orb: "<circle cx='18' cy='18' r='4' fill='none' stroke='#38bdf8' stroke-width='1.3'/><circle cx='18' cy='18' r='9' fill='none' stroke='#34d399' stroke-width='1.3'/><circle cx='18' cy='18' r='14' fill='none' stroke='#fbbf24' stroke-width='1.3'/><circle cx='27' cy='18' r='2' fill='#fbbf24'/>",
+      spin: "<ellipse cx='18' cy='10' rx='7' ry='2.4' fill='none' stroke='#38bdf8' stroke-width='1.5'/><ellipse cx='18' cy='18' rx='10' ry='3' fill='none' stroke='#f87171' stroke-width='1.7'/><ellipse cx='18' cy='26' rx='7' ry='2.4' fill='none' stroke='#34d399' stroke-width='1.5'/>",
+      hilb: "<circle cx='18' cy='18' r='12' fill='none' stroke='#a855f7' stroke-width='1.3'/><ellipse cx='18' cy='18' rx='12' ry='4.5' fill='none' stroke='#22d3ee' stroke-width='1.3'/><line x1='18' y1='18' x2='27' y2='10' stroke='#fbbf24' stroke-width='2'/>",
+      virt: "<path d='M4 8 Q18 12 32 8 M4 28 Q18 24 32 28' stroke='#34d399' stroke-width='1.5' fill='none'/><polygon points='18,11 24,18 18,25 12,18' fill='none' stroke='#38bdf8' stroke-width='1.6'/>",
+      box: "<rect x='8' y='8' width='20' height='20' fill='none' stroke='#38bdf8' stroke-width='1.3'/><path d='M10 22 C16 10,20 26,26 14' stroke='#f472b6' fill='none' stroke-width='1.8'/>",
+      cyl: "<ellipse cx='10' cy='18' rx='4' ry='7' fill='none' stroke='#22d3ee' stroke-width='1.5'/><ellipse cx='26' cy='18' rx='4' ry='7' fill='none' stroke='#f87171' stroke-width='1.5'/><path d='M4 29 Q18 24 32 29' stroke='#34d399' fill='none' stroke-width='1.6'/>",
+      fun: "<circle cx='18' cy='18' r='12' fill='none' stroke='#22d3ee' stroke-width='1.2' stroke-dasharray='3 2'/><circle cx='18' cy='18' r='6' fill='none' stroke='#e879f9' stroke-width='1.6'/>"
+    };
+    return "<svg viewBox='0 0 36 36' aria-hidden='true'>" + (icons[sym] || icons.psi) + "</svg>";
+  }
+
+  function renderModeMatrix(spec) {
+    var box = $("#mode-matrix-panel");
+    if (!box || !root.AqlQuantumScenes) return;
+    if (spec.id !== "quantum_phenomena" && spec.id !== "quantum_turbulence") {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+
+    var isPhenom = spec.id === "quantum_phenomena";
+    var items = isPhenom
+      ? root.AqlQuantumScenes.PHENOMENA_META
+      : root.AqlQuantumScenes.TURB_REGIMES.map(function (r, idx) {
+          return Object.assign({}, r, { sym: idx === 0 ? "box" : idx === 1 ? "cyl" : "fun" });
+        });
+    var key = isPhenom ? "phenomenon" : "regime";
+    var activeVal = state.params[key] || items[0].id;
+
+    box.hidden = false;
+    box.innerHTML =
+      "<div class='mode-matrix-head'>" +
+      "  <span>" + (isPhenom ? "Quantum Theory Interactive Matrix (9 Phenomena)" : "Quantum Turbulence Regimes (3 Modes)") + "</span>" +
+      "  <span class='mono'>Live 60 FPS</span>" +
+      "</div>" +
+      "<div class='q-matrix-grid'>" +
+      items.map(function (it) {
+        var act = it.id === activeVal ? " is-active" : "";
+        return (
+          "<button type='button' class='q-tile" + act + "' data-qmode='" + esc(it.id) + "'>" +
+          iconForMode(it.sym) +
+          "<span class='q-tile-title'>" + esc(it.title) + "</span>" +
+          "<span class='q-tile-sub'>" + esc(it.badge) + "</span>" +
+          "</button>"
+        );
+      }).join("") +
+      "</div>";
+
+    box.querySelectorAll("[data-qmode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.params[key] = btn.getAttribute("data-qmode");
+        if (viewer) viewer.resetSimTime();
+        renderModeMatrix(spec);
+        renderOutputs();
+      });
+    });
+  }
+
   function selectEngine(engineId, customParams) {
     state.engineId = engineId;
     if (viewer) viewer.resetSimTime();
@@ -1080,12 +1212,15 @@
     resetParams(spec);
     if (customParams) {
       Object.keys(customParams).forEach(function (k) {
-        if (typeof state.params[k] === "number" && Number.isFinite(Number(customParams[k]))) {
+        if (typeof state.params[k] === "string" && typeof customParams[k] === "string") {
+          state.params[k] = customParams[k];
+        } else if (typeof state.params[k] === "number" && Number.isFinite(Number(customParams[k]))) {
           state.params[k] = Number(customParams[k]);
         }
       });
     }
     renderRail();
+    renderModeMatrix(spec);
     renderControls(spec);
     renderOutputs();
 

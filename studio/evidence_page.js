@@ -44,6 +44,16 @@
       engine: "catalysis_kinetics",
       oracle: "pymatgen & RDKit",
       rationale: "Integrates coverage-corrected Sabatier microkinetics & BEP scaling over periodic Pt/Cu(111) slab sites."
+    },
+    quantum_9: {
+      engine: "quantum_phenomena",
+      oracle: "QuTiP Bell & Unitarity",
+      rationale: "Animates all 9 quantum phenomena in WebGL2 glow with exact Bell entropy/concurrence and R+T=1 transfer-matrix unitarity."
+    },
+    quantum_turb: {
+      engine: "quantum_turbulence",
+      oracle: "QuTiP Bell & Split-Step GPE",
+      rationale: "Models 3D Biot-Savart vortex tangle boxes, 5-stage driven BEC cylinders & Kolmogorov k^(-5/3) to Kelvin k^(-3) cascade."
     }
   };
 

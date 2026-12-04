@@ -78,9 +78,9 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("map", parents=[shared], help="Show repository taxonomy (7 categories, 16 subsections)")
-    sub.add_parser("engines", parents=[shared], help="List all 7 sovereign physics engines")
+    sub.add_parser("engines", parents=[shared], help="List all 9 sovereign physics engines")
 
-    p_run = sub.add_parser("run", parents=[shared], help="Execute one of the 7 sovereign physics engines")
+    p_run = sub.add_parser("run", parents=[shared], help="Execute one of the 9 sovereign physics engines")
     p_run.add_argument("engine", choices=[p["id"] for p in PILLARS], help="Engine identifier")
     p_run.add_argument(
         "--param",
@@ -90,7 +90,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_run.add_argument("--out", default="", help="Optional path to save output JSON")
 
-    p_search = sub.add_parser("search", parents=[shared], help="Search the 186 method blueprints")
+    p_search = sub.add_parser("search", parents=[shared], help="Search all sovereign method blueprints")
     p_search.add_argument("q", nargs="?", default="", help="Search query keywords")
     p_search.add_argument("--cat", default="", help="Filter by category")
     p_search.add_argument("--sec", default="", help="Filter by subsection")

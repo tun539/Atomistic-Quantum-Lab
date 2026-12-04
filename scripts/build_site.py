@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -26,9 +27,21 @@ STUDIO_DIR = ROOT / "studio"
 DATA_DIR = ROOT / "data"
 SITE_DIR = ROOT / "_site"
 
-REPO_SLUG = "tun539/Atomistic-Quantum-Lab"
-REPO_URL = "https://github.com/tun539/Atomistic-Quantum-Lab"
-LIVE_URL = "https://tun539.github.io/Atomistic-Quantum-Lab/"
+_GH_REPO = os.environ.get("GITHUB_REPOSITORY", "tun539/Atomistic-Quantum-Lab").strip()
+_REPO_MAP = {
+    "tun539/Atomistic-Quantum-Lab": (
+        "https://github.com/tun539/Atomistic-Quantum-Lab",
+        "https://tun539.github.io/Atomistic-Quantum-Lab/",
+    ),
+    "tun539/Atomistic-Machine-Learning-for-Computational-Chemistry": (
+        "https://github.com/tun539/Atomistic-Machine-Learning-for-Computational-Chemistry",
+        "https://tun539.github.io/Atomistic-Machine-Learning-for-Computational-Chemistry/",
+    ),
+}
+if _GH_REPO not in _REPO_MAP:
+    _GH_REPO = "tun539/Atomistic-Quantum-Lab"
+REPO_SLUG = _GH_REPO
+REPO_URL, LIVE_URL = _REPO_MAP[_GH_REPO]
 
 DEFAULT_PILLARS: List[Dict[str, Any]] = [
     {
@@ -79,6 +92,18 @@ DEFAULT_PILLARS: List[Dict[str, Any]] = [
         "oracle": "pymatgen",
         "summary": "Coverage-corrected BEP microkinetic TOF solver and Pt/Cu(111) slab adsorption sites.",
     },
+    {
+        "id": "quantum_phenomena",
+        "title": "Quantum Theory 9-Lab (Superposition, Entanglement, Tunneling & Casimir)",
+        "oracle": "QuTiP",
+        "summary": "All 9 interactive WebGL2 quantum concepts with exact T(E) & Bell concurrence.",
+    },
+    {
+        "id": "quantum_turbulence",
+        "title": "Quantum Turbulence, Driven BEC & 3D Quantized Vortex Tangles",
+        "oracle": "QuTiP Bell & Split-Step GPE",
+        "summary": "3D vortex filament tangles, 5-stage driven BEC cylinders & Kolmogorov/Kelvin E(k).",
+    },
 ]
 
 ENGINE_DEFAULT_PARAMS: Dict[str, Dict[str, float]] = {
@@ -89,6 +114,8 @@ ENGINE_DEFAULT_PARAMS: Dict[str, Dict[str, float]] = {
     "enhanced_sampling": {"hill_ev": 0.10, "gamma_wt": 6.0, "temp_k": 350.0},
     "qmmm_bio": {"qm_radius_ang": 5.5, "alpha_pol": 1.0, "c_rate": 1.0},
     "catalysis_kinetics": {"e_ads_ev": -1.10, "temp_k": 550.0, "omega_ev": 0.18},
+    "quantum_phenomena": {"barrier_ev": 4.5, "energy_ev": 3.1, "coupling_theta": 0.7854},
+    "quantum_turbulence": {"drive_amp": 1.8, "temp_ratio": 0.35, "vortex_count": 12.0},
 }
 
 
@@ -248,12 +275,13 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "# Atomistic Quantum Lab",
         "",
         (
-            "> Sovereign 7-engine computational chemistry, atomistic ML, "
-            f"and quantum dynamics studio (`{REPO_SLUG}`)."
+            "> Sovereign 9-engine computational chemistry, quantum physics, "
+            f"turbulence, and biomolecular ML studio (`{REPO_SLUG}`)."
         ),
         "",
         f"- Live Studio: {LIVE_URL}",
         f"- Source Repository: {REPO_URL}",
+        f"- Environment Setup Guide: {REPO_URL}/blob/main/ENVIRONMENT_SETUP.md",
         f"- Revision: {bundle['repo']['revision']}",
         (
             f"- Method Blueprints: {bundle['blueprints']['total']} "
@@ -263,18 +291,18 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "## Studio Pages",
         (
             f"- [3D Simulation Studio]({LIVE_URL}index.html): "
-            "Hardware WebGL2 7-engine workbench"
+            "Hardware WebGL2 9-engine workbench (7 atomistic + 9 quantum phenomena + quantum turbulence)"
         ),
         (
-            f"- [186 Sovereign Methods]({LIVE_URL}methods.html): "
-            "Searchable architecture catalog & BibTeX exporter"
+            f"- [198 Sovereign Methods]({LIVE_URL}methods.html): "
+            "Searchable architecture & bug-fix matrix + BibTeX exporter"
         ),
         (
             f"- [3D Structure & QM/MM]({LIVE_URL}structure.html): "
             "Experimental 1MBO, 1UBQ & local PDB/CIF parser"
         ),
         (
-            f"- [7-Oracle Evidence Vault]({LIVE_URL}evidence.html): "
+            f"- [9-Oracle Evidence Vault]({LIVE_URL}evidence.html): "
             "CI oracle matrix, AI Copilot & SHA-256 packets"
         ),
         "",
@@ -422,7 +450,8 @@ def update_readme(bundle: Dict[str, Any]) -> None:
     engines_line = (
         f"- **Sovereign Engines:** {len(bundle['pillars'])} "
         "(`quantum_dft`, `force_fields`, `sqm_vibronic`, `coarse_grained`, "
-        "`enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`)"
+        "`enhanced_sampling`, `qmmm_bio`, `catalysis_kinetics`, "
+        "`quantum_phenomena`, `quantum_turbulence`)"
     )
     bp_line = (
         f"- **Method Blueprints:** {bundle['blueprints']['total']} "
@@ -487,6 +516,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "studio.css",
         "studio_core.js",
         "mol3d_webgl.js",
+        "quantum_scenes.js",
         "app.js",
         "methods.js",
         "structure.js",
