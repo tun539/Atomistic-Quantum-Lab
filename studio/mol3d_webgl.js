@@ -237,15 +237,15 @@
     }
   };
 
-  MeshBuilder.prototype.pushArrow = function (origin, vec, scale, color, rShaft) {
+  MeshBuilder.prototype.pushArrow = function (origin, vec, scale, color, rShaft, translucent) {
     var s = scale == null ? 1.0 : scale;
     var full = [vec[0] * s, vec[1] * s, vec[2] * s], len = v3Len(full);
     if (len < 1e-5) return;
     var dir = v3Scale(full, 1 / len), head = Math.min(len * 0.36, 0.52);
     var shaftEnd = v3Add(origin, v3Scale(dir, Math.max(0.05, len - head)));
     var tip = v3Add(origin, full), r = rShaft || 0.075;
-    this.pushCylinder(origin, shaftEnd, r, color, 0.96, 8);
-    this.pushCone(shaftEnd, tip, r * 2.3, color, 1.0, 10);
+    this.pushCylinder(origin, shaftEnd, r, color, 0.96, 8, translucent);
+    this.pushCone(shaftEnd, tip, r * 2.3, color, 1.0, 10, translucent);
   };
 
   MeshBuilder.prototype.pushRibbon = function (points, radius, colorFn, samplesPerSeg, radialSeg, translucent) {
@@ -348,10 +348,79 @@
     for (var i = 0; i < e.length; i++) this.pushCylinder(c[e[i][0]], c[e[i][1]], rTube || 0.03, color, 1.0, 6, translucent);
   };
 
+  MeshBuilder.prototype.pushQuad = function (p0, p1, p2, p3, color, ao, translucent) {
+    var b = this._bucket(translucent), c = color || [0.55, 0.30, 0.90], occ = ao == null ? 0.96 : ao;
+    var n = v3Norm(v3Cross(v3Sub(p1, p0), v3Sub(p3, p0)));
+    b.ensure(4, 6);
+    var v0 = b.pushVert(p0[0], p0[1], p0[2], n[0], n[1], n[2], c[0], c[1], c[2], occ);
+    var v1 = b.pushVert(p1[0], p1[1], p1[2], n[0], n[1], n[2], c[0], c[1], c[2], occ);
+    var v2 = b.pushVert(p2[0], p2[1], p2[2], n[0], n[1], n[2], c[0], c[1], c[2], occ);
+    var v3 = b.pushVert(p3[0], p3[1], p3[2], n[0], n[1], n[2], c[0], c[1], c[2], occ);
+    b.pushTri(v0, v1, v2); b.pushTri(v0, v2, v3);
+  };
+
+  MeshBuilder.prototype.pushOpenCylinder = function (p1, p2, r, color, ao, seg, translucent) {
+    var diff = v3Sub(p2, p1), len = v3Len(diff);
+    if (len < 1e-6) return;
+    var cfg = QUALITY_CFG[this.quality] || QUALITY_CFG.hd;
+    var nSeg = seg || cfg.cyl, basis = orthoBasis(diff);
+    var u = basis[0], v = basis[1], b = this._bucket(translucent);
+    var c = color || [0.35, 0.78, 0.96], occ = ao == null ? 0.94 : ao;
+    b.ensure(2 * (nSeg + 1), nSeg * 6);
+    var base = b.vCount;
+    for (var ring = 0; ring <= 1; ring++) {
+      var ctr = ring === 0 ? p1 : p2;
+      for (var j = 0; j <= nSeg; j++) {
+        var ang = (j * 2 * Math.PI) / nSeg, ca = Math.cos(ang), sa = Math.sin(ang);
+        var nx = u[0] * ca + v[0] * sa, ny = u[1] * ca + v[1] * sa, nz = u[2] * ca + v[2] * sa;
+        b.pushVert(ctr[0] + r * nx, ctr[1] + r * ny, ctr[2] + r * nz, nx, ny, nz, c[0], c[1], c[2], occ);
+      }
+    }
+    var row = nSeg + 1;
+    for (var k = 0; k < nSeg; k++) {
+      var a = base + k, d = a + row;
+      b.pushTri(a, d, a + 1); b.pushTri(d, d + 1, a + 1);
+    }
+  };
+
+  MeshBuilder.prototype.pushParticleOcta = function (cx, cy, cz, r, color, ao, translucent) {
+    var b = this._bucket(translucent), c = color || [0.95, 0.35, 0.92], occ = ao == null ? 1.0 : ao;
+    b.ensure(6, 24);
+    var px = b.pushVert(cx + r, cy, cz, 1, 0, 0, c[0], c[1], c[2], occ);
+    var nx = b.pushVert(cx - r, cy, cz, -1, 0, 0, c[0], c[1], c[2], occ);
+    var py = b.pushVert(cx, cy + r, cz, 0, 1, 0, c[0], c[1], c[2], occ);
+    var ny = b.pushVert(cx, cy - r, cz, 0, -1, 0, c[0], c[1], c[2], occ);
+    var pz = b.pushVert(cx, cy, cz + r, 0, 0, 1, c[0], c[1], c[2], occ);
+    var nz = b.pushVert(cx, cy, cz - r, 0, 0, -1, c[0], c[1], c[2], occ);
+    b.pushTri(py, pz, px); b.pushTri(py, px, nz); b.pushTri(py, nz, nx); b.pushTri(py, nx, pz);
+    b.pushTri(ny, px, pz); b.pushTri(ny, nz, px); b.pushTri(ny, nx, nz); b.pushTri(ny, pz, nx);
+  };
+
+  MeshBuilder.prototype.pushLineTube = function (p1, p2, r, color, translucent) {
+    var diff = v3Sub(p2, p1), len = v3Len(diff);
+    if (len < 1e-6) return;
+    var basis = orthoBasis(diff), u = basis[0], v = basis[1], rad = r || 0.028;
+    var b = this._bucket(translucent), c = color || [0.35, 0.90, 0.85];
+    b.ensure(8, 24);
+    var dx = [u[0], v[0], -u[0], -v[0]], dy = [u[1], v[1], -u[1], -v[1]], dz = [u[2], v[2], -u[2], -v[2]];
+    var base = b.vCount;
+    for (var s = 0; s < 2; s++) {
+      var pt = s === 0 ? p1 : p2;
+      for (var k = 0; k < 4; k++) {
+        b.pushVert(pt[0] + rad * dx[k], pt[1] + rad * dy[k], pt[2] + rad * dz[k], dx[k], dy[k], dz[k], c[0], c[1], c[2], 1.0);
+      }
+    }
+    for (var f = 0; f < 4; f++) {
+      var n = (f + 1) & 3;
+      b.pushTri(base + f, base + 4 + f, base + n);
+      b.pushTri(base + 4 + f, base + 4 + n, base + n);
+    }
+  };
+
   var VS_SRC = "#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 aPos;\nlayout(location=1) in vec3 aNorm;\nlayout(location=2) in vec3 aCol;\nlayout(location=3) in float aAo;\nuniform mat4 uView;\nuniform mat4 uProj;\nout vec3 vPos;\nout vec3 vNorm;\nout vec3 vCol;\nout float vAo;\nvoid main() {\n  vec4 pv = uView * vec4(aPos, 1.0);\n  vPos = pv.xyz;\n  vNorm = mat3(uView) * aNorm;\n  vCol = aCol;\n  vAo = aAo;\n  gl_Position = uProj * pv;\n}";
 
-  /* Unicorn Quantum PBR + Fresnel Translucency + ACES Filmic Tone Mapping */
-  var FS_SRC = "#version 300 es\nprecision highp float;\nin vec3 vPos;\nin vec3 vNorm;\nin vec3 vCol;\nin float vAo;\nuniform float uAlpha;\nuniform float uDepthCue;\nuniform float uGlow;\nout vec4 fragColor;\nvec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }\nvoid main() {\n  vec3 N = normalize(vNorm); if (!gl_FrontFacing) N = -N;\n  vec3 V = normalize(-vPos);\n  vec3 L1 = normalize(vec3(0.48, 0.76, 0.62));\n  vec3 L2 = normalize(vec3(-0.68, -0.25, 0.54));\n  vec3 L3 = normalize(vec3(0.05, 0.85, -0.52));\n  float d1 = max(dot(N, L1), 0.0);\n  float d2 = max(dot(N, L2), 0.0) * 0.36;\n  float d3 = max(dot(N, L3), 0.0) * 0.24;\n  float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 56.0) * 0.48;\n  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.1);\n  vec3 hemi = mix(vec3(0.08, 0.14, 0.18), vec3(0.24, 0.30, 0.36), N.y * 0.5 + 0.5);\n  vec3 lit = vCol * (hemi + 0.78 * d1 + d2 + d3) * vAo + vec3(0.95, 0.98, 1.0) * spec + vec3(0.22, 0.74, 0.86) * (fresnel * 0.32);\n  float fog = clamp((length(vPos) - 13.0) * uDepthCue, 0.0, 0.48);\n  vec3 baseCol = mix(lit, vec3(0.03, 0.06, 0.09), fog);\n  vec3 glowCol = vCol * (0.85 + 0.75 * fresnel);\n  vec3 hdr = mix(baseCol, glowCol, uGlow);\n  float alphaOut = uGlow > 0.5 ? uAlpha : (uAlpha < 0.99 ? clamp(uAlpha * (0.58 + 1.15 * fresnel), 0.10, 0.94) : 1.0);\n  fragColor = vec4(aces(hdr), alphaOut);\n}";
+  /* Unicorn Quantum PBR + Chromatic Fresnel Translucency + ACES Filmic Tone Mapping */
+  var FS_SRC = "#version 300 es\nprecision highp float;\nin vec3 vPos;\nin vec3 vNorm;\nin vec3 vCol;\nin float vAo;\nuniform float uAlpha;\nuniform float uDepthCue;\nuniform float uGlow;\nout vec4 fragColor;\nvec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }\nvoid main() {\n  vec3 N = normalize(vNorm); if (!gl_FrontFacing) N = -N;\n  vec3 V = normalize(-vPos);\n  vec3 L1 = normalize(vec3(0.48, 0.76, 0.62));\n  vec3 L2 = normalize(vec3(-0.68, -0.25, 0.54));\n  vec3 L3 = normalize(vec3(0.05, 0.85, -0.52));\n  float d1 = max(dot(N, L1), 0.0);\n  float d2 = max(dot(N, L2), 0.0) * 0.36;\n  float d3 = max(dot(N, L3), 0.0) * 0.24;\n  float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 56.0) * 0.48;\n  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.1);\n  vec3 hemi = mix(vec3(0.08, 0.14, 0.18), vec3(0.24, 0.30, 0.36), N.y * 0.5 + 0.5);\n  vec3 rimTint = mix(vec3(0.22, 0.74, 0.86), vCol, 0.65);\n  vec3 lit = vCol * (hemi + 0.80 * d1 + d2 + d3) * vAo + vec3(0.95, 0.98, 1.0) * spec + rimTint * (fresnel * 0.36);\n  float fog = clamp((length(vPos) - 13.0) * uDepthCue, 0.0, 0.48);\n  vec3 baseCol = mix(lit, vec3(0.03, 0.06, 0.09), fog);\n  vec3 glowCol = vCol * (0.64 + 0.44 * fresnel);\n  vec3 hdr = mix(baseCol, glowCol, uGlow);\n  float alphaOut = uGlow > 0.5 ? uAlpha : (uAlpha < 0.99 ? clamp(uAlpha * (0.58 + 1.15 * fresnel), 0.10, 0.94) : 1.0);\n  fragColor = vec4(aces(hdr), alphaOut);\n}";
 
   function compileShader(gl, type, src) {
     var sh = gl.createShader(type);
@@ -371,6 +440,8 @@
     this.target = [0, 0, 0];
     this.wireframe = false;
     this.quality = (opts && opts.quality) || "hd";
+    this.clearColor = (opts && opts.clearColor) || [0.028, 0.056, 0.084, 1.0];
+    this.active = true;
 
     var reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.autoSpin = opts && typeof opts.autoSpin === "boolean" ? (opts.autoSpin && !reduceMotion) : !reduceMotion;
@@ -509,6 +580,7 @@
   Viewer.prototype.setPlaying = function (flag) { this.playing = Boolean(flag); };
   Viewer.prototype.setSimSpeed = function (speed) { this.simSpeed = Math.max(0.1, Number(speed) || 1.0); };
   Viewer.prototype.resetSimTime = function () { this.simTime = 0; };
+  Viewer.prototype.setActive = function (flag) { this.active = Boolean(flag); };
   Viewer.prototype.setWireframe = function (flag) { this.wireframe = Boolean(flag); this.renderOnce(); };
   Viewer.prototype.getStats = function () { return Object.assign({}, this.stats); };
 
@@ -601,7 +673,7 @@
   Viewer.prototype._renderWebGL2 = function (w, h, view, proj) {
     var gl = this.gl;
     gl.viewport(0, 0, w, h);
-    gl.clearColor(0.028, 0.056, 0.084, 1.0);
+    gl.clearColor(this.clearColor[0], this.clearColor[1], this.clearColor[2], this.clearColor[3] == null ? 1.0 : this.clearColor[3]);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.useProgram(this.program);
@@ -626,7 +698,7 @@
     }
     if (this.vaoGlow.count > 0) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
-      gl.uniform1f(this.uGlow, 1.0); gl.uniform1f(this.uAlpha, 0.80);
+      gl.uniform1f(this.uGlow, 1.0); gl.uniform1f(this.uAlpha, 0.36);
       gl.bindVertexArray(this.vaoGlow.vao);
       gl.drawElements(mode, this.vaoGlow.count, gl.UNSIGNED_INT, 0);
       gl.depthMask(true); gl.disable(gl.BLEND); draws++;
@@ -638,7 +710,11 @@
   Viewer.prototype._renderFallback2D = function (w, h, view, proj) {
     var ctx = this.ctx2d;
     var grad = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.08, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
-    grad.addColorStop(0, "#0b1a24"); grad.addColorStop(1, "#050a10");
+    if (this.clearColor[0] < 0.02) {
+      grad.addColorStop(0, "#0b1128"); grad.addColorStop(1, "#040714");
+    } else {
+      grad.addColorStop(0, "#0b1a24"); grad.addColorStop(1, "#050a10");
+    }
     ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
     if (!this.mesh) { this.stats.drawCalls = 1; return; }
 
@@ -684,6 +760,10 @@
       if (!self._lastTs) self._lastTs = ts;
       var dt = Math.min(0.05, Math.max(0, (ts - self._lastTs) / 1000));
       self._lastTs = ts;
+      if (!self.active) {
+        self._raf = root.requestAnimationFrame(tick);
+        return;
+      }
       var dirty = false;
       if (self.autoSpin && !self._dragging) { self.yaw += dt * 0.34; dirty = true; }
       var didSim = false;

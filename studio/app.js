@@ -475,6 +475,212 @@
     });
   }
 
+  function initQuantumShowcase() {
+    var QShow = root.AqlQuantumShowcase;
+    var sec = $("#quantum-showcase-section");
+    var canvas = $("#qshow-canvas");
+    if (!QShow || !sec || !canvas) return;
+
+    var THEORY_CTRLS = [
+      { id: "barrier_ev", label: "Barrier Height V₀ (eV)", min: 1.0, max: 10.0, step: 0.25, unit: "eV", value: 4.5 },
+      { id: "energy_ev", label: "Particle Energy E (eV)", min: 0.4, max: 9.5, step: 0.1, unit: "eV", value: 3.1 },
+      { id: "coupling_theta", label: "Bell / Phase Angle θ (rad)", min: 0.05, max: 1.57, step: 0.05, unit: "rad", value: 0.7854 }
+    ];
+    var TURB_CTRLS = [
+      { id: "drive_amp", label: "Oscillatory Drive F₀", min: 0.2, max: 4.0, step: 0.1, unit: "", value: 1.8 },
+      { id: "temp_ratio", label: "Temp Ratio T / Tc", min: 0.05, max: 0.90, step: 0.05, unit: "", value: 0.35 },
+      { id: "vortex_count", label: "Quantized Vortices N_v", min: 4, max: 28, step: 2, unit: "", value: 12 }
+    ];
+
+    var qState = {
+      deck: "theory", id: "tunneling", filter: "all", quality: "hd",
+      theoryParams: { barrier_ev: 4.5, energy_ev: 3.1, coupling_theta: 0.7854 },
+      turbParams: { drive_amp: 1.8, temp_ratio: 0.35, vortex_count: 12 }
+    };
+    var qViewer = null, lastHudT = -1;
+
+    function activeParams() {
+      return qState.deck === "turbulence" ? qState.turbParams : qState.theoryParams;
+    }
+
+    function renderCardGrids() {
+      var thGrid = $("#qshow-theory-grid"), tbGrid = $("#qshow-turb-grid");
+      if (thGrid) {
+        thGrid.innerHTML = QShow.THEORY_EXHIBITS.map(function (ex) {
+          var act = (qState.deck === "theory" && qState.id === ex.id) ? " is-active" : "";
+          return "<button type='button' class='qshow-card" + act + "' style='--q-accent:" + esc(ex.accentHex) +
+            "' data-qshow-deck='theory' data-qshow-id='" + esc(ex.id) + "'>" +
+            ex.svgIcon + "<span class='qshow-card-title'>" + esc(ex.shortTitle) + "</span>" +
+            "<span class='qshow-card-chip'>" + esc(ex.badge) + "</span></button>";
+        }).join("");
+      }
+      if (tbGrid) {
+        tbGrid.innerHTML = QShow.TURBULENCE_EXHIBITS.map(function (ex) {
+          var act = (qState.deck === "turbulence" && qState.id === ex.id) ? " is-active" : "";
+          return "<button type='button' class='qshow-card" + act + "' style='--q-accent:" + esc(ex.accentHex) +
+            "' data-qshow-deck='turbulence' data-qshow-id='" + esc(ex.id) + "'>" +
+            ex.svgIcon + "<span class='qshow-card-title'>" + esc(ex.shortTitle) + "</span>" +
+            "<span class='qshow-card-chip'>" + esc(ex.badge) + "</span></button>";
+        }).join("");
+      }
+      sec.querySelectorAll("[data-qshow-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (qViewer) qViewer.setActive(true);
+          selectExhibit(btn.getAttribute("data-qshow-deck"), btn.getAttribute("data-qshow-id"), true);
+        });
+      });
+    }
+
+    function renderShowParams() {
+      var listEl = $("#qshow-params-list");
+      if (!listEl) return;
+      var ctrls = qState.deck === "turbulence" ? TURB_CTRLS : THEORY_CTRLS;
+      var pm = activeParams();
+      if ($("#qshow-params-title")) {
+        $("#qshow-params-title").textContent = qState.deck === "turbulence" ? "Superfluid Turbulence Parameters" : "Quantum Law Parameters";
+      }
+      listEl.innerHTML = ctrls.map(function (c) {
+        var val = pm[c.id] != null ? pm[c.id] : c.value;
+        return "<div class='param-row'><div class='param-label-row'><span>" + esc(c.label) + "</span><span class='param-val' id='qval-" +
+          esc(c.id) + "'>" + fmt(val, c.step < 0.1 ? 2 : 1) + (c.unit ? " " + esc(c.unit) : "") + "</span></div>" +
+          "<input class='range' type='range' min='" + c.min + "' max='" + c.max + "' step='" + c.step + "' value='" + val + "' data-qctrl='" + esc(c.id) + "'></div>";
+      }).join("");
+      listEl.querySelectorAll("input[data-qctrl]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          if (qViewer) qViewer.setActive(true);
+          var cid = inp.getAttribute("data-qctrl"), v = Number(inp.value);
+          activeParams()[cid] = v;
+          var sp = ctrls.filter(function (x) { return x.id === cid; })[0];
+          if ($("#qval-" + cid)) $("#qval-" + cid).textContent = fmt(v, sp && sp.step < 0.1 ? 2 : 1) + (sp && sp.unit ? " " + sp.unit : "");
+          evalAndDraw(false);
+        });
+      });
+    }
+
+    function updateLawHud(res, ex) {
+      if ($("#qshow-law-title")) $("#qshow-law-title").textContent = res.title;
+      if ($("#qshow-law-badge") && ex) {
+        $("#qshow-law-badge").textContent = ex.badge;
+        $("#qshow-law-badge").style.borderColor = ex.accentHex;
+      }
+      if ($("#qshow-law-formula")) $("#qshow-law-formula").textContent = res.formula;
+      if ($("#qshow-guide")) $("#qshow-guide").textContent = res.guide;
+      if ($("#qshow-invariants")) {
+        $("#qshow-invariants").innerHTML = (res.invariants || []).map(function (iv) {
+          return "<div class='qshow-inv-cell' style='--q-accent:" + esc(ex ? ex.accentHex : "#38bdf8") + "'>" +
+            "<div class='qshow-inv-label'>" + esc(iv.label) + "</div>" +
+            "<div class='qshow-inv-val'>" + esc(iv.value) + "</div>" +
+            "<div class='qshow-inv-unit'>" + esc(iv.unit) + "</div></div>";
+        }).join("");
+      }
+      if ($("#qshow-legend")) {
+        $("#qshow-legend").innerHTML = (res.legend || []).map(function (it) {
+          return "<span class='legend-item'><span class='legend-dot' style='background:" + esc(it.color) + "'></span>" + esc(it.label) + "</span>";
+        }).join("");
+      }
+    }
+
+    function evalAndDraw(resetCam, simT, hudOnly) {
+      if (!qViewer) return;
+      var t0 = typeof performance !== "undefined" ? performance.now() : 0;
+      var prefs = Core.getPrefs();
+      var b = qViewer.acquireBuilder();
+      var tm = simT == null ? qViewer.simTime : simT;
+      var res = QShow.buildShowcaseScene(b, qState.deck, qState.id, activeParams(), tm, prefs.okabe, qState.quality);
+      var buildMs = (typeof performance !== "undefined" ? performance.now() : 0) - t0;
+      if (resetCam) qViewer.setMesh(b, res.cameraHint, buildMs);
+      else qViewer.updateMesh(b, buildMs);
+      if ($("#qshow-perf-label")) $("#qshow-perf-label").textContent = fmt(buildMs, 2) + " ms";
+      if (!hudOnly || Math.abs(tm - lastHudT) >= 0.16) {
+        lastHudT = tm;
+        updateLawHud(res, QShow.findExhibit(qState.id));
+      }
+    }
+
+    function selectExhibit(deck, id, resetCam) {
+      var prevDeck = qState.deck;
+      qState.deck = deck || "theory";
+      qState.id = id || (qState.deck === "turbulence" ? "bec_cylinder" : "superposition");
+      lastHudT = -1;
+      renderCardGrids();
+      if (prevDeck !== qState.deck || !$("#qshow-params-list").children.length) renderShowParams();
+      evalAndDraw(resetCam !== false);
+    }
+
+    qViewer = new Mol3D.Viewer(canvas, {
+      clearColor: [0.014, 0.022, 0.052, 1.0],
+      quality: qState.quality,
+      onPick: function (hit) { if ($("#qshow-pick-readout")) $("#qshow-pick-readout").textContent = hit.label + (hit.meta ? " · " + hit.meta : ""); },
+      onStats: function (st) {
+        if ($("#qshow-mode-label")) $("#qshow-mode-label").textContent = st.mode;
+        if ($("#qshow-tri-label")) $("#qshow-tri-label").textContent = Number(st.triangles).toLocaleString() + " tris";
+      },
+      onSimTick: function (simT) {
+        if ($("#qshow-time-label")) $("#qshow-time-label").textContent = "t = " + simT.toFixed(2) + " fs";
+        evalAndDraw(false, simT, true);
+      }
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0]) qViewer.setActive(entries[0].isIntersecting);
+      }, { threshold: 0.05 });
+      io.observe(sec);
+    }
+
+    sec.querySelectorAll("[data-qshow-filter]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var f = tab.getAttribute("data-qshow-filter");
+        qState.filter = f;
+        sec.querySelectorAll("[data-qshow-filter]").forEach(function (el) {
+          var on = el.getAttribute("data-qshow-filter") === f;
+          el.classList.toggle("is-active", on);
+          el.setAttribute("aria-selected", String(on));
+        });
+        if ($("#qshow-deck-theory")) $("#qshow-deck-theory").hidden = (f === "turbulence");
+        if ($("#qshow-deck-turbulence")) $("#qshow-deck-turbulence").hidden = (f === "theory");
+        if (f === "theory" && qState.deck !== "theory") selectExhibit("theory", "tunneling", true);
+        else if (f === "turbulence" && qState.deck !== "turbulence") selectExhibit("turbulence", "bec_cylinder", true);
+      });
+    });
+
+    if ($("#qshow-quality-select")) $("#qshow-quality-select").addEventListener("change", function (e) {
+      qState.quality = e.target.value;
+      qViewer.setQuality(qState.quality);
+      evalAndDraw(false);
+    });
+    if ($("#qshow-play-btn")) $("#qshow-play-btn").addEventListener("click", function (e) {
+      qViewer.setActive(true);
+      qViewer.setPlaying(!qViewer.playing);
+      e.target.setAttribute("aria-pressed", String(qViewer.playing));
+      e.target.textContent = qViewer.playing ? "Pause Sim" : "Play Sim";
+    });
+    if ($("#qshow-speed-btn")) $("#qshow-speed-btn").addEventListener("click", function (e) {
+      var next = qViewer.simSpeed >= 1.9 ? 0.5 : (qViewer.simSpeed < 0.9 ? 1.0 : 2.0);
+      qViewer.setSimSpeed(next);
+      e.target.textContent = next.toFixed(1) + "x";
+    });
+    if ($("#qshow-spin-btn")) $("#qshow-spin-btn").addEventListener("click", function (e) {
+      qViewer.setAutoSpin(!qViewer.autoSpin);
+      e.target.setAttribute("aria-pressed", String(qViewer.autoSpin));
+    });
+    if ($("#qshow-wire-btn")) $("#qshow-wire-btn").addEventListener("click", function (e) {
+      qViewer.setWireframe(!qViewer.wireframe);
+      e.target.setAttribute("aria-pressed", String(qViewer.wireframe));
+    });
+    if ($("#qshow-reset-btn")) $("#qshow-reset-btn").addEventListener("click", function () { qViewer.resetCamera(); });
+    if ($("#qshow-reset-params")) $("#qshow-reset-params").addEventListener("click", function () {
+      qState.theoryParams = { barrier_ev: 4.5, energy_ev: 3.1, coupling_theta: 0.7854 };
+      qState.turbParams = { drive_amp: 1.8, temp_ratio: 0.35, vortex_count: 12 };
+      renderShowParams();
+      evalAndDraw(false);
+    });
+
+    renderShowParams();
+    selectExhibit("theory", "tunneling", true);
+    root.addEventListener("aql:prefs-changed", function () { evalAndDraw(false); });
+  }
+
   function init() {
     Core.buildChrome("index");
     if ($("#vault-count")) $("#vault-count").textContent = Core.getPackets().length + " packets";
@@ -505,6 +711,7 @@
     else selectEngine(sp.get("engine") || "quantum_dft", false);
 
     bindUi();
+    initQuantumShowcase();
     if (sp.get("tour") === "1" && $("#btn-tour")) $("#btn-tour").click();
     root.addEventListener("aql:prefs-changed", function () { renderOutputs(false); });
   }

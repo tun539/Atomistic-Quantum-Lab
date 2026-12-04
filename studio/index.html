@@ -22,6 +22,7 @@
         <span class="meta-chip">3D Catalog: <strong id="blueprint-chip-count">260 Models</strong></span>
         <span class="meta-chip">Vault: <strong id="vault-count">0 packets</strong></span>
         <a class="btn btn-sm btn-primary" href="tutorials.html">Beginner Katas ↗</a>
+        <a class="btn btn-sm btn-aurora" href="#quantum-showcase-section">Quantum &amp; Turbulence 3D ✦</a>
         <a class="btn btn-sm btn-cobalt" href="https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb" target="_blank" rel="noopener">Open Colab ↗</a>
       </div>
     </section>
@@ -164,6 +165,89 @@
         </div>
       </div>
     </section>
+
+    <section id="quantum-showcase-section" class="qshow-section" aria-label="Quantum Theory and Quantum Turbulence 3D Visual Showcase">
+      <div class="qshow-head">
+        <div>
+          <span class="qshow-eyebrow">Dedicated 3D Physics Gallery · Strict Conservation &amp; Spectral Laws</span>
+          <h2>Quantum Theory &amp; Quantum Turbulence — Interactive 3D Showcase</h2>
+          <p>Separated dark-aurora WebGL2 stage rendering all 9 foundational quantum mechanics laws and 4+1 quantized superfluid turbulence regimes with live differential equations, invariants &amp; continuous time evolution.</p>
+        </div>
+        <div class="qshow-deck-tabs" role="tablist" aria-label="Showcase Exhibit Decks">
+          <button type="button" class="qshow-tab is-active" data-qshow-filter="all" role="tab" aria-selected="true">All 14 Exhibits</button>
+          <button type="button" class="qshow-tab" data-qshow-filter="theory" role="tab" aria-selected="false">Quantum Theory (9)</button>
+          <button type="button" class="qshow-tab" data-qshow-filter="turbulence" role="tab" aria-selected="false">Quantum Turbulence (4+1)</button>
+        </div>
+      </div>
+
+      <div class="qshow-grid">
+        <div class="qshow-stage-col">
+          <div class="viewport-shell qshow-viewport-shell">
+            <canvas id="qshow-canvas" class="viewport-canvas qshow-canvas" aria-label="Interactive 3D Quantum Theory and Turbulence Showcase viewport"></canvas>
+            <div class="viewport-hud-top">
+              <div class="viewport-badge">
+                <strong id="qshow-mode-label">Initializing 3D…</strong>
+                <span class="mono" id="qshow-tri-label">0 tris</span>
+                <span class="mono" id="qshow-perf-label">0.0 ms</span>
+              </div>
+              <div class="viewport-controls">
+                <select id="qshow-quality-select" class="vp-select" aria-label="Showcase 3D Quality">
+                  <option value="ultra">Ultra PBR</option>
+                  <option value="hd" selected>HD Balanced</option>
+                  <option value="eco">Eco Fast</option>
+                </select>
+                <button type="button" class="vp-btn" id="qshow-play-btn" aria-pressed="true">Pause Sim</button>
+                <button type="button" class="vp-btn" id="qshow-speed-btn">1.0x</button>
+                <button type="button" class="vp-btn" id="qshow-spin-btn" aria-pressed="true">Spin</button>
+                <button type="button" class="vp-btn" id="qshow-wire-btn" aria-pressed="false">Wire</button>
+                <button type="button" class="vp-btn" id="qshow-reset-btn">Reset Cam</button>
+              </div>
+            </div>
+            <div class="viewport-hud-bottom">
+              <div class="pick-readout" id="qshow-pick-readout">Drag to orbit · Scroll to zoom · Click glowing cores</div>
+              <div class="pick-readout" id="qshow-time-label">t = 0.00 fs</div>
+            </div>
+          </div>
+
+          <div id="qshow-law-panel" class="qshow-law-panel">
+            <div class="qshow-law-top">
+              <h3 id="qshow-law-title">Quantum Barrier Tunneling</h3>
+              <span id="qshow-law-badge" class="qshow-badge">T + R = 1</span>
+            </div>
+            <div id="qshow-law-formula" class="qshow-formula-bar">T(E) = [1 + V₀² sinh²(κa) / (4E(V₀ - E))]⁻¹</div>
+            <div id="qshow-invariants" class="qshow-invariants-grid"></div>
+            <div id="qshow-legend" class="qshow-legend-strip"></div>
+            <p id="qshow-guide" class="qshow-guide"></p>
+          </div>
+        </div>
+
+        <div class="qshow-deck-col">
+          <div id="qshow-deck-theory" class="qshow-deck-group">
+            <div class="qshow-deck-head">
+              <h3>I. Quantum Theory — 9 Foundational Laws</h3>
+              <span>Superposition · Bell · Tunneling · Spin · Hilbert · Casimir</span>
+            </div>
+            <div id="qshow-theory-grid" class="qshow-theory-grid"></div>
+          </div>
+
+          <div id="qshow-deck-turbulence" class="qshow-deck-group">
+            <div class="qshow-deck-head">
+              <h3>II. Quantum Turbulence — 4+1 Superfluid Regimes</h3>
+              <span>Driven BEC · 3D Vortex Box · Kelvin Cusp · Vortex Funnel</span>
+            </div>
+            <div id="qshow-turb-grid" class="qshow-turb-grid"></div>
+          </div>
+
+          <div id="qshow-params-panel" class="qshow-params-panel">
+            <div class="qshow-deck-head">
+              <h3 id="qshow-params-title">Live Physical Law Parameters</h3>
+              <button type="button" class="vp-btn" id="qshow-reset-params">Defaults</button>
+            </div>
+            <div id="qshow-params-list" class="param-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="json-import-modal" class="aql-modal-backdrop" role="dialog" aria-modal="true" aria-label="Import Colab simulation JSON">
@@ -188,6 +272,7 @@
   <script>try{window.__AQL_BUNDLE__=JSON.parse(document.getElementById("aql-bundle-data").textContent);}catch(_e){window.__AQL_BUNDLE__={};}</script>
   <script src="studio_core.js"></script>
   <script src="mol3d_webgl.js"></script>
+  <script src="quantum_showcase_3d.js"></script>
   <script src="scene3d_200.js"></script>
   <script src="app.js"></script>
 </body>

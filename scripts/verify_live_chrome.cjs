@@ -582,6 +582,45 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     `);
     assert(tourRes.open, "Guided tour banner did not open");
     assert(tourRes.count >= 1 && tourRes.shaLen === 64, "Guided tour did not save SHA-256 evidence packet");
+
+    // Verify dedicated Quantum Theory (9) & Quantum Turbulence (4+1) 3D Showcase Section
+    const qShowRes = await evalJs(ws, `
+      const sec = document.getElementById("quantum-showcase-section");
+      if (sec) sec.scrollIntoView({ behavior: "instant", block: "start" });
+      await new Promise(r => setTimeout(r, 80));
+      const thCards = Array.from(document.querySelectorAll('#qshow-theory-grid [data-qshow-deck="theory"]'));
+      const tbCards = Array.from(document.querySelectorAll('#qshow-turb-grid [data-qshow-deck="turbulence"]'));
+      const seen = [];
+      for (const btn of thCards.concat(tbCards.slice(0, 4))) {
+        btn.click();
+        await new Promise(r => setTimeout(r, 35));
+        const ttl = document.getElementById("qshow-law-title").textContent;
+        const form = document.getElementById("qshow-law-formula").textContent;
+        const tris = document.getElementById("qshow-tri-label").textContent;
+        const inv = document.querySelectorAll("#qshow-invariants .qshow-inv-cell").length;
+        seen.push({ id: btn.getAttribute("data-qshow-id"), ttl, formLen: form.length, tris, inv });
+      }
+      const qc = document.getElementById("qshow-canvas");
+      const qDataLen = qc ? qc.toDataURL().length : 0;
+      const qT1 = document.getElementById("qshow-time-label").textContent;
+      await new Promise(r => setTimeout(r, 240));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const qT2 = document.getElementById("qshow-time-label").textContent;
+      return {
+        hasSec: Boolean(sec), thCount: thCards.length, tbCount: tbCards.length,
+        seen, qDataLen, qT1, qT2, qMoved: qT1 !== qT2
+      };
+    `);
+    assert(qShowRes.hasSec, "Missing #quantum-showcase-section");
+    assert(qShowRes.thCount === 9, `Expected 9 Quantum Theory cards, got ${qShowRes.thCount}`);
+    assert(qShowRes.tbCount === 5, `Expected 5 Quantum Turbulence cards, got ${qShowRes.tbCount}`);
+    assert(qShowRes.seen.length === 13, `Expected 13 flagship showcase exhibits clicked, got ${qShowRes.seen.length}`);
+    for (const s of qShowRes.seen) {
+      assert(s.formLen > 12 && s.inv >= 3 && !/^0\s+tris/.test(s.tris), `Showcase exhibit '${s.id}' incomplete: ${JSON.stringify(s)}`);
+    }
+    assert(qShowRes.qDataLen > 1200, `qshow-canvas appears blank (${qShowRes.qDataLen})`);
+    assert(qShowRes.qMoved, `Showcase simulation did not advance: '${qShowRes.qT1}' vs '${qShowRes.qT2}'`);
+
     await checkMobileWidth(ws, "index.html");
 
     // 2. Page 2: methods.html

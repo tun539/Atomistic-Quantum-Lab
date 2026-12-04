@@ -80,6 +80,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-primary:hover { background: var(--spruce-hover); color: #fff; }
 .btn-cobalt { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .btn-cobalt:hover { background: #0041ad; color: #fff; }
+.btn-aurora {
+  background: linear-gradient(120deg, #0ea5e9 0%, #8b5cf6 52%, #ec4899 100%);
+  border-color: #6366f1; color: #fff; font-weight: 600;
+}
+.btn-aurora:hover { filter: brightness(1.08); color: #fff; border-color: #a855f7; }
 .btn[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; font-family: var(--font-mono); font-size: 0.72rem; background: var(--surface-soft); }
 .tag {
@@ -294,17 +299,118 @@ html[data-beginner="1"] .beginner-callout { display: flex; }
 }
 .aql-footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
+/* Dedicated Quantum Theory & Turbulence Dark-Aurora 3D Showcase */
+.qshow-section {
+  margin-top: 26px; border-radius: var(--radius-lg); padding: 20px 22px;
+  background: linear-gradient(155deg, #050816 0%, #0a1026 52%, #070d1e 100%);
+  border: 1px solid rgba(99, 102, 241, 0.36); color: #f1f5f9;
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.24);
+}
+.qshow-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); margin-bottom: 16px;
+}
+.qshow-eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #38bdf8; margin-bottom: 4px;
+}
+.qshow-head h2 {
+  margin: 0 0 5px; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.75rem);
+  color: #f8fafc; line-height: 1.2;
+}
+.qshow-head p { margin: 0; max-width: 72ch; font-size: 0.89rem; color: #cbd5e1; }
+.qshow-deck-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.qshow-tab {
+  padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.75); color: #cbd5e1; font-size: 0.80rem; font-weight: 500; cursor: pointer;
+}
+.qshow-tab:hover { border-color: #38bdf8; color: #fff; }
+.qshow-tab.is-active {
+  background: linear-gradient(120deg, #0ea5e9, #8b5cf6 60%, #ec4899);
+  border-color: #a855f7; color: #fff; font-weight: 600;
+}
+.qshow-grid {
+  display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 18px; align-items: start;
+}
+.qshow-stage-col, .qshow-deck-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.qshow-viewport-shell {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at 50% 45%, #0d1638 0%, #040714 78%);
+}
+.qshow-canvas { height: 470px; }
+.qshow-law-panel, .qshow-deck-group, .qshow-params-panel {
+  border-radius: var(--radius-md); border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(10, 16, 36, 0.85); padding: 14px 16px; min-width: 0;
+}
+.qshow-law-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+}
+.qshow-law-top h3 { margin: 0; font-family: var(--font-serif); font-size: 1.08rem; color: #f8fafc; }
+.qshow-badge {
+  padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+  background: rgba(56, 189, 248, 0.16); color: #67e8f9; border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.qshow-formula-bar {
+  padding: 9px 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.84rem;
+  color: #fde047; background: #030712; border: 1px solid rgba(250, 204, 21, 0.28);
+  overflow-wrap: anywhere; margin-bottom: 10px;
+}
+.qshow-invariants-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.qshow-inv-cell {
+  border-radius: var(--radius-sm); padding: 7px 10px; background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.18); border-left: 3px solid var(--q-accent, #38bdf8); min-width: 0;
+}
+.qshow-inv-label { font-size: 0.72rem; color: #94a3b8; }
+.qshow-inv-val { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700; color: #f8fafc; }
+.qshow-inv-unit { font-size: 0.70rem; color: #38bdf8; }
+.qshow-legend-strip { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.77rem; color: #cbd5e1; margin-bottom: 7px; }
+.qshow-guide { margin: 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+.qshow-deck-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 10px;
+}
+.qshow-deck-head h3 { margin: 0; font-family: var(--font-serif); font-size: 1.00rem; color: #f8fafc; }
+.qshow-deck-head span { font-size: 0.74rem; color: #94a3b8; }
+.qshow-theory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.qshow-turb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qshow-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
+  padding: 9px 7px; border-radius: var(--radius-md); border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(4, 9, 24, 0.86); color: #e2e8f0; cursor: pointer; min-width: 0;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.qshow-card:hover { transform: translateY(-1px); border-color: var(--q-accent, #38bdf8); }
+.qshow-card.is-active {
+  border-color: var(--q-accent, #38bdf8);
+  box-shadow: 0 0 0 1px var(--q-accent, #38bdf8), 0 0 18px rgba(56, 189, 248, 0.28);
+  background: linear-gradient(180deg, rgba(15, 28, 60, 0.94), rgba(7, 13, 30, 0.96));
+}
+.qshow-card svg { width: 62px; height: 44px; flex-shrink: 0; }
+.qshow-card-title { font-size: 0.79rem; font-weight: 600; color: #f8fafc; line-height: 1.25; }
+.qshow-card-chip {
+  font-family: var(--font-mono); font-size: 0.67rem; padding: 2px 6px; border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14); color: #94a3b8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.qshow-card.is-active .qshow-card-chip { color: #fde047; background: rgba(250, 204, 21, 0.14); }
+.qshow-params-panel .param-label-row { color: #e2e8f0; }
+.qshow-params-panel .param-val { color: #38bdf8; }
+
 /* Responsive Breakpoints */
 @media (max-width: 1240px) { .engine-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1024px) {
-  .workbench { grid-template-columns: 1fr; }
+  .workbench, .qshow-grid { grid-template-columns: 1fr; }
   .model-explorer { grid-template-columns: 1fr; }
   .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .engine-rail { grid-template-columns: 1fr; }
-  .viewport-canvas { height: 340px; }
-  .kpi-strip, .comparison-ledger, .setup-grid, .blueprint-grid, .filter-bar, .mode-matrix-grid { grid-template-columns: 1fr; }
+  .qshow-section { padding: 14px 12px; }
+  .viewport-canvas, .qshow-canvas { height: 340px; }
+  .kpi-strip, .comparison-ledger, .setup-grid, .blueprint-grid, .filter-bar, .mode-matrix-grid, .qshow-invariants-grid { grid-template-columns: 1fr; }
+  .qshow-theory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qshow-turb-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .qshow-theory-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -564,6 +564,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "studio.css",
         "studio_core.js",
         "mol3d_webgl.js",
+        "quantum_showcase_3d.js",
         "scene3d_200.js",
         "app.js",
         "methods.js",

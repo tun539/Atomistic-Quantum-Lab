@@ -18,6 +18,7 @@ const expectedFiles = [
   "evidence.html",
   "tutorials.html",
   "mol3d_webgl.js",
+  "quantum_showcase_3d.js",
   "scene3d_200.js",
   "studio_core.js",
   "studio.css",

@@ -71,6 +71,32 @@ TURBULENCE_REGIMES = (
     "dark_soliton",
 )
 
+TURBULENCE_META: Dict[str, Dict[str, str]] = {
+    "vortex_box": {
+        "title": "3D Biot-Savart Quantized Vortex Filament Box",
+        "equation": "kappa = h / m,  E(k) ~ eps^(2/3) * k^(-5/3),  ell = L^(-1/2)",
+    },
+    "bec_cylinder": {
+        "title": "5-Stage Oscillatory Driven BEC Cylinder Cascade",
+        "equation": "i*hbar*dpsi/dt = (-hbar^2/(2m)*nabla^2 + V_trap + F0*sin(w*t)*z + g|psi|^2)*psi",
+    },
+    "vortex_funnel": {
+        "title": "Superfluid Irrotational Drain Vortex Funnel",
+        "equation": (
+            "psi(r,theta) = sqrt(rho_inf)*(r/sqrt(r^2+2*xi^2))*exp(i*n*theta),  "
+            "v_theta = n*kappa/(2*pi*r)"
+        ),
+    },
+    "kelvin_reconnection": {
+        "title": "Vortex Reconnection & Kelvin-Wave Glass Cube",
+        "equation": "delta(t) = A*sqrt(kappa*|t - t0|),  E_K(k) ~ k^(-3)",
+    },
+    "dark_soliton": {
+        "title": "Nonlinear GPE Dark Soliton & Phonon Train",
+        "equation": "psi(x,t) = sqrt(rho0)*[v/c_s + i*sqrt(1 - v^2/c_s^2)*tanh((x - v*t)/xi_v)]",
+    },
+}
+
 
 def transmission_coeff(energy_ev: float, barrier_ev: float, width_ang: float = 2.4) -> float:
     """Compute exact 1D rectangular barrier quantum transmission T(E, V0, a)."""
@@ -125,11 +151,13 @@ def run_quantum_phenomena(
     r_val = 1.0 - t_val
     bell = bell_entropy_concurrence(theta)
 
-    # Minimum uncertainty & squeezing product (in units of hbar)
+    # Minimum uncertainty & squeezing product (in units of hbar, >= 0.500 exactly)
     squeeze = 0.65 + 0.55 * abs(math.cos(theta))
-    delta_x = 0.5 * squeeze
-    delta_p = 0.5 / squeeze * math.sqrt(1.0 + 0.25 * (math.sin(theta) ** 2))
+    inv_sqrt2 = math.sqrt(0.5)
+    delta_x = inv_sqrt2 * squeeze
+    delta_p = (inv_sqrt2 / squeeze) * math.sqrt(1.0 + 0.25 * (math.sin(theta) ** 2))
     heisenberg_prod = delta_x * delta_p
+    chsh_val = 2.0 * math.sqrt(1.0 + bell["concurrence"] ** 2)
 
     # 1D scanning curve: Transmission T(E) and Reflection R(E) across incident energies
     e_grid = linspace(0.4, max(8.0, v0 + 2.5), 25)
@@ -178,10 +206,12 @@ def run_quantum_phenomena(
         },
         "metrics": {
             "phenomenon_title": PHENOMENA[mode]["title"],
+            "law_equation": PHENOMENA[mode]["equation"],
             "transmission_prob": round(t_val, 8),
             "reflection_prob": round(r_val, 8),
             "unitarity_err": round(abs((t_val + r_val) - 1.0), 12),
             "concurrence": round(bell["concurrence"], 7),
+            "chsh_parameter": round(chsh_val, 7),
             "entanglement_entropy_bits": round(bell["entropy_bits"], 7),
             "heisenberg_dx_dp_hbar": round(heisenberg_prod, 7),
             "ground_state_ev": -13.6057,
@@ -315,6 +345,8 @@ def run_quantum_turbulence(
         },
         "metrics": {
             "regime": reg,
+            "regime_title": TURBULENCE_META[reg]["title"],
+            "law_equation": TURBULENCE_META[reg]["equation"],
             "vortex_line_density": round(l_steady, 5),
             "kolmogorov_exponent": round(-5.0 / 3.0, 4),
             "kelvin_exponent": -3.0,

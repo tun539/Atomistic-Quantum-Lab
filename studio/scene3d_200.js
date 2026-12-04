@@ -57,8 +57,9 @@
   }
 
   /* ── 24 Procedural Physical & Quantum 3D Systems ─────────────────────── */
-  function buildSystem(b, sys, q, pal, t, p, bundle) {
+  function buildSystem(b, sys, q, pal, t, p, bundle, okabe) {
     var anchors = [];
+    if (b) b._qshowMeta = null;
     var nQ = (q && q[0]) || 2, lQ = (q && q[1]) || 1, mQ = (q && q[2]) || 0;
     var vib = 0.08 * Math.sin(t * 3.1 + mQ * 0.7);
     var i, j, ang, pt, pts, pairs;
@@ -287,6 +288,11 @@
       anchors = [[0, 0.15, 0], wp2];
     } else if (sys === "quantum_phenomena_lab") {
       var mode = ((p && p.phenomenon && PHEN_IDS.indexOf(p.phenomenon) >= 0) ? PHEN_IDS.indexOf(p.phenomenon) : nQ) % 13;
+      if (root.AqlQuantumShowcase) {
+        var qRes = root.AqlQuantumShowcase.buildPhenomenon(b, PHEN_IDS[mode], p, t, okabe, b.quality);
+        b._qshowMeta = qRes;
+        return qRes.anchors || [];
+      }
       if (mode === 0 || mode === 2 || mode === 3) {
         var v0 = p.barrier_ev || 4.5, e0 = p.energy_ev || 3.1, tr = T_tunnel(e0, v0);
         b.pushSurfaceGrid(28, 20, function (u, v) {
@@ -389,6 +395,11 @@
     } else {
       /* quantum_turbulence_lab (5 distinct vortex / BEC / reconnection / soliton regimes) */
       var regIdx = (p && p.regime && TURB_IDS.indexOf(p.regime) >= 0) ? TURB_IDS.indexOf(p.regime) : (nQ % 5);
+      if (root.AqlQuantumShowcase) {
+        var tRes = root.AqlQuantumShowcase.buildTurbulence(b, TURB_IDS[regIdx], p, t, okabe, b.quality);
+        b._qshowMeta = tRes;
+        return tRes.anchors || [];
+      }
       var fDrv = p.drive_amp || 1.8;
       if (regIdx === 0 || regIdx === 3) {
         b.pushWireBox(2.2, 2.2, 2.2, 0.032, [0.46, 0.62, 0.68], true);
@@ -475,7 +486,7 @@
 
     if (b) {
       if (b.reset) b.reset(options.quality || "hd");
-      var anchors = buildSystem(b, viz.sys, viz.q, pal, simT, p || {}, options.bundle || {});
+      var anchors = buildSystem(b, viz.sys, viz.q, pal, simT, p || {}, options.bundle || {}, okabe);
       if (options.showOverlay !== false) addOverlay(b, viz.ov, anchors, viz.q, pal, simT);
     }
     var buildMs = (typeof performance !== "undefined" ? performance.now() : 0) - t0;
@@ -655,6 +666,10 @@
       { color: pal.hb, label: "Conjugate Phase / Secondary Species" },
       { color: pal.hg, label: "Active Overlay (" + viz.ov.replace(/_/g, " ") + ")" }
     ];
+    if (b && b._qshowMeta) {
+      if (b._qshowMeta.legend && b._qshowMeta.legend.length) legend = b._qshowMeta.legend;
+      if (b._qshowMeta.cameraHint) cam = b._qshowMeta.cameraHint;
+    }
 
     return {
       mesh: b,
