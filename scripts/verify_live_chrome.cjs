@@ -271,12 +271,22 @@ async function launchChrome(chromeBin, debugPort, disableWebgl) {
   if (disableWebgl) {
     args.push("--disable-webgl", "--disable-webgl2");
   } else {
-    args.push("--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=swiftshader-webgl");
+    args.push(
+      "--enable-webgl",
+      "--ignore-gpu-blocklist",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    );
   }
 
-  const proc = spawn(chromeBin, args, { stdio: "ignore" });
+  const proc = spawn(chromeBin, args, { stdio: ["ignore", "ignore", "pipe"] });
+  let errBuf = "";
+  proc.stderr.on("data", (d) => {
+    if (errBuf.length < 4000) errBuf += d.toString();
+  });
   let targets = null;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
     await new Promise((r) => setTimeout(r, 150));
     try {
       const list = await fetchJson(`http://127.0.0.1:${debugPort}/json/list`);
@@ -289,7 +299,7 @@ async function launchChrome(chromeBin, debugPort, disableWebgl) {
   }
   if (!targets) {
     proc.kill();
-    throw new Error("Chrome CDP endpoint failed to respond");
+    throw new Error("Chrome CDP endpoint failed to respond: " + errBuf.trim());
   }
   return { proc, page: targets, userDir };
 }
