@@ -1,0 +1,16 @@
+{
+  "name": "Atomistic Quantum Lab (Cloud Dry-Lab + Jupyter)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "pip install -e \".[dev,ml]\"",
+  "forwardPorts": [8888, 8080],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"]
+    }
+  }
+}

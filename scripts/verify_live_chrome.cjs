@@ -37,6 +37,7 @@ const ALLOWED_EXTERNAL_PREFIXES = [
   "https://tun539.github.io/Atomistic-Quantum-Lab",
   "https://tun539.github.io/Atomistic-Machine-Learning-for-Computational-Chemistry",
   "https://colab.research.google.com/github/tun539/",
+  "https://codespaces.new/tun539/",
   "https://www.python.org/",
   "https://docs.astral.sh/",
   "https://pytorch.org/",
@@ -447,7 +448,8 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       const spinInit = document.getElementById("vp-spin-btn").getAttribute("aria-pressed");
       const playInit = document.getElementById("vp-play-btn").getAttribute("aria-pressed");
       const tm1 = document.getElementById("vp-time-label").textContent;
-      await new Promise(r => setTimeout(r, 240));
+      await new Promise(r => setTimeout(r, 260));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const tm2 = document.getElementById("vp-time-label").textContent;
 
       // Turning Auto-Spin OFF must keep live simulation advancing
@@ -456,7 +458,8 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       document.getElementById("vp-speed-btn").click();
       const speedText = document.getElementById("vp-speed-btn").textContent;
       const tm3 = document.getElementById("vp-time-label").textContent;
-      await new Promise(r => setTimeout(r, 180));
+      await new Promise(r => setTimeout(r, 220));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const tm4 = document.getElementById("vp-time-label").textContent;
 
       // Turning Play OFF pauses sim while Auto-Spin can be restored
@@ -490,7 +493,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       document.querySelector('[data-engine="quantum_phenomena"]').click();
       await new Promise(r => setTimeout(r, 60));
       const qTiles = Array.from(document.querySelectorAll('#mode-matrix-panel [data-qmode]'));
-      for (const idx of [1, 3, 7, 8]) {
+      for (const idx of [1, 3, 9, 12]) {
         if (qTiles[idx]) {
           qTiles[idx].click();
           await new Promise(r => setTimeout(r, 35));
@@ -506,20 +509,47 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       const tTiles = Array.from(document.querySelectorAll('#mode-matrix-panel [data-qmode]'));
       if (tTiles[1]) tTiles[1].click();
       await new Promise(r => setTimeout(r, 45));
-      if (tTiles[2]) tTiles[2].click();
+      if (tTiles[3]) tTiles[3].click();
       await new Promise(r => setTimeout(r, 45));
+
+      const modelCount = document.querySelectorAll('#model-select option').length;
+      const mTitle1 = document.getElementById('active-model-title').textContent;
+      const mGuide1 = document.getElementById('viz-guide-text').textContent;
+      document.getElementById('model-next-btn').click();
+      await new Promise(r => setTimeout(r, 50));
+      const mTitle2 = document.getElementById('active-model-title').textContent;
+      const mGuide2 = document.getElementById('viz-guide-text').textContent;
+
+      document.getElementById('vp-quality-select').value = 'ultra';
+      document.getElementById('vp-quality-select').dispatchEvent(new Event('change'));
+      await new Promise(r => setTimeout(r, 40));
+      document.getElementById('vp-quality-select').value = 'hd';
+      document.getElementById('vp-quality-select').dispatchEvent(new Event('change'));
+      await new Promise(r => setTimeout(r, 40));
+      document.getElementById('vp-overlay-btn').click();
+      const overlayOff = document.getElementById('vp-overlay-btn').getAttribute('aria-pressed');
+      document.getElementById('vp-overlay-btn').click();
+      const perfLabel = document.getElementById('vp-perf-label').textContent;
 
       const ghHref = document.getElementById('aql-btn-github').getAttribute('href');
       document.getElementById('aql-btn-setup').click();
       const setupOpen = document.getElementById('aql-setup-modal').classList.contains('is-open');
       document.getElementById('aql-setup-close').click();
 
-      return { count: titles.length, qTileCount: qTiles.length, tTileCount: tTiles.length, qTm1, qTm2, qMoved: qTm1 !== qTm2, ghHref, setupOpen };
+      return {
+        count: titles.length, qTileCount: qTiles.length, tTileCount: tTiles.length,
+        qTm1, qTm2, qMoved: qTm1 !== qTm2, ghHref, setupOpen,
+        modelCount, modelSwitched: mTitle1 !== mTitle2 && mGuide1 !== mGuide2,
+        overlayOff, perfLabel
+      };
     `);
     assert(errors.length === 0, `Console/runtime errors before engineSwitchOk assert:\n${errors.join("\n")}`);
     assert(engineSwitchOk.count === 9, "Engine switching did not traverse all 9 engines");
-    assert(engineSwitchOk.qTileCount === 9, `Expected 9 quantum phenomenon tiles, got ${engineSwitchOk.qTileCount}`);
-    assert(engineSwitchOk.tTileCount === 3, `Expected 3 turbulence regime tiles, got ${engineSwitchOk.tTileCount}`);
+    assert(engineSwitchOk.qTileCount === 13, `Expected 13 quantum phenomenon tiles, got ${engineSwitchOk.qTileCount}`);
+    assert(engineSwitchOk.tTileCount === 5, `Expected 5 turbulence regime tiles, got ${engineSwitchOk.tTileCount}`);
+    assert(engineSwitchOk.modelCount === 200, `Expected 200 3D models in selector, got ${engineSwitchOk.modelCount}`);
+    assert(engineSwitchOk.modelSwitched, "Next button did not update active 3D model title and guide");
+    assert(engineSwitchOk.overlayOff === "false", "Overlay toggle failed");
     assert(engineSwitchOk.qMoved, `Quantum Theory 3D animation did not tick forward: '${engineSwitchOk.qTm1}' vs '${engineSwitchOk.qTm2}'`);
     assert(engineSwitchOk.ghHref.includes("github.com/tun539/"), `Missing user GitHub link: ${engineSwitchOk.ghHref}`);
     assert(engineSwitchOk.setupOpen, "Setup & Tools modal did not open");
@@ -566,7 +596,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         return { cards, cmpRows, links };
       `);
       const badLinks = (mInfo.links || []).filter(h => /^https?:/i.test(h) && !isAllowedUrl(h));
-      assert(mInfo.cards === 199, `Expected 199 method cards, got ${mInfo.cards}`);
+      assert(mInfo.cards === 200, `Expected 200 method cards, got ${mInfo.cards}`);
       assert(mInfo.cmpRows >= 4, "Side-by-side compare table did not populate");
       assert(badLinks.length === 0, `Forbidden outbound links on methods.html: ${badLinks.join(",")}`);
       await checkMobileWidth(ws, "methods.html");
@@ -613,12 +643,12 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       assert(eInfo.oracles === 9, `Expected 9 oracle rows, got ${eInfo.oracles}`);
       assert(eInfo.copilot > 40, "AI Copilot recommendation output missing");
       assert(eInfo.vault >= 1, "SHA-256 evidence vault empty after tour");
-      assert(eInfo.colabs === 6, `Expected 6 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
+      assert(eInfo.colabs === 8, `Expected 8 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
       await checkMobileWidth(ws, "evidence.html");
     }
 
     assert(errors.length === 0, `Console/runtime errors detected:\n${errors.join("\n")}`);
-    return { mode: idxInfo.mode, tris: idxInfo.tris, errors: 0 };
+    return { mode: idxInfo.mode, tris: idxInfo.tris, buildMs: engineSwitchOk.perfLabel, errors: 0 };
   } finally {
     ws.close();
     proc.kill();

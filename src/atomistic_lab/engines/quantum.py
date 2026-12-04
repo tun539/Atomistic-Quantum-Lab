@@ -1,5 +1,6 @@
 """Quantum chemistry (STO-3G H2 FCI/RHF/VQE/Neural-XC) and MQB vibronic dynamics engines."""
 
+import functools
 import math
 from typing import Any, Dict, List, Tuple
 
@@ -26,6 +27,7 @@ def _boys0(t: float) -> float:
     return 0.5 * math.sqrt(math.pi / t) * math.erf(math.sqrt(t))
 
 
+@functools.lru_cache(maxsize=1)
 def _normalized_sto3g_coeffs() -> List[float]:
     """Return primitive contraction coefficients normalized for unit self-overlap."""
     norms = [(2.0 * a / math.pi) ** 0.75 for a in _STO3G_ALPHAS]
@@ -38,8 +40,10 @@ def _normalized_sto3g_coeffs() -> List[float]:
     return [_STO3G_COEFFS[i] * norms[i] * inv_sqrt for i in range(3)]
 
 
-def solve_h2_sto3g(r_ang: float) -> Dict[str, Any]:
-    """Solve exact contracted STO-3G H2 RHF and FCI at bond length ``r_ang``."""
+@functools.lru_cache(maxsize=256)
+def _solve_h2_sto3g_cached(r_key: float) -> Dict[str, Any]:
+    """Solve exact contracted STO-3G H2 RHF and FCI at cached bond length."""
+    r_ang = r_key
     r_bohr = max(0.4, float(r_ang)) / BOHR_TO_ANG
     centers = (-0.5 * r_bohr, 0.5 * r_bohr)
     c_norm = _normalized_sto3g_coeffs()
@@ -150,6 +154,11 @@ def solve_h2_sto3g(r_ang: float) -> Dict[str, Any]:
         "mo_c": mo_c,
         "c_norm": c_norm,
     }
+
+
+def solve_h2_sto3g(r_ang: float) -> Dict[str, Any]:
+    """Return exact contracted STO-3G H2 RHF and FCI results (LRU cached)."""
+    return _solve_h2_sto3g_cached(round(float(r_ang), 6))
 
 
 def _uccsd_vqe(h11: float, h22: float, h12: float, steps: int) -> Tuple[float, List[Dict[str, float]]]:

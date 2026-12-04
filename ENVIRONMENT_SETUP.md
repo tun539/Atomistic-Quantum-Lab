@@ -18,7 +18,7 @@ Install these standard runtime tools first before setting up local execution or 
 | **Python** | `3.10`, `3.11`, or `3.12` | https://www.python.org/downloads/ | Runs all 9 physics engines, CLI (`aql`), and MCP server (`aql-mcp`) |
 | **uv** *(fast installer)* | Latest | https://docs.astral.sh/uv/ | 10x faster `.venv` creation & reproducible dependency sync |
 | **PyTorch** | `>=2.2` | https://pytorch.org/ | Runs GPU/CPU Neural-XC, VQE autograd, Committee UQ & REINFORCE notebooks |
-| **JupyterLab** | `>=4.0` | https://jupyter.org/ | Runs all 6 local/interactive `.ipynb` notebooks under `notebooks/` |
+| **JupyterLab** | `>=4.0` | https://jupyter.org/ | Runs all 8 local/interactive `.ipynb` notebooks under `notebooks/` |
 | **Node.js** | `20+ LTS` | https://nodejs.org/ | Runs Web bundle checks (`tests/test_web.cjs`) and Chrome CDP E2E tests |
 | **Google Chrome** | Latest | https://www.google.com/chrome/ | Verifies WebGL2 hardware shaders and 2D software canvas fallback |
 | **Git** | Latest | https://git-scm.com/downloads | Clone & sync from `tun539/Atomistic-Quantum-Lab` |

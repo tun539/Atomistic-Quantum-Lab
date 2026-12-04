@@ -448,6 +448,10 @@ PILLARS: List[Dict[str, Any]] = [
                     "spin",
                     "hilbert",
                     "virtual_particles",
+                    "chern_hall",
+                    "majorana_chain",
+                    "floquet_polariton",
+                    "transmon_qubit",
                 ),
             },
             {
@@ -501,7 +505,13 @@ PILLARS: List[Dict[str, Any]] = [
                 "label": "Turbulence Visualization Regime",
                 "type": "choice",
                 "default": "vortex_box",
-                "choices": ("vortex_box", "bec_cylinder", "vortex_funnel"),
+                "choices": (
+                    "vortex_box",
+                    "bec_cylinder",
+                    "vortex_funnel",
+                    "kelvin_reconnection",
+                    "dark_soliton",
+                ),
             },
             {
                 "name": "drive_amp",

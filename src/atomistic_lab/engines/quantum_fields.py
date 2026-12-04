@@ -45,9 +45,31 @@ PHENOMENA: Dict[str, Dict[str, str]] = {
         "title": "Vacuum Zero-Point Fluctuations & Casimir Cage",
         "equation": "Delta_E * Delta_t >= hbar / 2,  u_C(d) ~ -d^-4",
     },
+    "chern_hall": {
+        "title": "Quantum Hall & Chiral Chern Edge States",
+        "equation": "sigma_xy = C * e^2 / h,  C in Z",
+    },
+    "majorana_chain": {
+        "title": "Topological Majorana Kitaev Zero-Mode Chain",
+        "equation": "H_K = sum(-t c_i^dag c_{i+1} + Delta c_i c_{i+1} + h.c.)",
+    },
+    "floquet_polariton": {
+        "title": "Driven Floquet Polariton Time-Crystal",
+        "equation": "U(T) |psi(0)> = exp(-i*H_eff*T) |psi(0)>,  T_obs = 2*T_drive",
+    },
+    "transmon_qubit": {
+        "title": "Superconducting Transmon Qubit Cavity QED",
+        "equation": "H_JC = w_r a^dag a + 0.5*w_q sigma_z + g*(a^dag sigma_- + a sigma_+)",
+    },
 }
 
-TURBULENCE_REGIMES = ("vortex_box", "bec_cylinder", "vortex_funnel")
+TURBULENCE_REGIMES = (
+    "vortex_box",
+    "bec_cylinder",
+    "vortex_funnel",
+    "kelvin_reconnection",
+    "dark_soliton",
+)
 
 
 def transmission_coeff(energy_ev: float, barrier_ev: float, width_ang: float = 2.4) -> float:

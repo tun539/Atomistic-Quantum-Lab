@@ -137,12 +137,27 @@
       return;
     }
 
+    var PAL_HEX = ["#0b5d4b", "#0053d6", "#17a875", "#7a5ceb", "#e68524", "#0fb8c7", "#d14794", "#57bd47"];
+    function miniSvg3d(r) {
+      var viz = r.viz3d || {};
+      var col = PAL_HEX[(viz.pal || 0) % PAL_HEX.length];
+      var sys = viz.sys || "";
+      var shape = sys.indexOf("quantum") >= 0
+        ? "<circle cx='18' cy='18' r='12' fill='none' stroke='" + col + "' stroke-width='2' stroke-dasharray='4 2'/><ellipse cx='18' cy='18' rx='11' ry='5' fill='" + col + "' fill-opacity='0.35'/>"
+        : (sys.indexOf("fcc") >= 0 || sys.indexOf("perovskite") >= 0 || sys.indexOf("diamond") >= 0
+          ? "<rect x='8' y='8' width='20' height='20' rx='3' fill='none' stroke='" + col + "' stroke-width='2'/><circle cx='18' cy='18' r='4.5' fill='" + col + "'/>"
+          : "<circle cx='12' cy='18' r='4.5' fill='" + col + "'/><circle cx='24' cy='18' r='4.5' fill='#0053d6'/><line x1='16' y1='18' x2='20' y2='18' stroke='#64748b' stroke-width='2.5'/>");
+      return "<svg width='36' height='36' viewBox='0 0 36 36' style='background:#070d14;border-radius:7px;flex-shrink:0;'>" + shape + "</svg>";
+    }
+
     var repoUrl = (bundle.repo && bundle.repo.url) || "https://github.com/tun539/Atomistic-Quantum-Lab";
+    var llmNbHref = "https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb";
     grid.innerHTML = items.map(function (r) {
       var checked = ids.indexOf(r.id) !== -1 ? " checked" : "";
-      var launchHref = "index.html?engine=" + encodeURIComponent(r.engine) + "&method=" + encodeURIComponent(r.name);
+      var launchHref = "index.html?model=" + encodeURIComponent(r.id);
       var nbFile = r.notebook_track || "Atomistic_Quantum_Lab_Quickstart.ipynb";
       var colabHref = "https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/" + encodeURIComponent(nbFile);
+      var viz = r.viz3d || {};
       var tagHtml = (r.tags || []).map(function (tg) {
         return "<span class='tag'>" + esc(tg) + "</span>";
       }).join("");
@@ -150,26 +165,31 @@
         "<article class='blueprint-card' data-id='" + esc(r.id) + "'>" +
         "  <div>" +
         "    <div class='blueprint-card-head'>" +
-        "      <div>" +
-        "        <h3 class='blueprint-name'>" + esc(r.name) + "</h3>" +
-        "        <div class='blueprint-sub'>" + esc(ENGINE_LABELS[r.engine] || r.engine) + " · " + esc(r.subsection) + "</div>" +
+        "      <div style='display:flex;gap:10px;align-items:center;'>" +
+        miniSvg3d(r) +
+        "        <div>" +
+        "          <h3 class='blueprint-name'>" + esc(r.name) + "</h3>" +
+        "          <div class='blueprint-sub'>" + esc(ENGINE_LABELS[r.engine] || r.engine) + " · " + esc(viz.scale || "3.2 A") + "</div>" +
+        "        </div>" +
         "      </div>" +
         "      <span class='tag'>" + esc(r.category) + "</span>" +
         "    </div>" +
         "    <p class='blueprint-focus'>" + esc(r.focus) + "</p>" +
+        (viz.guide ? "<p class='blueprint-focus' style='margin-top:6px;color:var(--spruce);font-size:0.80rem;'><strong>3D Guide:</strong> " + esc(viz.guide) + "</p>" : "") +
         "    <div class='blueprint-diff'>" +
         "      <div class='gap-line'><strong>Legacy Bug / Gap:</strong> " + esc(r.legacy_gap) + "</div>" +
         "      <div class='upg-line'><strong>Fixed &amp; Hosted in tun539:</strong> " + esc(r.sovereign_upgrade) + "</div>" +
         "    </div>" +
         "  </div>" +
         "  <div>" +
-        "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>CLI: aql run " + esc(r.engine) + "</span>" + tagHtml + "</div>" +
+        "    <div class='tag-row' style='margin-bottom:8px;'><span class='tag'>aql model \"" + esc(r.name) + "\" --agent</span>" + tagHtml + "</div>" +
         "    <div class='blueprint-foot'>" +
         "      <label class='compare-check'><input type='checkbox' class='js-compare' data-id='" + esc(r.id) + "'" + checked + "> Compare</label>" +
-        "      <div style='display:flex;gap:6px;flex-wrap:wrap;'>" +
+        "      <div style='display:flex;gap:5px;flex-wrap:wrap;'>" +
         "        <a class='btn btn-sm' href='" + esc(colabHref) + "' target='_blank' rel='noopener'>Colab ↗</a>" +
+        "        <a class='btn btn-sm' href='" + esc(llmNbHref) + "' target='_blank' rel='noopener'>LLM ↗</a>" +
         "        <a class='btn btn-sm' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Repo ↗</a>" +
-        "        <a class='btn btn-sm btn-primary' href='" + esc(launchHref) + "'>Open 3D</a>" +
+        "        <a class='btn btn-sm btn-primary' href='" + esc(launchHref) + "'>Launch 3D</a>" +
         "      </div>" +
         "    </div>" +
         "  </div>" +

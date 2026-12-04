@@ -25,17 +25,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install, lint, unit-test & verify 7 engines
+      - name: Install, lint, unit-test & verify 9 engines + 200 models
         run: |
           pip install -e ".[dev]"
           ruff check .
           pytest -q
           aql map --agent
           aql engines --agent
-          aql run quantum_dft --agent
-          aql run qmmm_bio --agent
-          aql run quantum_phenomena --agent
-          aql run quantum_turbulence --agent
+          aql model MACE --agent
+          aql benchmark --agent
           aql optimize all --agent
           aql recommend battery --agent
           python notebooks/verify_notebooks.py
@@ -50,10 +48,30 @@ jobs:
           cache: pip
       - name: Install 7 scientific oracles
         run: pip install -e . -r evidence/requirements.txt
-      - name: Run 9-oracle science parity & notebook suite verification
+      - name: Run 9-oracle science parity verification
         run: |
           python evidence/verify_science.py
-          python notebooks/verify_notebooks.py
+
+  cloud-notebooks-ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU PyTorch, NumPy & Matplotlib for Cloud ML/DL/RL execution
+        run: |
+          pip install -e .
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy scipy matplotlib nbformat
+      - name: Execute all 8 Colab/Jupyter/LLM notebooks end-to-end
+        run: |
+          python notebooks/verify_notebooks.py --execute-all --out cloud_notebooks_report.json
+      - name: Upload Cloud Notebook Execution Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-notebooks-report
+          path: cloud_notebooks_report.json
 
   web-and-browser:
     runs-on: ubuntu-latest
@@ -65,7 +83,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Build static WebGL2 studio & run JS + Chrome CDP tests
+      - name: Build static WebGL2 200-model studio & run JS + Chrome CDP tests
         run: |
           pip install -e .
           python scripts/build_site.py --out _site
@@ -83,7 +101,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [core-fast, science-verifiers, web-and-browser]
+    needs: [core-fast, science-verifiers, cloud-notebooks-ml, web-and-browser]
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -7,6 +7,7 @@ import os
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from urllib.parse import quote
 
 from atomistic_lab.registry import CATEGORIES, LIVE_URL, REPO_SLUG, REPO_URL
 
@@ -41,12 +42,27 @@ def load_blueprints(force_reload: bool = False) -> Tuple[Dict[str, Any], List[Di
         path = _resolve_blueprints_file()
         with path.open("r", encoding="utf-8") as handle:
             raw = json.load(handle)
+        engine_defaults = raw.get("engine_defaults", {})
+        records: List[Dict[str, Any]] = []
+        for entry in raw.get("blueprints", []):
+            rec = dict(entry)
+            edef = engine_defaults.get(rec.get("engine", ""), {})
+            rec.setdefault("legacy_gap", edef.get("legacy_gap", ""))
+            rec.setdefault("sovereign_upgrade", edef.get("sovereign_upgrade", ""))
+            rec.setdefault("sovereign_repo", edef.get("sovereign_repo", REPO_SLUG))
+            rec.setdefault(
+                "notebook_track", edef.get("notebook_track", "Atomistic_Quantum_Lab_Quickstart.ipynb")
+            )
+            rec.setdefault("categories", [rec.get("category", "")])
+            rec.setdefault("sections", [rec.get("subsection", "")])
+            records.append(rec)
         meta = {
-            "schema": raw.get("schema", "aql-blueprints/1"),
+            "schema": raw.get("schema", "aql-blueprints/2"),
             "owner": raw.get("owner", "tun539"),
-            "total": raw.get("total", len(raw.get("blueprints", []))),
+            "total": len(records),
+            "unique_3d_models": raw.get("unique_3d_models", len(records)),
+            "engine_defaults": engine_defaults,
         }
-        records = list(raw.get("blueprints", []))
         _BLUEPRINTS_CACHE = (meta, records)
         _INDEX_CACHE = build_index(records)
     return _BLUEPRINTS_CACHE
@@ -56,7 +72,9 @@ def build_index(records: Sequence[Dict[str, Any]]) -> Dict[str, Set[int]]:
     """Build an inverted token-to-record-index map across all blueprint fields."""
     index: Dict[str, Set[int]] = {}
     for idx, rec in enumerate(records):
+        viz = rec.get("viz3d") or {}
         chunks = [
+            rec.get("id", ""),
             rec.get("name", ""),
             rec.get("category", ""),
             rec.get("subsection", ""),
@@ -64,8 +82,9 @@ def build_index(records: Sequence[Dict[str, Any]]) -> Dict[str, Set[int]]:
             rec.get("focus", ""),
             rec.get("legacy_gap", ""),
             rec.get("sovereign_upgrade", ""),
-            " ".join(rec.get("categories", [])),
-            " ".join(rec.get("sections", [])),
+            viz.get("sys", ""),
+            viz.get("ov", ""),
+            viz.get("guide", ""),
             " ".join(rec.get("tags", [])),
         ]
         for tok in _tokenize(" ".join(chunks)):
@@ -142,6 +161,42 @@ def search_blueprints(
         "returned": len(sliced),
         "items": sliced,
     }
+
+
+def agent_card(rec: Dict[str, Any]) -> Dict[str, Any]:
+    """Return a compact (<250-token) JSON card for LLM agents and CLI ``aql model``."""
+    nb = rec.get("notebook_track", "Atomistic_Quantum_Lab_Quickstart.ipynb")
+    colab_base = f"https://colab.research.google.com/github/{REPO_SLUG}/blob/main/notebooks/"
+    return {
+        "schema": "aql-model/1",
+        "id": rec["id"],
+        "name": rec["name"],
+        "engine": rec["engine"],
+        "category": rec["category"],
+        "subsection": rec["subsection"],
+        "focus": rec["focus"],
+        "viz3d": rec.get("viz3d", {}),
+        "notebook_track": nb,
+        "colab_url": f"{colab_base}{quote(nb)}",
+        "explorer_3d_colab": f"{colab_base}07_200_3D_Quantum_Models_Visual_Explorer.ipynb",
+        "live_3d_url": f"{LIVE_URL}?model={quote(rec['id'])}",
+        "cli_cmd": f"aql run {rec['engine']} --agent",
+    }
+
+
+def get_blueprint(query_or_id: str) -> Dict[str, Any]:
+    """Resolve one blueprint by exact ID, exact name, or best keyword match."""
+    _, records = load_blueprints()
+    key = str(query_or_id).strip().lower()
+    if not key:
+        raise ValueError("Model identifier or name cannot be empty.")
+    for rec in records:
+        if rec["id"].lower() == key or rec["name"].lower() == key:
+            return rec
+    hits = search_blueprints(q=query_or_id, limit=1)["items"]
+    if hits:
+        return hits[0]
+    raise KeyError(f"No method blueprint matched '{query_or_id}'.")
 
 
 def taxonomy_tree(records: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:

@@ -149,14 +149,14 @@ def build_blueprints_payload() -> Dict[str, Any]:
     try:
         import atomistic_lab.method_matrix as mm  # type: ignore
 
-        for fn_name in ("build_method_matrix", "load_method_matrix", "get_method_matrix"):
-            fn = getattr(mm, fn_name, None)
-            if callable(fn):
-                res = fn()
-                if isinstance(res, dict) and res.get("records"):
-                    return res
+        meta, hydrated = mm.load_blueprints(force_reload=True)
+        if hydrated:
+            records = hydrated
+            unique_3d = meta.get("unique_3d_models", len(records))
+        else:
+            unique_3d = len(records)
     except Exception:
-        pass
+        unique_3d = raw.get("unique_3d_models", len(records))
 
     categories = sorted({c for r in records for c in (r.get("categories") or [r.get("category")]) if c})
     subsections = sorted({s for r in records for s in (r.get("sections") or [r.get("subsection")]) if s})
@@ -179,6 +179,7 @@ def build_blueprints_payload() -> Dict[str, Any]:
 
     return {
         "total": len(records),
+        "unique3dModels": unique_3d,
         "taxonomy": {
             "categories": categories,
             "subsections": subsections,
@@ -285,17 +286,17 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         f"- Revision: {bundle['repo']['revision']}",
         (
             f"- Method Blueprints: {bundle['blueprints']['total']} "
-            f"across {len(pillars)} sovereign engines"
+            f"unique 3D models across {len(pillars)} sovereign engines & 8 Colab/Jupyter/LLM notebooks"
         ),
         "",
         "## Studio Pages",
         (
             f"- [3D Simulation Studio]({LIVE_URL}index.html): "
-            "Hardware WebGL2 9-engine workbench (7 atomistic + 9 quantum phenomena + quantum turbulence)"
+            "Hardware WebGL2 PBR workbench covering all 200 unique 3D models & 9 physics engines"
         ),
         (
-            f"- [199 Sovereign Methods]({LIVE_URL}methods.html): "
-            "Searchable architecture & bug-fix matrix + Colab/BibTeX exporter"
+            f"- [200 Sovereign 3D Models]({LIVE_URL}methods.html): "
+            "Searchable 3D architecture catalog + Colab, LLM Agent & BibTeX exporter"
         ),
         (
             f"- [3D Structure & QM/MM]({LIVE_URL}structure.html): "
@@ -419,6 +420,7 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
     )
     (out_dir / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
+    notebooks_count = len(list((ROOT / "notebooks").glob("*.ipynb")))
     build_info = {
         "repo": REPO_SLUG,
         "url": REPO_URL,
@@ -426,8 +428,10 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "revision": bundle["repo"]["revision"],
         "builtAt": bundle["repo"]["builtAt"],
         "blueprintsTotal": bundle["blueprints"]["total"],
+        "unique3dModels": bundle["blueprints"].get("unique3dModels", bundle["blueprints"]["total"]),
         "enginesCount": len(bundle["pillars"]),
         "oraclesCount": len(bundle["prd"].get("oracles", [])),
+        "notebooksCount": notebooks_count,
     }
     (out_dir / "build-info.json").write_text(json.dumps(build_info, indent=2), encoding="utf-8")
 
@@ -516,7 +520,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "studio.css",
         "studio_core.js",
         "mol3d_webgl.js",
-        "quantum_scenes.js",
+        "scene3d_200.js",
         "app.js",
         "methods.js",
         "structure.js",
@@ -545,8 +549,10 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
     return {
         "out_dir": str(out_dir),
         "blueprints": blueprints["total"],
+        "unique3dModels": blueprints.get("unique3dModels", blueprints["total"]),
         "engines": len(pillars),
         "oracles": len(prd.get("oracles", [])),
+        "notebooks": len(list((ROOT / "notebooks").glob("*.ipynb"))),
         "zip_sha256": sha,
     }
 

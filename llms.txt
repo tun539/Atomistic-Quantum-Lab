@@ -1,11 +1,11 @@
 # Atomistic Quantum Lab
-> Sovereign browser-native WebGL2 3D & computational chemistry platform by tun539: 7 unified physics/ML engines covering 186 method blueprints, real experimental PDB 3D QM/MM (1MBO Fe-Heme-O2, 1UBQ), 7 scientific CI oracles, and native MCP + CLI agent server.
+> Sovereign browser-native WebGL2 PBR 3D studio & computational physics/chemistry platform by tun539: 200 unique interactive 3D models across 9 engines, 8 cloud Colab/Jupyter/LLM notebooks, 9 scientific CI oracles, and a 7-tool MCP + CLI agent server (>500x fewer LLM tokens).
 
-- Live Studio: https://tun539.github.io/Atomistic-Quantum-Lab/
-- 3D Structure & QM/MM Lab: https://tun539.github.io/Atomistic-Quantum-Lab/structure.html
-- 186 Sovereign Method Blueprints: https://tun539.github.io/Atomistic-Quantum-Lab/methods.html
-- 7-Oracle CI & SHA-256 Evidence: https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html
+- Live 200-Model 3D Studio: https://tun539.github.io/Atomistic-Quantum-Lab/
+- 200 Sovereign 3D Models & Methods: https://tun539.github.io/Atomistic-Quantum-Lab/methods.html
+- 3D Protein & QM/MM Workbench (1MBO, 1UBQ): https://tun539.github.io/Atomistic-Quantum-Lab/structure.html
+- 9-Oracle CI & 8 Cloud Notebooks: https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html
 - Source Repository: https://github.com/tun539/Atomistic-Quantum-Lab
-- Structured Exports: `catalog.json`, `catalog.csv`, `catalog.bib`, `llms-full.txt`
-- Agent Server & CLI: `aql-mcp` (`repo_map`, `engines`, `run_engine`, `search_blueprints`, `recommend_workflow`, `audit_suite`), `aql run <engine> --agent`
-- Scientific Oracles Verified in CI: ASE, PySCF, QuTiP, pymatgen, RDKit, Biopython, PyBaMM
+- Machine-Readable Catalog: `catalog.json`, `catalog.csv`, `catalog.bib`, `llms-full.txt`, `build-info.json`
+- Agent Server & CLI: `aql-mcp` (7 tools incl. `inspect_3d_model`), `aql model <name> --agent`, `aql benchmark --agent`
+- Scientific CI Oracles: ASE, PySCF, QuTiP, pymatgen, RDKit, Biopython, PyBaMM, 2D Split-Step FFT GPE, Rotation Equivariance

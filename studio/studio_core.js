@@ -13,7 +13,7 @@
     en: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. 3D Simulation Studio",
-      nav_methods: "2. 199 Sovereign Methods",
+      nav_methods: "2. 200 Sovereign 3D Models",
       nav_structure: "3. 3D Structure & QM/MM",
       nav_evidence: "4. 9-Oracle Evidence",
       btn_jump: "Quick Jump",
@@ -30,7 +30,7 @@
     vi: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. Studio Mo Phong 3D",
-      nav_methods: "2. 199 Phuong Phap Doc Lap",
+      nav_methods: "2. 200 Mo Hinh 3D Doc Lap",
       nav_structure: "3. Cau Truc 3D & QM/MM",
       nav_evidence: "4. Kiem Chung 9 Oracle",
       btn_jump: "Mo Nhanh",
@@ -523,7 +523,9 @@
       "    <div style='margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;'>" +
       "      <a class='btn btn-sm btn-primary' href='" + esc(repoUrl) + "' target='_blank' rel='noopener'>Open GitHub Repo ↗</a>" +
       "      <a class='btn btn-sm' href='" + esc(repoUrl + "/blob/main/ENVIRONMENT_SETUP.md") + "' target='_blank' rel='noopener'>Full ENVIRONMENT_SETUP.md ↗</a>" +
-      "      <a class='btn btn-sm' href='https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/Atomistic_Quantum_Lab_Quickstart.ipynb' target='_blank' rel='noopener'>Open Colab Notebook ↗</a>" +
+      "      <a class='btn btn-sm btn-cobalt' href='https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb' target='_blank' rel='noopener'>200-Model Colab ↗</a>" +
+      "      <a class='btn btn-sm' href='https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/06_LLM_Agent_Autonomous_DryLab_Workflow.ipynb' target='_blank' rel='noopener'>LLM Agent Colab ↗</a>" +
+      "      <a class='btn btn-sm' href='https://codespaces.new/tun539/Atomistic-Quantum-Lab' target='_blank' rel='noopener'>GitHub Codespaces ↗</a>" +
       "    </div>" +
       "  </div>" +
       "</div>";

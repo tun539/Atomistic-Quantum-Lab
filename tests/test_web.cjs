@@ -17,7 +17,7 @@ const expectedFiles = [
   "structure.html",
   "evidence.html",
   "mol3d_webgl.js",
-  "quantum_scenes.js",
+  "scene3d_200.js",
   "studio_core.js",
   "studio.css",
   "app.js",
@@ -43,8 +43,10 @@ for (const name of expectedFiles) {
 
 const buildInfo = JSON.parse(fs.readFileSync(path.join(SITE, "build-info.json"), "utf8"));
 assert.strictEqual(buildInfo.enginesCount, 9);
-assert.ok(buildInfo.blueprintsTotal >= 199, `Expected >=199 blueprints, got ${buildInfo.blueprintsTotal}`);
+assert.strictEqual(buildInfo.blueprintsTotal, 200);
+assert.strictEqual(buildInfo.unique3dModels, 200);
 assert.strictEqual(buildInfo.oraclesCount, 9);
+assert.strictEqual(buildInfo.notebooksCount, 8);
 
 const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;
 for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
@@ -53,5 +55,5 @@ for (const page of ["index.html", "methods.html", "structure.html", "evidence.ht
 }
 
 console.log(
-  `Web bundle test PASSED (engines=${buildInfo.enginesCount}, blueprints=${buildInfo.blueprintsTotal}, oracles=${buildInfo.oraclesCount}).`
+  `Web bundle test PASSED (engines=${buildInfo.enginesCount}, models3d=${buildInfo.unique3dModels}, notebooks=${buildInfo.notebooksCount}, oracles=${buildInfo.oraclesCount}).`
 );

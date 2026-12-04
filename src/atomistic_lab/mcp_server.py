@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional, Tuple
 
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import run_engine
-from atomistic_lab.method_matrix import search_blueprints, taxonomy_tree
+from atomistic_lab.method_matrix import agent_card, get_blueprint, search_blueprints, taxonomy_tree
 from atomistic_lab.registry import PILLARS, REPO_SLUG, VERSION
 
 TOOLS: Tuple[Dict[str, Any], ...] = (
@@ -34,7 +34,7 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "search_blueprints",
-        "description": "Search the 186 method blueprints via inverted token index and facet filters.",
+        "description": "Search all 200 sovereign 3D method blueprints via inverted token index.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -45,6 +45,15 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
                 "tag": {"type": "string"},
                 "limit": {"type": "integer", "default": 20},
             },
+        },
+    },
+    {
+        "name": "inspect_3d_model",
+        "description": "Return a <250-token 3D architecture, Colab link, and CLI card for one of 200 models.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"query": {"type": "string"}},
+            "required": ["query"],
         },
     },
     {
@@ -129,6 +138,8 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Any:
             tag=str(args.get("tag", "")),
             limit=int(args.get("limit", 20)),
         )
+    if name == "inspect_3d_model":
+        return agent_card(get_blueprint(str(args.get("query", ""))))
     if name == "recommend_workflow":
         return recommend(
             system=str(args.get("system", "battery")),

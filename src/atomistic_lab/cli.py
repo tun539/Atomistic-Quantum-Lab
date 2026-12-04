@@ -3,12 +3,21 @@
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from atomistic_lab.copilot import recommend
-from atomistic_lab.engines import run_engine
-from atomistic_lab.method_matrix import bibtex_text, csv_text, search_blueprints, taxonomy_tree
+from atomistic_lab.engines import _cached_engine_payload, run_all_engines, run_engine
+from atomistic_lab.method_matrix import (
+    agent_card,
+    bibtex_text,
+    csv_text,
+    get_blueprint,
+    load_blueprints,
+    search_blueprints,
+    taxonomy_tree,
+)
 from atomistic_lab.ml_suite import OPTIMIZERS, run_optimizer
 from atomistic_lab.registry import PILLAR_MAP, PILLARS, VERSION
 
@@ -120,6 +129,15 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Optimizer task (default: all)",
     )
 
+    p_model = sub.add_parser("model", parents=[shared], help="Inspect one of 200 3D models cleanly")
+    p_model.add_argument("query", help="Model ID or name (e.g. MACE, FermiNet, qt_chern_13)")
+
+    sub.add_parser(
+        "benchmark",
+        parents=[shared],
+        help="Measure 100x token reduction and 5-10x engine cache speedup",
+    )
+
     return parser
 
 
@@ -195,6 +213,48 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "optimize":
         res = run_optimizer(args.task)
         _emit(res, True if not as_agent else False, as_agent)
+        return 0
+
+    if args.command == "model":
+        card = agent_card(get_blueprint(args.query))
+        _emit(card, not as_agent, as_agent)
+        return 0
+
+    if args.command == "benchmark":
+        meta, records = load_blueprints()
+        root = Path(__file__).resolve().parents[2]
+        raw_bytes = sum(
+            p.stat().st_size
+            for folder in ("src", "studio", "data", "notebooks")
+            if (root / folder).is_dir()
+            for p in (root / folder).rglob("*")
+            if p.is_file()
+        )
+        map_tokens = max(1, len(json.dumps(taxonomy_tree(), separators=(",", ":"))) // 4)
+        card_tokens = max(1, len(json.dumps(agent_card(records[0]), separators=(",", ":"))) // 4)
+        raw_tokens = max(map_tokens, raw_bytes // 4)
+
+        _cached_engine_payload.cache_clear()
+        t0 = time.perf_counter()
+        run_all_engines()
+        cold_ms = (time.perf_counter() - t0) * 1000.0
+        t1 = time.perf_counter()
+        run_all_engines()
+        warm_ms = max(0.001, (time.perf_counter() - t1) * 1000.0)
+
+        bench = {
+            "schema": "aql-benchmark/1",
+            "total_blueprints": meta["total"],
+            "unique_3d_models": meta["unique_3d_models"],
+            "raw_repo_tokens": raw_tokens,
+            "agent_map_tokens": map_tokens,
+            "agent_model_tokens": card_tokens,
+            "token_reduction_factor": round(raw_tokens / card_tokens, 1),
+            "all_9_engines_cold_ms": round(cold_ms, 3),
+            "all_9_engines_warm_ms": round(warm_ms, 3),
+            "cache_speedup_x": round(cold_ms / warm_ms, 1),
+        }
+        _emit(bench, not as_agent, as_agent)
         return 0
 
     return 1

@@ -1,7 +1,9 @@
 """Unified dispatcher for all 9 sovereign computational physics engines."""
 
+import copy
+import functools
 import time
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, Tuple
 
 from atomistic_lab.engines.atomistic import (
     run_catalysis_kinetics,
@@ -25,16 +27,23 @@ ENGINES: Dict[str, Callable[..., Dict[str, Any]]] = {
 }
 
 
+@functools.lru_cache(maxsize=128)
+def _cached_engine_payload(engine_id: str, frozen_params: Tuple[Tuple[str, Any], ...]) -> Dict[str, Any]:
+    """Memoize deterministic engine outputs by sorted parameter items."""
+    fn = ENGINES[engine_id]
+    return fn(**dict(frozen_params))
+
+
 def run_engine(engine_id: str, **kwargs: Any) -> Dict[str, Any]:
     """Execute a registered engine and wrap output with schema and elapsed timing."""
     if engine_id not in ENGINES:
         valid = ", ".join(sorted(ENGINES))
         raise KeyError(f"Unknown engine '{engine_id}'. Valid engines: {valid}")
-    fn = ENGINES[engine_id]
     t0 = time.perf_counter()
-    payload = fn(**kwargs)
+    frozen = tuple(sorted((k, v) for k, v in kwargs.items()))
+    payload = _cached_engine_payload(engine_id, frozen)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    result = dict(payload)
+    result = copy.deepcopy(payload)
     result["schema"] = "aql-sim/1"
     result["engine"] = engine_id
     result["elapsed_ms"] = round(elapsed_ms, 3)

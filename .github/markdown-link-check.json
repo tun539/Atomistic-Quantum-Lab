@@ -2,6 +2,7 @@
   "ignorePatterns": [
     { "pattern": "^https://img\\.shields\\.io" },
     { "pattern": "^https://colab\\.research\\.google\\.com" },
+    { "pattern": "^https://codespaces\\.new" },
     { "pattern": "^https://tun539\\.github\\.io" }
   ],
   "aliveStatusCodes": [200, 206, 301, 302, 308, 403, 429],

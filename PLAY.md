@@ -5,19 +5,18 @@
 
 ## 1. Browser 3D Lab (Zero Install)
 Open **https://tun539.github.io/Atomistic-Quantum-Lab/**:
-- Explore **9 Sovereign Physics Engines** continuously animated in WebGL2 (`index.html`), including **Quantum Theory (9 live phenomena)** and **Quantum Turbulence (3 vortex/BEC regimes)**.
-- Pause/Play physics (`Pause Sim`) or change speed (`1.0x`/`2.0x`/`0.5x`) independently of 60 FPS **Auto-Spin**.
-- Inspect **1MBO Oxymyoglobin Fe-Heme-O₂** & **1UBQ** QM/MM active pockets (`structure.html`).
-- Filter, compare & export all **199 Sovereign Method Blueprints** (`methods.html`) and audit **9 CI Oracles** (`evidence.html`).
+- Explore **9 Sovereign Physics Engines** and all **200 Unique 3D Models** continuously animated in WebGL2 (`index.html`), including **13 Quantum & Topological modes** and **5 Quantum Turbulence regimes**.
+- Pause/Play physics (`Pause Sim`), toggle overlays, or switch render quality (`Ultra PBR` / `HD` / `Eco`) independently of **Auto-Spin**.
+- Inspect **1MBO Oxymyoglobin Fe-Heme-O2** & **1UBQ** QM/MM active pockets (`structure.html`).
+- Filter, compare & launch Colab/LLM notebooks across all **200 Sovereign 3D Models** (`methods.html`) and audit **9 CI Oracles + 8 Cloud Notebooks** (`evidence.html`).
 
 ## 2. Python CLI, Agent Mode & ML/Quantum Optimizers
 ```sh
 pip install -e ".[dev,ml]"
 aql map --agent
-aql engines --agent
+aql model MACE --agent
+aql benchmark --agent
 aql optimize all --agent
-aql run quantum_phenomena --param phenomenon=entanglement --agent
-aql run quantum_turbulence --param regime=bec_cylinder --agent
 jupyter lab notebooks/
 ```
 
