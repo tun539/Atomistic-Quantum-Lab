@@ -2,7 +2,7 @@
 
 from typing import Any, Dict, List, Tuple
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 REPO_SLUG = "tun539/Atomistic-Quantum-Lab"
 REPO_URL = "https://github.com/tun539/Atomistic-Quantum-Lab"
 LIVE_URL = "https://tun539.github.io/Atomistic-Quantum-Lab/"
@@ -23,6 +23,9 @@ CATEGORIES: Dict[str, Tuple[str, ...]] = {
     "Coarse-Grained Method": ("Core",),
     "Enhanced Sampling Method": ("Core",),
     "QM/MM Model": ("Core",),
+    "Hybrid Quantum Machine Learning": ("PQC & Gradients", "QCNN & Noise Channels"),
+    "Fault-Tolerant Quantum & QEC": ("FT Algorithms & QPE", "Error Correction & QRE"),
+    "Molecular AI & Drug Discovery": ("SMILES & Graph Layers", "DTI & Generative RL"),
 }
 
 PILLARS: List[Dict[str, Any]] = [
@@ -539,6 +542,154 @@ PILLARS: List[Dict[str, Any]] = [
                 "min": 4,
                 "max": 28,
                 "step": 2,
+            },
+        ),
+    },
+    {
+        "id": "qml_hybrid",
+        "index": 10,
+        "title": "Hybrid Quantum ML, Parameter-Shift PQC, Kraus Noise & QCNN",
+        "short_title": "Hybrid QML & QCNN",
+        "category": "Hybrid Quantum Machine Learning",
+        "legacy_gap": (
+            "Tensor-flow/Cirq QML pipelines require heavy legacy stacks and lack built-in "
+            "Kraus purity tracking + zero-LR Rotosolve + 3D Bloch views"
+        ),
+        "sovereign_upgrade": (
+            "Unifies Parameter-Shift & exact Adjoint grads, Kraus NoisyPQC, QCNN, QAOA "
+            "and Barren-Plateau diagnosis in pure Python + PyTorch autograd"
+        ),
+        "oracles": ("qml_hybrid",),
+        "scene3d": "qml_circuit_bloch",
+        "controls": (
+            {
+                "name": "mode",
+                "label": "QML Benchmark Mode",
+                "type": "choice",
+                "default": "qcnn",
+                "choices": ("qcnn", "pqc", "noisy_kraus", "barren", "qaoa"),
+            },
+            {
+                "name": "n_qubits",
+                "label": "Circuit Qubits",
+                "type": "int",
+                "default": 4,
+                "min": 2,
+                "max": 6,
+                "step": 1,
+            },
+            {
+                "name": "depth",
+                "label": "Ansatz Depth L",
+                "type": "int",
+                "default": 2,
+                "min": 1,
+                "max": 5,
+                "step": 1,
+            },
+            {
+                "name": "noise_p",
+                "label": "Kraus Depolarizing Noise p",
+                "type": "float",
+                "default": 0.04,
+                "min": 0.0,
+                "max": 0.25,
+                "step": 0.01,
+            },
+        ),
+    },
+    {
+        "id": "quantum_ft_qec",
+        "index": 11,
+        "title": "Fault-Tolerant Quantum Chemistry, Steane/Surface QEC & Resource Estimator",
+        "short_title": "FT-Quantum & QRE",
+        "category": "Fault-Tolerant Quantum & QEC",
+        "legacy_gap": (
+            "Fragmented Q# katas, FCIDUMP parsers & Azure calculators omit interactive QEC "
+            "syndrome recovery and instant physical-qubit FeMoco Pareto sizing"
+        ),
+        "sovereign_upgrade": (
+            "Integrates Jordan-Wigner/BK Hamiltonians, QPE, CHSH/Grover/Shor, Steane [[7,1,3]] "
+            "QEC & FeMoco Surface-Code physical resource estimation"
+        ),
+        "oracles": ("quantum_ft_qec",),
+        "scene3d": "surface_code_lattice",
+        "controls": (
+            {
+                "name": "molecule",
+                "label": "Target Quantum Molecule",
+                "type": "choice",
+                "default": "FeMoco",
+                "choices": ("H2", "LiH", "H2O", "Cr2", "LiPF6_EC", "Ru_Catalyst", "FeMoco"),
+            },
+            {
+                "name": "p_phys",
+                "label": "Physical Gate Error p",
+                "type": "float",
+                "default": 0.0001,
+                "min": 0.00005,
+                "max": 0.003,
+                "step": 0.0001,
+            },
+            {
+                "name": "code_dist",
+                "label": "Surface Code Distance d",
+                "type": "int",
+                "default": 9,
+                "min": 3,
+                "max": 21,
+                "step": 2,
+            },
+            {
+                "name": "mode",
+                "label": "Stack Mode",
+                "type": "choice",
+                "default": "resource_est",
+                "choices": ("resource_est", "qec", "qpe", "algo"),
+            },
+        ),
+    },
+    {
+        "id": "chemai_drug",
+        "index": 12,
+        "title": "OpenChem SMILES/Graph Data Layers, Kinase DTI & Generative Drug RL",
+        "short_title": "Molecular Drug AI",
+        "category": "Molecular AI & Drug Discovery",
+        "legacy_gap": (
+            "Legacy PyTorch chemistry scripts crash without RDKit/GPU and lack unified "
+            "SMILES/Graph data loaders, Siamese cliffs & RL drug optimization"
+        ),
+        "sovereign_upgrade": (
+            "Provides zero-dependency SmilesTokenizer, DFS Enumerator, 2-Layer Graph2Label GCN, "
+            "Kinase DTI predictor, Lipinski/QED & REINFORCE Drug RL"
+        ),
+        "oracles": ("rdkit",),
+        "scene3d": "drug_smiles_pocket",
+        "controls": (
+            {
+                "name": "mode",
+                "label": "Drug AI Workflow",
+                "type": "choice",
+                "default": "qsar_rl",
+                "choices": ("qsar_rl", "descriptors", "qsar", "dti", "rl"),
+            },
+            {
+                "name": "target_logp",
+                "label": "Target LogP",
+                "type": "float",
+                "default": 2.2,
+                "min": -0.5,
+                "max": 4.5,
+                "step": 0.1,
+            },
+            {
+                "name": "rl_steps",
+                "label": "REINFORCE Policy Steps",
+                "type": "int",
+                "default": 18,
+                "min": 5,
+                "max": 40,
+                "step": 1,
             },
         ),
     },

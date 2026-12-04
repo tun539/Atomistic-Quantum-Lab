@@ -1,6 +1,6 @@
 {
-  "schema": "aql-prd/1",
-  "title": "Atomistic Quantum Lab 7-Oracle Scientific Verification Matrix",
+  "schema": "aql-prd/2",
+  "title": "Atomistic Quantum Lab 12-Oracle Scientific Verification Matrix",
   "repo": "tun539/Atomistic-Quantum-Lab",
   "description": "Independent third-party scientific oracles and SE(3) equivariance invariants gating every pull request and studio build.",
   "oracles": [
@@ -110,6 +110,42 @@
       "invariant": "R+T = 1 unitarity, Bell entropy/concurrence parity, Heisenberg product, and GPE L2 norm conservation",
       "tolerance": "|S_AQL - S_QuTiP| < 1.0e-6; GPE norm drift < 1.0e-11",
       "command": "python evidence/verify_science.py --oracle quantum_fields",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-qml-hybrid",
+      "oracle": "Parameter-Shift vs Adjoint & Kraus",
+      "pillar": "10. Hybrid Quantum ML & QCNN",
+      "engine": "qml_hybrid",
+      "script": "evidence/verify_science.py --oracle qml_hybrid",
+      "reference_system": "2-qubit PQC + 4-qubit QCNN + 2-qubit Kraus depolarizing/damping simulator",
+      "invariant": "Exact gradient parity between Parameter-Shift and Adjoint + Kraus trace Tr(rho)=1 + Rotosolve monotonicity",
+      "tolerance": "|g_shift - g_adjoint| < 1.0e-10; |Tr(rho) - 1| < 1.0e-11",
+      "command": "python evidence/verify_science.py --oracle qml_hybrid",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-ft-quantum-qre",
+      "oracle": "FT-Quantum QEC & FeMoco QRE",
+      "pillar": "11. Fault-Tolerant Quantum Chemistry & QEC",
+      "engine": "quantum_ft_qec",
+      "script": "evidence/verify_science.py --oracle quantum_ft_qec",
+      "reference_system": "H2 FCIDUMP QPE + 3-qubit/Steane [[7,1,3]] QEC + CHSH/Grover/Shor + FeMoco QRE",
+      "invariant": "Exact 1-qubit syndrome recovery fidelity=1.0, Bell CHSH > 2.0, QPE accuracy < 0.03 Ha & FeMoco scaling",
+      "tolerance": "QEC fidelity == 1.0; |E_QPE - E_FCI| < 0.03 Ha",
+      "command": "python evidence/verify_science.py --oracle quantum_ft_qec",
+      "tier": "ci-science"
+    },
+    {
+      "id": "oracle-chemai-rdkit-parity",
+      "oracle": "RDKit vs Pure-Python SMILES/Graph Parity",
+      "pillar": "12. OpenChem Molecular AI & Drug Discovery",
+      "engine": "chemai_drug",
+      "script": "evidence/verify_science.py --oracle chemai_rdkit",
+      "reference_system": "Aspirin, Caffeine & Ibuprofen SMILES parsing + Lipinski/QED + Graph2Label/DTI/REINFORCE RL",
+      "invariant": "Exact heavy-atom count match & molecular weight parity vs RDKit Descriptors.MolWt",
+      "tolerance": "|MW_AQL - MW_RDKit| < 0.05 Da & 100% heavy-atom count match",
+      "command": "python evidence/verify_science.py --oracle chemai_rdkit",
       "tier": "ci-science"
     }
   ]

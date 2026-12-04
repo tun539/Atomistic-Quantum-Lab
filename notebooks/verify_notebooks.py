@@ -91,7 +91,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     notebooks = sorted(NB_DIR.glob("*.ipynb"))
-    assert len(notebooks) == 9, f"Expected 9 notebooks in {NB_DIR}, found {len(notebooks)}"
+    assert len(notebooks) == 12, f"Expected 12 notebooks in {NB_DIR}, found {len(notebooks)}"
 
     summary = {nb_path.name: check_notebook(nb_path) for nb_path in notebooks}
     exec_report = {}

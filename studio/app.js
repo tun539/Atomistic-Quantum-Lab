@@ -119,6 +119,40 @@
         { id: "temp_ratio", label: "Temp Ratio T / Tc", min: 0.05, max: 0.90, step: 0.05, unit: "", value: 0.35 },
         { id: "vortex_count", label: "Quantized Vortices", min: 4, max: 28, step: 2, unit: "", value: 12 }
       ]
+    },
+    {
+      id: "qml_hybrid", shortTitle: "Hybrid QML", sub: "PQC · QCNN · Kraus",
+      title: "Hybrid Quantum ML, Parameter-Shift & Kraus Noise",
+      subtitle: "Parameter-Shift vs Adjoint exact grads, Rotosolve, Kraus density matrices & 4-qubit QCNN.",
+      verifier: "QML Parity Oracle", legacy_gap: "Heavy QML stacks lack native Kraus purity & zero-LR Rotosolve.",
+      sovereign_upgrade: "Pure-Python + PyTorch PQC gradients (<1e-15), Kraus channels & Barren Plateau guard.",
+      controls: [
+        { id: "n_qubits", label: "Circuit Qubits", min: 2, max: 6, step: 1, unit: "q", value: 4 },
+        { id: "depth", label: "Ansatz Depth L", min: 1, max: 5, step: 1, unit: "", value: 2 },
+        { id: "noise_p", label: "Depolarizing Noise p", min: 0.0, max: 0.25, step: 0.01, unit: "", value: 0.04 }
+      ]
+    },
+    {
+      id: "quantum_ft_qec", shortTitle: "FT-Quantum & QRE", sub: "QEC · FeMoco · Shor",
+      title: "Fault-Tolerant Quantum Chemistry, Steane QEC & QRE",
+      subtitle: "Jordan-Wigner/BK Hamiltonians, H2 QPE, Steane [[7,1,3]] recovery & FeMoco resource sizing.",
+      verifier: "FT-QEC & QRE Gate", legacy_gap: "Isolated Q# samples lack live syndrome decoding & Pareto QRE.",
+      sovereign_upgrade: "Exact 3-qubit/Steane QEC fidelity=1.0, CHSH/Grover/Shor & FeMoco Surface Code sizing.",
+      controls: [
+        { id: "code_dist", label: "Surface Code Dist d", min: 3, max: 21, step: 2, unit: "", value: 9 },
+        { id: "p_phys", label: "Physical Error Rate", min: 0.0001, max: 0.003, step: 0.0001, unit: "", value: 0.0001 }
+      ]
+    },
+    {
+      id: "chemai_drug", shortTitle: "Molecular Drug AI", sub: "SMILES · GCN · RL",
+      title: "OpenChem SMILES/Graph Data Layers, DTI & Drug RL",
+      subtitle: "SmilesTokenizer, DFS Enumerator, Graph2Label GCN, Kinase DTI & REINFORCE QED optimization.",
+      verifier: "RDKit MW Parity", legacy_gap: "Legacy scripts break without RDKit/GPU or unified DTI + RL scoring.",
+      sovereign_upgrade: "Zero-dep SMILES/Graph parser (RDKit parity <0.05 Da), DTI pKd & policy-gradient RL.",
+      controls: [
+        { id: "target_logp", label: "Target LogP", min: -0.5, max: 4.5, step: 0.1, unit: "", value: 2.2 },
+        { id: "rl_steps", label: "REINFORCE Steps", min: 5, max: 40, step: 1, unit: "", value: 18 }
+      ]
     }
   ];
 

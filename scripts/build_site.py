@@ -104,9 +104,27 @@ DEFAULT_PILLARS: List[Dict[str, Any]] = [
         "oracle": "QuTiP Bell & Split-Step GPE",
         "summary": "3D vortex filament tangles, 5-stage driven BEC cylinders & Kolmogorov/Kelvin E(k).",
     },
+    {
+        "id": "qml_hybrid",
+        "title": "Hybrid Quantum ML, Parameter-Shift PQC, Kraus Noise & QCNN",
+        "oracle": "Parameter-Shift vs Adjoint & Kraus",
+        "summary": "Exact Parameter-Shift & Adjoint gradients, Kraus NoisyPQC, QCNN, QAOA & Rotosolve.",
+    },
+    {
+        "id": "quantum_ft_qec",
+        "title": "Fault-Tolerant Quantum Chemistry, Steane/Surface QEC & QRE",
+        "oracle": "FT-Quantum QEC & FeMoco QRE",
+        "summary": "Jordan-Wigner/BK, H2 QPE, 3-qubit/Steane QEC, Shor/Grover & FeMoco Resource Estimator.",
+    },
+    {
+        "id": "chemai_drug",
+        "title": "OpenChem SMILES/Graph Data Layers, Kinase DTI & Generative Drug RL",
+        "oracle": "RDKit vs Pure-Python SMILES/Graph Parity",
+        "summary": "SmilesTokenizer, DFS Enumerator, 2-Layer Graph2Label GCN, Kinase DTI & Drug RL.",
+    },
 ]
 
-ENGINE_DEFAULT_PARAMS: Dict[str, Dict[str, float]] = {
+ENGINE_DEFAULT_PARAMS: Dict[str, Dict[str, Any]] = {
     "quantum_dft": {"r_ang": 0.74, "xc_mix": 0.35, "cusp_b": 0.50},
     "force_fields": {"temp_k": 300.0, "strain_pct": 2.0, "al_budget": 15.0},
     "sqm_vibronic": {"lambda_ev": 0.16, "gamma_fs": 0.03, "b_tesla": 2.5},
@@ -116,6 +134,9 @@ ENGINE_DEFAULT_PARAMS: Dict[str, Dict[str, float]] = {
     "catalysis_kinetics": {"e_ads_ev": -1.10, "temp_k": 550.0, "omega_ev": 0.18},
     "quantum_phenomena": {"barrier_ev": 4.5, "energy_ev": 3.1, "coupling_theta": 0.7854},
     "quantum_turbulence": {"drive_amp": 1.8, "temp_ratio": 0.35, "vortex_count": 12.0},
+    "qml_hybrid": {"n_qubits": 4, "depth": 2, "noise_p": 0.04},
+    "quantum_ft_qec": {"molecule": "FeMoco", "p_phys": 0.0001, "code_dist": 9},
+    "chemai_drug": {"target_logp": 2.2, "rl_steps": 18},
 }
 
 
@@ -286,17 +307,17 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         f"- Revision: {bundle['repo']['revision']}",
         (
             f"- Method Blueprints: {bundle['blueprints']['total']} "
-            f"unique 3D models, 19 runnable classes across {len(pillars)} engines "
-            "& 9 Colab/Jupyter/LLM suites"
+            f"unique 3D models, 28 runnable classes across {len(pillars)} engines "
+            "& 12 Colab/Jupyter/LLM suites + 12 Beginner Katas"
         ),
         "",
         "## Studio Pages",
         (
             f"- [3D Simulation Studio]({LIVE_URL}index.html): "
-            "Hardware WebGL2 PBR workbench covering all 200 unique 3D models & 9 physics engines"
+            "Hardware WebGL2 PBR workbench covering all 260 unique 3D models & 12 engines"
         ),
         (
-            f"- [200 Sovereign 3D Models]({LIVE_URL}methods.html): "
+            f"- [260 Sovereign 3D Models]({LIVE_URL}methods.html): "
             "Searchable 3D architecture catalog + Colab, LLM Agent & BibTeX exporter"
         ),
         (
@@ -304,8 +325,12 @@ def emit_llms_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
             "Experimental 1MBO, 1UBQ & local PDB/CIF parser"
         ),
         (
-            f"- [9-Oracle Evidence Vault]({LIVE_URL}evidence.html): "
+            f"- [12-Oracle Evidence Vault]({LIVE_URL}evidence.html): "
             "CI oracle matrix, AI Copilot & SHA-256 packets"
+        ),
+        (
+            f"- [Beginner Academy & Live Katas]({LIVE_URL}tutorials.html): "
+            "SMILES/Graph playground, PQC sandbox, FeMoco QRE & 12 guided katas"
         ),
         "",
         "## Sovereign Engines",
@@ -409,7 +434,16 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
     (out_dir / "robots.txt").write_text(robots, encoding="utf-8")
 
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    pages = ["", "index.html", "methods.html", "structure.html", "evidence.html", "llms.txt", "catalog.json"]
+    pages = [
+        "",
+        "index.html",
+        "methods.html",
+        "structure.html",
+        "evidence.html",
+        "tutorials.html",
+        "llms.txt",
+        "catalog.json",
+    ]
     urls = "\n".join(
         f"  <url><loc>{LIVE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages
     )
@@ -430,10 +464,11 @@ def emit_crawl_files(out_dir: pathlib.Path, bundle: Dict[str, Any]) -> None:
         "builtAt": bundle["repo"]["builtAt"],
         "blueprintsTotal": bundle["blueprints"]["total"],
         "unique3dModels": bundle["blueprints"].get("unique3dModels", bundle["blueprints"]["total"]),
-        "modelArchitectures": 19,
+        "modelArchitectures": 28,
         "enginesCount": len(bundle["pillars"]),
         "oraclesCount": len(bundle["prd"].get("oracles", [])),
         "notebooksCount": notebooks_count,
+        "tutorialsCount": len((bundle.get("tutorials") or {}).get("tutorials", [])),
     }
     (out_dir / "build-info.json").write_text(json.dumps(build_info, indent=2), encoding="utf-8")
 
@@ -499,6 +534,12 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
     blueprints = build_blueprints_payload()
     structures = load_json(DATA_DIR / "structures_bundle.json", {})
     prd = load_json(STUDIO_DIR / "prds" / "benchmarks.prd.json", {"oracles": []})
+    src_dir = ROOT / "src"
+    if str(src_dir) not in sys.path:
+        sys.path.insert(0, str(src_dir))
+    from atomistic_lab.tutorials import list_tutorials  # type: ignore
+
+    tutorials_payload = list_tutorials()
 
     bundle: Dict[str, Any] = {
         "repo": {
@@ -513,6 +554,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "blueprints": blueprints,
         "structures": structures,
         "prd": prd,
+        "tutorials": tutorials_payload,
     }
 
     bundle_json = json.dumps(bundle, separators=(",", ":"), ensure_ascii=False)
@@ -527,6 +569,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "methods.js",
         "structure.js",
         "evidence_page.js",
+        "tutorials.js",
     ]
     for name in static_assets:
         shutil.copy2(STUDIO_DIR / name, out_dir / name)
@@ -534,7 +577,7 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
     (out_dir / "prds").mkdir(parents=True, exist_ok=True)
     shutil.copy2(STUDIO_DIR / "prds" / "benchmarks.prd.json", out_dir / "prds" / "benchmarks.prd.json")
 
-    for page in ("index.html", "methods.html", "structure.html", "evidence.html"):
+    for page in ("index.html", "methods.html", "structure.html", "evidence.html", "tutorials.html"):
         raw_html = (STUDIO_DIR / page).read_text(encoding="utf-8")
         stamped = stamp_html(raw_html, bundle_json)
         (out_dir / page).write_text(stamped, encoding="utf-8")
@@ -552,10 +595,11 @@ def build_site(out_dir: pathlib.Path, do_update_readme: bool = False) -> Dict[st
         "out_dir": str(out_dir),
         "blueprints": blueprints["total"],
         "unique3dModels": blueprints.get("unique3dModels", blueprints["total"]),
-        "modelArchitectures": 19,
+        "modelArchitectures": 28,
         "engines": len(pillars),
         "oracles": len(prd.get("oracles", [])),
         "notebooks": len(list((ROOT / "notebooks").glob("*.ipynb"))),
+        "tutorials": tutorials_payload["total_tutorials"],
         "zip_sha256": sha,
     }
 

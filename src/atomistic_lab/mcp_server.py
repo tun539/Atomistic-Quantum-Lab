@@ -4,26 +4,30 @@ import json
 import sys
 from typing import Any, Dict, Optional, Tuple
 
+from atomistic_lab.chem_ai import compute_descriptors, run_chemai_suite
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import run_engine
 from atomistic_lab.method_matrix import agent_card, get_blueprint, search_blueprints, taxonomy_tree
 from atomistic_lab.models import benchmark_all_models, benchmark_model, list_models
+from atomistic_lab.qml import run_qml_suite
+from atomistic_lab.qstack import estimate_resources, run_qstack_suite
 from atomistic_lab.registry import PILLARS, REPO_SLUG, VERSION
+from atomistic_lab.tutorials import list_tutorials, verify_all_tutorials, verify_tutorial
 
 TOOLS: Tuple[Dict[str, Any], ...] = (
     {
         "name": "repo_map",
-        "description": "Return repository metadata and the 7-category / 16-subsection taxonomy.",
+        "description": "Return repository metadata and the 10-category taxonomy.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "engines",
-        "description": "List all 9 sovereign computational physics engines and their parameter schemas.",
+        "description": "List all 12 sovereign computational physics, quantum & drug AI engines.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "run_engine",
-        "description": "Execute one of the 9 sovereign physics engines with optional parameter overrides.",
+        "description": "Execute one of the 12 sovereign engines with optional parameter overrides.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -59,7 +63,7 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "list_model_zoo",
-        "description": "List all 19 runnable model architectures across 7 scientific domain modules.",
+        "description": "List all 28 runnable model architectures across 10 scientific domain modules.",
         "inputSchema": {
             "type": "object",
             "properties": {"domain": {"type": "string", "default": ""}},
@@ -92,14 +96,64 @@ TOOLS: Tuple[Dict[str, Any], ...] = (
     },
     {
         "name": "audit_suite",
-        "description": "Execute all 9 sovereign engines at defaults and audit physical invariants.",
+        "description": "Execute all 12 sovereign engines at defaults and audit physical invariants.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "run_qml_lab",
+        "description": "Run hybrid PQC gradients, Kraus noise channels, QCNN, Rotosolve & barren plateaus.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"mode": {"type": "string", "default": "all"}},
+        },
+    },
+    {
+        "name": "estimate_quantum_resources",
+        "description": "Compute logical/physical qubits, distance d, T-count & runtime for FeMoco..H2.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "molecule": {"type": "string", "default": "FeMoco"},
+                "algorithm": {"type": "string", "default": "double_factorized"},
+                "hw_profile": {"type": "string", "default": "superconducting_1e-4"},
+            },
+        },
+    },
+    {
+        "name": "run_qec_or_algorithm",
+        "description": "Run 3-qubit/Steane QEC syndrome recovery or CHSH/Grover/Shor/QPE algorithms.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "task": {"type": "string", "default": "all"},
+                "molecule": {"type": "string", "default": "FeMoco"},
+            },
+        },
+    },
+    {
+        "name": "run_chemai_smiles_graph",
+        "description": "Run SMILES/Graph QSAR, Kinase DTI, Lipinski/QED or REINFORCE generative RL.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "smiles": {"type": "string", "default": "CC(=O)Oc1ccccc1C(=O)O"},
+                "task": {"type": "string", "default": "all"},
+            },
+        },
+    },
+    {
+        "name": "run_beginner_tutorial",
+        "description": "List or run-and-verify any of the 12 interactive beginner katas.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"lesson_id": {"type": "string", "default": "all"}},
+        },
     },
 )
 
 
 def _audit_suite() -> Dict[str, Any]:
-    """Run all 9 sovereign engines and verify physical invariants."""
+    """Run all 12 sovereign engines and verify physical invariants."""
     results: Dict[str, Dict[str, Any]] = {}
     for p in PILLARS:
         eid = p["id"]
@@ -114,6 +168,9 @@ def _audit_suite() -> Dict[str, Any]:
     ck = results["catalysis_kinetics"]["metrics"]
     qp = results["quantum_phenomena"]["metrics"]
     qt_m = results["quantum_turbulence"]["metrics"]
+    qml_m = results["qml_hybrid"]["metrics"]
+    qre_m = results["quantum_ft_qec"]["metrics"]
+    ch_m = results["chemai_drug"]["metrics"]
 
     checks = {
         "quantum_fci_below_rhf": qd["fci_eh"] < qd["rhf_eh"],
@@ -129,6 +186,13 @@ def _audit_suite() -> Dict[str, Any]:
         "turbulence_kolmogorov_and_norm": (
             qt_m["vortex_line_density"] > 0.0 and qt_m["norm_conservation_err"] < 1e-11
         ),
+        "qml_grad_parity_and_qcnn": (
+            qml_m["grad_parity_err"] < 1e-10 and qml_m["qcnn_accuracy"] >= 0.85
+        ),
+        "ft_qec_fidelity_and_chsh": (
+            qre_m["bitflip_fidelity"] == 1.0 and qre_m["chsh_win_prob"] > 0.8
+        ),
+        "chemai_rl_validity": ch_m["rl_validity_pct"] >= 90.0,
     }
     return {
         "schema": "aql-audit/1",
@@ -178,6 +242,28 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Any:
         )
     if name == "audit_suite":
         return _audit_suite()
+    if name == "run_qml_lab":
+        return run_qml_suite(task=str(args.get("mode", "all")))
+    if name == "estimate_quantum_resources":
+        return estimate_resources(
+            molecule=str(args.get("molecule", "FeMoco")),
+            algorithm=str(args.get("algorithm", "double_factorized")),
+            hw_profile=str(args.get("hw_profile", "superconducting_1e-4")),
+        )
+    if name == "run_qec_or_algorithm":
+        return run_qstack_suite(
+            task=str(args.get("task", "all")),
+            molecule=str(args.get("molecule", "FeMoco")),
+        )
+    if name == "run_chemai_smiles_graph":
+        task = str(args.get("task", "all"))
+        smi = str(args.get("smiles", "CC(=O)Oc1ccccc1C(=O)O"))
+        return compute_descriptors(smi) if task == "descriptors" else run_chemai_suite(task=task, smiles=smi)
+    if name == "run_beginner_tutorial":
+        les = str(args.get("lesson_id", "all")).strip()
+        if les == "list":
+            return list_tutorials()
+        return verify_all_tutorials() if les.lower() == "all" else verify_tutorial(les)
     raise KeyError(f"Unknown tool: {name}")
 
 

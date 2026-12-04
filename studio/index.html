@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atomistic Quantum Lab — 200 Sovereign 3D Quantum &amp; Atomistic Models</title>
-  <meta name="description" content="Hardware-accelerated WebGL2 scientific workbench running 200 unique interactive 3D quantum, MLIP, biomolecular, catalysis &amp; vortex turbulence models paired with 8 Colab/Jupyter/LLM suites.">
+  <title>Atomistic Quantum Lab — 260 Sovereign 3D Quantum, ML &amp; Drug AI Models</title>
+  <meta name="description" content="Hardware-accelerated WebGL2 scientific workbench running 260 unique interactive 3D quantum, QML, QEC, MLIP, biomolecular &amp; SMILES/Graph drug discovery models paired with 12 Colab suites and interactive Beginner Katas.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
 </head>
@@ -14,16 +14,24 @@
   <main class="aql-main">
     <section class="page-header">
       <div>
-        <h1>Sovereign 200-Model 3D Quantum &amp; Atomistic Studio</h1>
-        <p>Hardware-accelerated WebGL2 PBR workbench uniting 9 physics engines, all 200 unique 3D models with beginner visual guides, 8 cloud Google Colab / Jupyter / LLM notebooks, and 9 CI scientific oracles.</p>
+        <h1>Sovereign 260-Model 3D Quantum, ML &amp; Drug AI Studio</h1>
+        <p>Hardware-accelerated WebGL2 PBR workbench uniting 12 physics/AI engines, 260 unique 3D models, 28 runnable architectures, interactive Beginner Katas, 12 Colab/Jupyter suites, and 12 CI scientific oracles.</p>
       </div>
       <div class="header-meta">
-        <span class="meta-chip">Engines: <strong>9 Sovereign</strong></span>
-        <span class="meta-chip">3D Catalog: <strong id="blueprint-chip-count">200 Models</strong></span>
+        <span class="meta-chip">Engines: <strong>12 Sovereign</strong></span>
+        <span class="meta-chip">3D Catalog: <strong id="blueprint-chip-count">260 Models</strong></span>
         <span class="meta-chip">Vault: <strong id="vault-count">0 packets</strong></span>
-        <a class="btn btn-sm btn-cobalt" href="https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb" target="_blank" rel="noopener">Open 200-Model Colab ↗</a>
+        <a class="btn btn-sm btn-primary" href="tutorials.html">Beginner Katas ↗</a>
+        <a class="btn btn-sm btn-cobalt" href="https://colab.research.google.com/github/tun539/Atomistic-Quantum-Lab/blob/main/notebooks/07_200_3D_Quantum_Models_Visual_Explorer.ipynb" target="_blank" rel="noopener">Open Colab ↗</a>
       </div>
     </section>
+
+    <div id="beginner-callout" class="beginner-callout" role="region" aria-label="Beginner onboarding guide">
+      <div><strong>Beginner Mode Active</strong> — New to Computational Chemistry, QML, QEC or SMILES Drug AI? Complete the 12 interactive 3-minute Katas with live browser sandboxes!</div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn btn-sm btn-primary" href="tutorials.html">Start Beginner Academy (12 Katas) →</a>
+      </div>
+    </div>
 
     <div id="tour-banner" class="tour-banner" role="region" aria-label="Guided tour">
       <div><strong>30-Second Guided Tour</strong> — Stepping through sovereign quantum, MLIP, biomolecular &amp; vortex engines.</div>
@@ -38,11 +46,11 @@
 
     <section class="model-explorer" aria-label="200 3D Model Explorer">
       <div class="field">
-        <label for="model-search-input">Quick Search Across 200 3D Models</label>
-        <input id="model-search-input" class="input" type="search" placeholder="Search MACE, FermiNet, Majorana, Chern, QM/MM...">
+        <label for="model-search-input">Quick Search Across 260 3D Models</label>
+        <input id="model-search-input" class="input" type="search" placeholder="Search MACE, FermiNet, QCNN, FeMoco, Smiles2Label...">
       </div>
       <div class="field">
-        <label for="model-select">Active 3D Model (<span id="model-badge-counter">1 / 200</span>)</label>
+        <label for="model-select">Active 3D Model (<span id="model-badge-counter">1 / 260</span>)</label>
         <select id="model-select" class="select"></select>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:18px;">
@@ -60,7 +68,7 @@
               <h2 id="engine-title">Quantum Chemistry, Neural-XC &amp; VQE Parity</h2>
               <p id="engine-subtitle" class="panel-note" style="margin:3px 0 0;">Live 3D geometry and physical diagnostics.</p>
             </div>
-            <span id="engine-verifier-badge" class="status-pill">9 Oracles Verified</span>
+            <span id="engine-verifier-badge" class="status-pill">12 Oracles Verified</span>
           </div>
 
           <div class="viewport-shell">
@@ -141,7 +149,7 @@
             <button type="button" class="btn btn-primary btn-sm" id="btn-save-evidence">Save SHA-256 Evidence</button>
             <button type="button" class="btn btn-sm" id="btn-import-json">Import Colab JSON</button>
             <button type="button" class="btn btn-sm" id="btn-export-json">Export JSON</button>
-            <a class="btn btn-sm" href="methods.html">All 200 Blueprints</a>
+            <a class="btn btn-sm" href="methods.html">All 260 Blueprints</a>
           </div>
         </div>
 

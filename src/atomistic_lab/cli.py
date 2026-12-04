@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from atomistic_lab.chem_ai import compute_descriptors, run_chemai_suite
 from atomistic_lab.copilot import recommend
 from atomistic_lab.engines import _cached_engine_payload, run_all_engines, run_engine
 from atomistic_lab.method_matrix import (
@@ -20,7 +21,10 @@ from atomistic_lab.method_matrix import (
 )
 from atomistic_lab.ml_suite import OPTIMIZERS, run_optimizer
 from atomistic_lab.models import benchmark_all_models, benchmark_model, list_models
+from atomistic_lab.qml import run_qml_suite
+from atomistic_lab.qstack import estimate_resources, run_qstack_suite
 from atomistic_lab.registry import PILLAR_MAP, PILLARS, VERSION
+from atomistic_lab.tutorials import list_tutorials, verify_all_tutorials, verify_tutorial
 
 
 def _cast_param(engine_id: str, key: str, raw: str) -> Any:
@@ -140,7 +144,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     p_models = sub.add_parser(
-        "models", parents=[shared], help="List all 19 runnable architectures across 7 domains"
+        "models", parents=[shared], help="List all 28 runnable architectures across 10 domains"
     )
     p_models.add_argument("--domain", default="", help="Optional domain/module filter")
 
@@ -149,6 +153,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_train.add_argument("query", help="Model name, blueprint ID, zoo key, or 'all'")
     p_train.add_argument("--steps", type=int, default=20, help="Optimization steps (default: 20)")
+
+    p_qml = sub.add_parser("qml", parents=[shared], help="Run Sovereign Hybrid QML & Kraus Noise suite")
+    p_qml.add_argument("--mode", default="all", help="QML task mode (all, pqc, qcnn, barren)")
+
+    p_qs = sub.add_parser("qstack", parents=[shared], help="Run FT-Quantum QEC, QPE & QRE estimator")
+    p_qs.add_argument("--molecule", default="FeMoco", help="Target molecule (H2, LiH, FeMoco...)")
+    p_qs.add_argument("--mode", default="all", help="Suite mode (all, qre, qec, algo, qpe)")
+
+    p_ch = sub.add_parser("chemai", parents=[shared], help="Run OpenChem SMILES/Graph QSAR, DTI & RL")
+    p_ch.add_argument("--smiles", default="CC(=O)Oc1ccccc1C(=O)O", help="Input SMILES string")
+    p_ch.add_argument("--mode", default="all", help="Mode (all, descriptors, qsar, dti, rl)")
+
+    p_tut = sub.add_parser("tutorial", parents=[shared], help="List or verify beginner katas (1..12)")
+    p_tut.add_argument("action", nargs="?", default="list", help="'list' or 'run'")
+    p_tut.add_argument("lesson", nargs="?", default="all", help="Lesson ID, number, or 'all'")
 
     return parser
 
@@ -290,6 +309,37 @@ def main(argv: Optional[List[str]] = None) -> int:
             res = benchmark_all_models(steps=args.steps)
         else:
             res = benchmark_model(args.query, steps=args.steps)
+        _emit(res, not as_agent, as_agent)
+        return 0
+
+    if args.command == "qml":
+        res = run_qml_suite(task=args.mode)
+        _emit(res, not as_agent, as_agent)
+        return 0
+
+    if args.command == "qstack":
+        if str(args.mode).strip().lower() == "qre":
+            res = estimate_resources(molecule=args.molecule)
+        else:
+            res = run_qstack_suite(task=args.mode, molecule=args.molecule)
+        _emit(res, not as_agent, as_agent)
+        return 0
+
+    if args.command == "chemai":
+        if str(args.mode).strip().lower() == "descriptors":
+            res = compute_descriptors(args.smiles)
+        else:
+            res = run_chemai_suite(task=args.mode, smiles=args.smiles)
+        _emit(res, not as_agent, as_agent)
+        return 0
+
+    if args.command == "tutorial":
+        act = str(args.action).strip().lower()
+        if act == "run":
+            les = str(args.lesson).strip()
+            res = verify_all_tutorials() if les.lower() == "all" else verify_tutorial(les)
+        else:
+            res = list_tutorials()
         _emit(res, not as_agent, as_agent)
         return 0
 

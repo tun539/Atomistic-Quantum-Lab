@@ -1,4 +1,4 @@
-"""Unified dispatcher for all 9 sovereign computational physics engines."""
+"""Unified dispatcher for all 12 sovereign computational physics, quantum & molecular AI engines."""
 
 import copy
 import functools
@@ -11,6 +11,9 @@ from atomistic_lab.engines.atomistic import (
     run_force_fields,
 )
 from atomistic_lab.engines.biomolecular import run_coarse_grained, run_qmmm_bio
+from atomistic_lab.engines.chemai_engine import run_chemai_drug
+from atomistic_lab.engines.qml_engine import run_qml_hybrid
+from atomistic_lab.engines.qstack_engine import run_quantum_ft_qec
 from atomistic_lab.engines.quantum import run_quantum_dft, run_sqm_vibronic
 from atomistic_lab.engines.quantum_fields import run_quantum_phenomena, run_quantum_turbulence
 
@@ -24,6 +27,9 @@ ENGINES: Dict[str, Callable[..., Dict[str, Any]]] = {
     "catalysis_kinetics": run_catalysis_kinetics,
     "quantum_phenomena": run_quantum_phenomena,
     "quantum_turbulence": run_quantum_turbulence,
+    "qml_hybrid": run_qml_hybrid,
+    "quantum_ft_qec": run_quantum_ft_qec,
+    "chemai_drug": run_chemai_drug,
 }
 
 

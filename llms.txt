@@ -1,11 +1,12 @@
 # Atomistic Quantum Lab
-> Sovereign browser-native WebGL2 PBR 3D studio & computational physics/chemistry platform by tun539: 200 unique 3D models, 19 runnable PyTorch/Python architectures in 7 modules (`src/atomistic_lab/models/`), 9 physics engines, 9 cloud Colab/Jupyter/LLM notebooks, 9 scientific CI oracles, and a 9-tool MCP + CLI agent server (>500x fewer LLM tokens).
+> Sovereign browser-native WebGL2 PBR 3D studio & computational physics/chemistry platform by tun539: 260 unique 3D models, 28 runnable PyTorch/Python architectures in 10 modules (`src/atomistic_lab/models/`), 12 physics/QML/QEC/Drug AI engines, 12 interactive Beginner Katas, 12 cloud Colab/Jupyter notebooks, 12 scientific CI oracles, and a 14-tool MCP + CLI agent server (>500x fewer LLM tokens).
 
-- Live 200-Model 3D Studio: https://tun539.github.io/Atomistic-Quantum-Lab/
-- 200 Sovereign 3D Models & Methods: https://tun539.github.io/Atomistic-Quantum-Lab/methods.html
+- Live 260-Model 3D Studio: https://tun539.github.io/Atomistic-Quantum-Lab/
+- Beginner Academy & Live Sandboxes (12 Katas): https://tun539.github.io/Atomistic-Quantum-Lab/tutorials.html
+- 260 Sovereign 3D Models & Methods: https://tun539.github.io/Atomistic-Quantum-Lab/methods.html
 - 3D Protein & QM/MM Workbench (1MBO, 1UBQ): https://tun539.github.io/Atomistic-Quantum-Lab/structure.html
-- 9-Oracle CI & 8 Cloud Notebooks: https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html
+- 12-Oracle CI & 12 Cloud Notebooks: https://tun539.github.io/Atomistic-Quantum-Lab/evidence.html
 - Source Repository: https://github.com/tun539/Atomistic-Quantum-Lab
 - Machine-Readable Catalog: `catalog.json`, `catalog.csv`, `catalog.bib`, `llms-full.txt`, `build-info.json`
-- Agent Server & CLI: `aql-mcp` (9 tools incl. `list_model_zoo`, `train_model`, `inspect_3d_model`), `aql models --agent`, `aql train <name> --agent`
-- Scientific CI Oracles: ASE, PySCF, QuTiP, pymatgen, RDKit, Biopython, PyBaMM, 2D Split-Step FFT GPE, Rotation Equivariance
+- Agent Server & CLI: `aql-mcp` (14 tools), `aql models --agent`, `aql qml --agent`, `aql qstack --agent`, `aql chemai --agent`, `aql tutorial run all --agent`
+- Scientific CI Oracles: ASE, PySCF, QuTiP, pymatgen, RDKit, Biopython, PyBaMM, Rotation Equivariance, 2D Split-Step FFT GPE, QML Parameter-Shift vs Adjoint + Kraus, FT-QEC/FeMoco QRE, RDKit SMILES MW Parity

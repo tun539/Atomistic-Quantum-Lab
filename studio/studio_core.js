@@ -13,11 +13,13 @@
     en: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. 3D Simulation Studio",
-      nav_methods: "2. 200 Sovereign 3D Models",
+      nav_methods: "2. 260 Sovereign 3D Models",
       nav_structure: "3. 3D Structure & QM/MM",
-      nav_evidence: "4. 9-Oracle Evidence",
+      nav_evidence: "4. 12-Oracle Evidence",
+      nav_tutorials: "5. Beginner Tutorials & Katas",
       btn_jump: "Quick Jump",
       btn_tour: "30s Guided Tour",
+      btn_beginner: "Beginner Mode",
       btn_share: "Share State URL",
       btn_okabe: "Okabe-Ito",
       btn_setup: "Setup & Tools",
@@ -30,11 +32,13 @@
     vi: {
       brand: "Atomistic Quantum Lab",
       nav_studio: "1. Studio Mo Phong 3D",
-      nav_methods: "2. 200 Mo Hinh 3D Doc Lap",
+      nav_methods: "2. 260 Mo Hinh 3D Doc Lap",
       nav_structure: "3. Cau Truc 3D & QM/MM",
-      nav_evidence: "4. Kiem Chung 9 Oracle",
+      nav_evidence: "4. Kiem Chung 12 Oracle",
+      nav_tutorials: "5. Huong Dan & Kata",
       btn_jump: "Mo Nhanh",
       btn_tour: "Huong Dan 30s",
+      btn_beginner: "Che Do Nguoi Moi",
       btn_share: "Chia Se URL",
       btn_okabe: "Okabe-Ito",
       btn_setup: "Cai Dat & Tool",
@@ -91,7 +95,7 @@
   }
 
   function getPrefs() {
-    var base = { lang: "en", okabe: false };
+    var base = { lang: "en", okabe: false, beginner: false };
     return Object.assign(base, readStorage(STORAGE_PREFS, {}));
   }
 
@@ -117,10 +121,18 @@
     } else {
       rootEl.removeAttribute("data-palette");
     }
+    if (p.beginner) {
+      rootEl.setAttribute("data-beginner", "1");
+    } else {
+      rootEl.removeAttribute("data-beginner");
+    }
     rootEl.setAttribute("lang", p.lang === "vi" ? "vi" : "en");
 
     var okBtn = $("#aql-btn-okabe");
     if (okBtn) okBtn.setAttribute("aria-pressed", p.okabe ? "true" : "false");
+
+    var begBtn = $("#aql-btn-beginner");
+    if (begBtn) begBtn.setAttribute("aria-pressed", p.beginner ? "true" : "false");
 
     var langBtn = $("#aql-btn-lang");
     if (langBtn) langBtn.textContent = p.lang === "vi" ? "VI / EN" : "EN / VI";
@@ -433,7 +445,8 @@
       { id: "index", href: "index.html", key: "nav_studio" },
       { id: "methods", href: "methods.html", key: "nav_methods" },
       { id: "structure", href: "structure.html", key: "nav_structure" },
-      { id: "evidence", href: "evidence.html", key: "nav_evidence" }
+      { id: "evidence", href: "evidence.html", key: "nav_evidence" },
+      { id: "tutorials", href: "tutorials.html", key: "nav_tutorials" }
     ];
 
     var header = $("#aql-topbar");
@@ -454,6 +467,7 @@
         "  <div class='aql-actions'>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-cmd'><span data-i18n='btn_jump'>" + esc(t("btn_jump")) + "</span> <span class='kbd'>Ctrl+K</span></button>" +
         "    <button type='button' class='btn btn-sm btn-cobalt' id='btn-tour' data-i18n='btn_tour'>" + esc(t("btn_tour")) + "</button>" +
+        "    <button type='button' class='btn btn-sm' id='aql-btn-beginner' aria-pressed='false' data-i18n='btn_beginner'>" + esc(t("btn_beginner")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-setup' data-i18n='btn_setup'>" + esc(t("btn_setup")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-share' data-i18n='btn_share'>" + esc(t("btn_share")) + "</button>" +
         "    <button type='button' class='btn btn-sm' id='aql-btn-okabe' aria-pressed='false' data-i18n='btn_okabe'>" + esc(t("btn_okabe")) + "</button>" +
@@ -556,6 +570,16 @@
       });
     }
 
+    var begBtn = $("#aql-btn-beginner");
+    if (begBtn) {
+      begBtn.addEventListener("click", function () {
+        var cur = getPrefs();
+        setPrefs({ beginner: !cur.beginner });
+        root.dispatchEvent(new CustomEvent("aql:prefs-changed"));
+        showToast(!cur.beginner ? "Beginner Mode enabled — see Quick Academy banner!" : "Beginner Mode hidden.");
+      });
+    }
+
     var langBtn = $("#aql-btn-lang");
     if (langBtn) {
       langBtn.addEventListener("click", function () {
@@ -608,11 +632,15 @@
     var listEl = $("#aql-cmd-list", modal);
 
     var staticEntries = [
-      { title: "Page 1: 3D Simulation Studio", sub: "All 9 sovereign engines", href: "index.html" },
-      { id: "methods", title: "Page 2: 199 Sovereign Methods", sub: "Full architecture & fix matrix", href: "methods.html" },
+      { title: "Page 1: 3D Simulation Studio", sub: "All 12 sovereign engines", href: "index.html" },
+      { id: "methods", title: "Page 2: 260 Sovereign 3D Models", sub: "Full architecture & fix matrix", href: "methods.html" },
       { title: "Page 3: 3D Structure & QM/MM", sub: "1MBO, 1UBQ, PDB/CIF parser", href: "structure.html" },
-      { title: "Page 4: 9-Oracle Evidence Vault", sub: "PRD matrix, Copilot, SHA-256", href: "evidence.html" },
-      { title: "Quantum Theory 9-Lab (Superposition..Virtual)", sub: "Interactive 3D quantum suite", href: "index.html?engine=quantum_phenomena" },
+      { title: "Page 4: 12-Oracle Evidence Vault", sub: "PRD matrix, Copilot, SHA-256", href: "evidence.html" },
+      { title: "Page 5: Beginner Academy & Katas", sub: "12 interactive katas & live sandboxes", href: "tutorials.html" },
+      { title: "Hybrid Quantum ML (PQC, QCNN, Kraus)", sub: "Parameter-Shift, Rotosolve & Noise", href: "index.html?engine=qml_hybrid" },
+      { title: "FT-Quantum, Steane QEC & FeMoco QRE", sub: "Surface code & resource estimation", href: "index.html?engine=quantum_ft_qec" },
+      { title: "OpenChem SMILES, Graph GCN & Drug RL", sub: "Lipinski, QED, DTI & REINFORCE", href: "index.html?engine=chemai_drug" },
+      { title: "Quantum Theory 13-Lab (Superposition..Transmon)", sub: "Interactive 3D quantum suite", href: "index.html?engine=quantum_phenomena" },
       { title: "Quantum Turbulence (GPE Vortex Tangle)", sub: "3D filaments & BEC cascade", href: "index.html?engine=quantum_turbulence" }
     ];
 

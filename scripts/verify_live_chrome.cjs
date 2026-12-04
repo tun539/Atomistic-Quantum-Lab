@@ -358,6 +358,7 @@ function checkStaticArtifacts() {
     "methods.html",
     "structure.html",
     "evidence.html",
+    "tutorials.html",
     "llms.txt",
     "llms-full.txt",
     "catalog.json",
@@ -375,7 +376,7 @@ function checkStaticArtifacts() {
   }
 
   const urlRe = /https?:\/\/[^\s'"<>\\)]+/gi;
-  for (const f of ["index.html", "methods.html", "structure.html", "evidence.html", "llms.txt", "llms-full.txt", "catalog.json", "catalog.bib", "sitemap.xml", "robots.txt"]) {
+  for (const f of ["index.html", "methods.html", "structure.html", "evidence.html", "tutorials.html", "llms.txt", "llms-full.txt", "catalog.json", "catalog.bib", "sitemap.xml", "robots.txt"]) {
     const txt = fs.readFileSync(path.join(SITE_DIR, f), "utf8");
     const matches = txt.match(urlRe) || [];
     for (const m of matches) {
@@ -435,7 +436,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
     `);
 
     assert(idxInfo.w > 200 && idxInfo.h > 200, `scene3d too small: ${idxInfo.w}x${idxInfo.h}`);
-    assert(idxInfo.tabs === 9, `Expected 9 engines, got ${idxInfo.tabs}`);
+    assert(idxInfo.tabs === 12, `Expected 12 engines, got ${idxInfo.tabs}`);
     assert(idxInfo.svgs === 2, `Expected 2 SVG charts, got ${idxInfo.svgs}`);
     assert(!/^0\s+tris/.test(idxInfo.tris), `Zero 3D triangles rendered (${idxInfo.tris})`);
     assert(idxInfo.dataLen > 1200, `scene3d canvas appears blank (dataURL len=${idxInfo.dataLen})`);
@@ -544,10 +545,10 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
       };
     `);
     assert(errors.length === 0, `Console/runtime errors before engineSwitchOk assert:\n${errors.join("\n")}`);
-    assert(engineSwitchOk.count === 9, "Engine switching did not traverse all 9 engines");
+    assert(engineSwitchOk.count === 12, `Engine switching expected 12 engines, got ${engineSwitchOk.count}`);
     assert(engineSwitchOk.qTileCount === 13, `Expected 13 quantum phenomenon tiles, got ${engineSwitchOk.qTileCount}`);
     assert(engineSwitchOk.tTileCount === 5, `Expected 5 turbulence regime tiles, got ${engineSwitchOk.tTileCount}`);
-    assert(engineSwitchOk.modelCount === 200, `Expected 200 3D models in selector, got ${engineSwitchOk.modelCount}`);
+    assert(engineSwitchOk.modelCount === 260, `Expected 260 3D models in selector, got ${engineSwitchOk.modelCount}`);
     assert(engineSwitchOk.modelSwitched, "Next button did not update active 3D model title and guide");
     assert(engineSwitchOk.overlayOff === "false", "Overlay toggle failed");
     assert(engineSwitchOk.qMoved, `Quantum Theory 3D animation did not tick forward: '${engineSwitchOk.qTm1}' vs '${engineSwitchOk.qTm2}'`);
@@ -596,7 +597,7 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         return { cards, cmpRows, links };
       `);
       const badLinks = (mInfo.links || []).filter(h => /^https?:/i.test(h) && !isAllowedUrl(h));
-      assert(mInfo.cards === 200, `Expected 200 method cards, got ${mInfo.cards}`);
+      assert(mInfo.cards === 260, `Expected 260 method cards, got ${mInfo.cards}`);
       assert(mInfo.cmpRows >= 4, "Side-by-side compare table did not populate");
       assert(badLinks.length === 0, `Forbidden outbound links on methods.html: ${badLinks.join(",")}`);
       await checkMobileWidth(ws, "methods.html");
@@ -640,11 +641,36 @@ async function runSuite(chromeBin, baseUrl, disableWebgl) {
         const colabs = document.querySelectorAll("#colab-suite-list .setup-card").length;
         return { oracles, copilot, vault, colabs };
       `);
-      assert(eInfo.oracles === 9, `Expected 9 oracle rows, got ${eInfo.oracles}`);
+      assert(eInfo.oracles === 12, `Expected 12 oracle rows, got ${eInfo.oracles}`);
       assert(eInfo.copilot > 40, "AI Copilot recommendation output missing");
       assert(eInfo.vault >= 1, "SHA-256 evidence vault empty after tour");
-      assert(eInfo.colabs === 9, `Expected 9 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
+      assert(eInfo.colabs === 12, `Expected 12 Colab/Jupyter cards on evidence.html, got ${eInfo.colabs}`);
       await checkMobileWidth(ws, "evidence.html");
+
+      // 5. Page 5: tutorials.html
+      await ws.send("Page.navigate", { url: `${baseUrl}/tutorials.html` });
+      await waitLoaded(ws);
+      const tInfo = await evalJs(ws, `
+        const katas = document.querySelectorAll("#tut-kata-grid .blueprint-card").length;
+        const cafBtn = document.querySelector('[data-smi*="Cn1cnc2"]');
+        if (cafBtn) cafBtn.click();
+        const smiOut = document.getElementById("tut-smiles-out").textContent;
+        const pqcOut = document.getElementById("tut-pqc-out").textContent;
+        const qreOut = document.getElementById("tut-qre-out").textContent;
+        const firstKataBtn = document.querySelector(".js-toggle-kata");
+        if (firstKataBtn) firstKataBtn.click();
+        const progText = document.getElementById("tut-progress-text").textContent;
+        const links = Array.from(document.querySelectorAll("a[href]")).map(a => a.getAttribute("href"));
+        return { katas, smiOut, pqcOut, qreOut, progText, links };
+      `);
+      const badTutLinks = (tInfo.links || []).filter(h => /^https?:/i.test(h) && !isAllowedUrl(h));
+      assert(tInfo.katas === 12, `Expected 12 beginner katas on tutorials.html, got ${tInfo.katas}`);
+      assert(tInfo.smiOut.includes("14"), `Caffeine SMILES playground expected 14 heavy atoms: ${tInfo.smiOut}`);
+      assert(tInfo.pqcOut.includes("Purity"), "PQC sandbox readout missing");
+      assert(tInfo.qreOut.includes("Logical Qubits"), "QRE sandbox readout missing");
+      assert(tInfo.progText.startsWith("1 / 12"), `Kata toggle progress did not update: ${tInfo.progText}`);
+      assert(badTutLinks.length === 0, `Forbidden outbound links on tutorials.html: ${badTutLinks.join(",")}`);
+      await checkMobileWidth(ws, "tutorials.html");
     }
 
     assert(errors.length === 0, `Console/runtime errors detected:\n${errors.join("\n")}`);

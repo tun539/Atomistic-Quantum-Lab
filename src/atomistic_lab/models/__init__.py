@@ -1,10 +1,15 @@
-"""Unified Sovereign Model Zoo registry mapping all 200 blueprints to 19 runnable classes."""
+"""Unified Sovereign Model Zoo registry mapping all 260 blueprints to 28 runnable classes."""
 
 from collections import OrderedDict
 from typing import Any, Dict, List, Tuple, Type
 
 from atomistic_lab.method_matrix import get_blueprint, load_blueprints
 from atomistic_lab.models._base import SovereignModel
+from atomistic_lab.models.chem_ai_models import (
+    GenerativeRLDrugDesigner,
+    MolecularGraphGNN,
+    SmilesSequenceQSAR,
+)
 from atomistic_lab.models.coarse_grained import CoarseGrainedForceNet, FlowMatchingBackmapper
 from atomistic_lab.models.enhanced_sampling import NeuralBiasPotential, NeuralCollectiveVar
 from atomistic_lab.models.force_fields import (
@@ -15,6 +20,12 @@ from atomistic_lab.models.force_fields import (
     EquivariantMPNN,
     UniversalFoundationMLIP,
 )
+from atomistic_lab.models.ft_quantum import (
+    JordanWignerQPENet,
+    ResourceParetoEstimator,
+    SurfaceCodeDecoderNet,
+)
+from atomistic_lab.models.qml_models import HybridPQCNet, NoisyVariationalQML, QuantumConvNet
 from atomistic_lab.models.qmmm import ElectrochemicalInterfaceNet, PolarizableQMMMNet
 from atomistic_lab.models.quantum_chemistry import (
     EquivariantHamiltonianNet,
@@ -45,6 +56,15 @@ MODEL_ZOO: Dict[str, Type[SovereignModel]] = OrderedDict(
         ("electrochem_edl", ElectrochemicalInterfaceNet),
         ("variational_quantum", VariationalQuantumAnsatz),
         ("turbulence_operator", NeuralTurbulenceOperator),
+        ("hybrid_pqc_net", HybridPQCNet),
+        ("quantum_conv_net", QuantumConvNet),
+        ("noisy_variational_qml", NoisyVariationalQML),
+        ("jordan_wigner_qpe", JordanWignerQPENet),
+        ("surface_code_decoder", SurfaceCodeDecoderNet),
+        ("resource_pareto_qre", ResourceParetoEstimator),
+        ("smiles_sequence_qsar", SmilesSequenceQSAR),
+        ("molecular_graph_gnn", MolecularGraphGNN),
+        ("generative_rl_drug", GenerativeRLDrugDesigner),
     ]
 )
 
@@ -56,6 +76,9 @@ ALL_MODULES: Tuple[str, ...] = (
     "enhanced_sampling",
     "qmmm",
     "quantum_physics",
+    "qml_models",
+    "ft_quantum",
+    "chem_ai_models",
 )
 
 
@@ -130,6 +153,30 @@ def resolve_model_key(rec_or_name: Any) -> str:
         if any(k in name for k in ("edl", "electr", "double layer", "battery")):
             return "electrochem_edl"
         return "polarizable_qmmm"
+    if eng == "qml_hybrid":
+        if any(k in name for k in ("qcnn", "rotosolve", "qaoa", "conv", "maxcut")):
+            return "quantum_conv_net"
+        if any(k in name for k in ("noisy", "kraus", "depolar", "barren", "spsa", "damping", "fidelity")):
+            return "noisy_variational_qml"
+        return "hybrid_pqc_net"
+    if eng == "quantum_ft_qec":
+        if any(
+            k in name
+            for k in ("qpe", "jordan", "bravyi", "fcidump", "hubbard", "ising", "grover", "shor", "chsh")
+        ):
+            return "jordan_wigner_qpe"
+        if any(
+            k in name
+            for k in ("steane", "surface", "bit-flip", "phase-flip", "bitflip", "syndrome", "qec", "decoder")
+        ):
+            return "surface_code_decoder"
+        return "resource_pareto_qre"
+    if eng == "chemai_drug":
+        if any(k in name for k in ("graph", "gcn", "dti", "protein", "morgan", "laplacian", "fingerprint")):
+            return "molecular_graph_gnn"
+        if any(k in name for k in ("rl", "reinforce", "generative", "qed", "lipinski", "admet", "design")):
+            return "generative_rl_drug"
+        return "smiles_sequence_qsar"
     return "equivariant_mpnn"
 
 
@@ -159,7 +206,7 @@ def list_models(domain: str = "") -> Dict[str, Any]:
     return {
         "schema": "aql-models/1",
         "total_architectures": len(items),
-        "total_modules": 7,
+        "total_modules": len(ALL_MODULES),
         "total_blueprints_covered": sum(it["blueprints_covered"] for it in items),
         "models": items,
     }

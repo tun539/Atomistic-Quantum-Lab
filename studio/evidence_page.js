@@ -54,6 +54,21 @@
       engine: "quantum_turbulence",
       oracle: "QuTiP Bell & Split-Step GPE",
       rationale: "Models 3D Biot-Savart vortex tangle boxes, 5-stage driven BEC cylinders & Kolmogorov k^(-5/3) to Kelvin k^(-3) cascade."
+    },
+    qml_hybrid: {
+      engine: "qml_hybrid",
+      oracle: "Parameter-Shift vs Adjoint & Kraus",
+      rationale: "Evaluates 2-qubit PQC, 4-qubit QCNN phase classification, Rotosolve minimization & exact Kraus noise channels."
+    },
+    quantum_ft_qec: {
+      engine: "quantum_ft_qec",
+      oracle: "FT-Quantum QEC & FeMoco QRE",
+      rationale: "Unifies Jordan-Wigner/BK Hamiltonians, QPE, Steane [[7,1,3]] recovery, Shor/Grover & FeMoco physical-qubit estimation."
+    },
+    chemai_drug: {
+      engine: "chemai_drug",
+      oracle: "RDKit vs Pure-Python SMILES/Graph Parity",
+      rationale: "Combines SmilesTokenizer, DFS Enumerator, 2-layer Graph2Label GCN, Kinase DTI & REINFORCE generative drug RL."
     }
   };
 

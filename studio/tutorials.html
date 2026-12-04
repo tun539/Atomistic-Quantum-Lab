@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atomistic Quantum Lab — Beginner Academy &amp; Interactive Katas</title>
+  <meta name="description" content="Zero-to-research interactive tutorial mode: live SMILES & Graph playground, Parameter-Shift PQC sandbox, FeMoco Quantum Resource Estimator & 12 verified Katas.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header id="aql-topbar"></header>
+
+  <main class="aql-main">
+    <section class="page-header">
+      <div class="page-header-copy">
+        <h1>Beginner Academy: 12 Interactive Katas &amp; Live Playgrounds</h1>
+        <p>Start in 60 seconds with zero local installation. Experiment interactively below with OpenChem SMILES/Graph tokenization, Hybrid QML Parameter-Shift gradients, and Fault-Tolerant Quantum Resource Estimation — then verify every Kata step-by-step.</p>
+      </div>
+      <div class="header-meta" style="min-width:220px;">
+        <div style="width:100%;">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+            <strong>Kata Progress</strong>
+            <span id="tut-progress-text" class="mono">0 / 12</span>
+          </div>
+          <div class="tut-progress-bar"><div id="tut-progress-fill" class="tut-progress-fill" style="width:0%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sandbox-grid" aria-label="Interactive Beginner Sandboxes">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. SMILES &amp; Graph Playground</h2>
+          <span class="tag">OpenChem Layer</span>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="tut-smiles-input">Enter any SMILES Molecule</label>
+          <input id="tut-smiles-input" class="input mono" type="text" value="CC(=O)Oc1ccccc1C(=O)O">
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-sm js-smi-preset" data-smi="CC(=O)Oc1ccccc1C(=O)O">Aspirin</button>
+          <button type="button" class="btn btn-sm js-smi-preset" data-smi="Cn1cnc2c1c(=O)n(C)c(=O)n2C">Caffeine</button>
+          <button type="button" class="btn btn-sm js-smi-preset" data-smi="CC(C)Cc1ccc(C(C)C(=O)O)cc1">Ibuprofen</button>
+          <button type="button" class="btn btn-sm js-smi-preset" data-smi="NCCc1ccc(O)c(O)c1">Dopamine</button>
+        </div>
+        <div id="tut-smiles-svg" style="min-height:110px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:6px;background:var(--surface-soft);margin-bottom:8px;"></div>
+        <div id="tut-smiles-out" style="font-size:0.82rem;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2. PQC &amp; Noise Sandbox</h2>
+          <span class="tag">TFQ-Style QML</span>
+        </div>
+        <div class="param-list">
+          <div class="param-item">
+            <div class="param-top"><label for="tut-pqc-t0">Angle theta_0 (Ry)</label><span class="mono" id="tut-pqc-t0-val">0.80 rad</span></div>
+            <input id="tut-pqc-t0" class="range" type="range" min="-3.14" max="3.14" step="0.05" value="0.80">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><label for="tut-pqc-t1">Angle theta_1 (Rx)</label><span class="mono" id="tut-pqc-t1-val">0.50 rad</span></div>
+            <input id="tut-pqc-t1" class="range" type="range" min="-3.14" max="3.14" step="0.05" value="0.50">
+          </div>
+          <div class="param-item">
+            <div class="param-top"><label for="tut-pqc-noise">Kraus Depolarizing p</label><span class="mono" id="tut-pqc-noise-val">0.04</span></div>
+            <input id="tut-pqc-noise" class="range" type="range" min="0.00" max="0.30" step="0.01" value="0.04">
+          </div>
+        </div>
+        <div id="tut-pqc-out" style="font-size:0.82rem;margin-top:8px;"></div>
+        <div id="tut-pqc-chart" class="chart-box" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>3. FT Resource Estimator</h2>
+          <span class="tag">Azure-Grade QRE</span>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="tut-qre-mol">Target Chemistry Molecule</label>
+          <select id="tut-qre-mol" class="select">
+            <option value="H2">H2 (8 spin-orbitals)</option>
+            <option value="LiH">LiH (12 spin-orbitals)</option>
+            <option value="H2O">H2O (48 spin-orbitals)</option>
+            <option value="Cr2">Cr2 (84 spin-orbitals)</option>
+            <option value="LiPF6_EC">LiPF6-EC Battery SEI (96 spin-orbitals)</option>
+            <option value="FeMoco" selected>Nitrogenase FeMoco (152 spin-orbitals)</option>
+          </select>
+        </div>
+        <div class="param-item" style="margin-bottom:8px;">
+          <div class="param-top"><label for="tut-qre-perr">Physical Error p_phys</label><span class="mono" id="tut-qre-perr-val">1.0e-4</span></div>
+          <input id="tut-qre-perr" class="range" type="range" min="0.0001" max="0.003" step="0.0001" value="0.0001">
+        </div>
+        <div id="tut-qre-out" style="font-size:0.82rem;"></div>
+        <div id="tut-qre-chart" class="chart-box" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <section class="filter-bar" style="grid-template-columns:minmax(220px,1.5fr) auto auto;" aria-label="Filter beginner katas">
+      <div class="field">
+        <label for="tut-track-filter">Learning Track Filter</label>
+        <select id="tut-track-filter" class="select">
+          <option value="">All 4 Tracks (12 Katas)</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;padding-top:16px;">
+        <button type="button" class="btn btn-sm btn-primary" id="tut-mark-all-btn">Complete Track 1</button>
+        <button type="button" class="btn btn-sm" id="tut-reset-prog-btn">Reset Progress</button>
+      </div>
+      <div style="font-size:0.84rem;color:var(--ink-muted);padding-top:16px;">
+        Verify all in terminal: <span class="mono">aql tutorial run all --agent</span>
+      </div>
+    </section>
+
+    <section id="tut-kata-grid" class="blueprint-grid" aria-label="12 Interactive Katas"></section>
+  </main>
+
+  <footer id="aql-footer"></footer>
+
+  <script id="aql-bundle-data" type="application/json">{"repo":{"slug":"tun539/Atomistic-Quantum-Lab","url":"https://github.com/tun539/Atomistic-Quantum-Lab","liveUrl":"https://tun539.github.io/Atomistic-Quantum-Lab/","revision":"dev","builtAt":""},"engines":{},"pillars":[],"blueprints":{"total":0,"taxonomy":{},"index":{},"records":[]},"structures":{},"prd":{"oracles":[]},"tutorials":{"tracks":[],"tutorials":[]}}</script>
+  <script>try{window.__AQL_BUNDLE__=JSON.parse(document.getElementById("aql-bundle-data").textContent);}catch(_e){window.__AQL_BUNDLE__={};}</script>
+  <script src="studio_core.js"></script>
+  <script src="tutorials.js"></script>
+</body>
+</html>

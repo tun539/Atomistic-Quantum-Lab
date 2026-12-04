@@ -447,6 +447,75 @@ def verify_quantum_fields() -> Dict[str, Any]:
     }
 
 
+def verify_qml_hybrid() -> Dict[str, Any]:
+    """Verify Parameter-Shift vs Adjoint gradient parity, Kraus trace & QCNN accuracy."""
+    from atomistic_lab.qml import run_qml_suite
+
+    res = run_qml_suite(task="all")
+    assert res["passed"] is True, f"QML suite failed: {res}"
+    assert res["grad_parity_err"] < 1e-10
+    assert res["kraus_trace_err"] < 1e-11
+    return {
+        "passed": True,
+        "grad_parity_err": res["grad_parity_err"],
+        "kraus_trace_err": res["kraus_trace_err"],
+        "qcnn_accuracy": res["qcnn"]["final_accuracy"],
+        "qaoa_approx_ratio": res["qaoa"]["approx_ratio"],
+    }
+
+
+def verify_quantum_ft_qec() -> Dict[str, Any]:
+    """Verify QPE ground energy, 3-qubit/Steane QEC recovery & FeMoco resource estimator."""
+    from atomistic_lab.qstack import run_qstack_suite
+
+    res = run_qstack_suite(task="all", molecule="FeMoco")
+    assert res["passed"] is True, f"QStack suite failed: {res}"
+    assert res["qec"]["bitflip"]["fidelity"] == 1.0
+    assert res["qec"]["steane"]["recovered"] is True
+    return {
+        "passed": True,
+        "qpe_err_ha": res["qpe_h2"]["qpe_err_ha"],
+        "chsh_win_prob": res["algorithms"]["chsh"]["quantum_win_prob"],
+        "grover_target_prob": res["algorithms"]["grover"]["target_prob"],
+        "femoco_physical_qubits": res["resource_estimator"]["total_physical_qubits"],
+    }
+
+
+def verify_chemai_rdkit() -> Dict[str, Any]:
+    """Verify pure-Python SMILES/Graph MW & heavy-atom counts directly against live RDKit."""
+    from rdkit import Chem  # type: ignore
+    from rdkit.Chem import Descriptors  # type: ignore
+
+    from atomistic_lab.chem_ai import compute_descriptors, run_chemai_suite
+
+    test_mols = [
+        ("Aspirin", "CC(=O)Oc1ccccc1C(=O)O"),
+        ("Caffeine", "Cn1cnc2c1c(=O)n(C)c(=O)n2C"),
+        ("Ibuprofen", "CC(C)Cc1ccc(C(C)C(=O)O)cc1"),
+    ]
+    max_mw_diff = 0.0
+    for name, smi in test_mols:
+        mol = Chem.MolFromSmiles(smi)
+        assert mol is not None, f"RDKit failed to parse {name}"
+        rd_heavy = int(mol.GetNumHeavyAtoms())
+        rd_mw = float(Descriptors.MolWt(mol))
+        aql_d = compute_descriptors(smi)
+        assert aql_d["heavy_atoms"] == rd_heavy, f"{name} heavy atom mismatch"
+        diff = abs(float(aql_d["mw"]) - rd_mw)
+        max_mw_diff = max(max_mw_diff, diff)
+        assert diff < 0.05, f"{name} MW mismatch vs RDKit: {aql_d['mw']} vs {rd_mw}"
+
+    suite = run_chemai_suite(task="all")
+    assert suite["passed"] is True
+    return {
+        "passed": True,
+        "max_mw_diff_da": round(max_mw_diff, 5),
+        "smiles2label_rmse": suite["smiles2label"]["rmse"],
+        "graph2label_rmse": suite["graph2label"]["rmse"],
+        "rl_final_reward": suite["generative_rl"]["final_expected_reward"],
+    }
+
+
 ORACLES: Dict[str, Callable[[], Dict[str, Any]]] = {
     "ase": verify_ase,
     "pyscf": verify_pyscf,
@@ -456,12 +525,15 @@ ORACLES: Dict[str, Callable[[], Dict[str, Any]]] = {
     "biopython": verify_biopython,
     "pybamm": verify_pybamm,
     "quantum_fields": verify_quantum_fields,
+    "qml_hybrid": verify_qml_hybrid,
+    "quantum_ft_qec": verify_quantum_ft_qec,
+    "chemai_rdkit": verify_chemai_rdkit,
 }
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """Run selected or all 7 scientific oracle verifiers and emit JSON summary."""
-    parser = argparse.ArgumentParser(description="Atomistic Quantum Lab 7-Oracle Verifier")
+    """Run selected or all scientific oracle verifiers and emit JSON summary."""
+    parser = argparse.ArgumentParser(description="Atomistic Quantum Lab 12-Oracle Verifier")
     parser.add_argument(
         "--oracle",
         choices=list(ORACLES) + ["all"],

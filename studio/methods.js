@@ -18,8 +18,11 @@
     enhanced_sampling: "Enhanced Sampling MetaD",
     qmmm_bio: "Polarizable QM/MM & Electrochem",
     catalysis_kinetics: "Catalysis & Sabatier Kinetics",
-    quantum_phenomena: "Quantum Theory (9 Phenomena)",
-    quantum_turbulence: "Quantum Turbulence & GPE"
+    quantum_phenomena: "Quantum Theory (13 Modes)",
+    quantum_turbulence: "Quantum Turbulence & GPE",
+    qml_hybrid: "Hybrid QML & QCNN",
+    quantum_ft_qec: "FT-Quantum, QEC & QRE",
+    chemai_drug: "OpenChem SMILES & Drug AI"
   };
 
   function uniqueSorted(list) {

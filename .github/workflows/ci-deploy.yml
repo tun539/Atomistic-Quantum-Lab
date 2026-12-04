@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install, lint, unit-test & verify 9 engines + 200 models
+      - name: Install, lint, unit-test & verify 12 engines + 260 models
         run: |
           pip install -e ".[dev]"
           ruff check .
@@ -34,6 +34,10 @@ jobs:
           aql engines --agent
           aql models --agent
           aql train MACE --steps 10 --agent
+          aql qml --agent
+          aql qstack --molecule FeMoco --agent
+          aql chemai --agent
+          aql tutorial run all --agent
           aql model MACE --agent
           aql benchmark --agent
           aql optimize all --agent
@@ -50,7 +54,7 @@ jobs:
           cache: pip
       - name: Install 7 scientific oracles
         run: pip install -e . -r evidence/requirements.txt
-      - name: Run 9-oracle science parity verification
+      - name: Run 12-oracle science parity verification
         run: |
           python evidence/verify_science.py
 
@@ -66,7 +70,7 @@ jobs:
         run: |
           pip install -e .
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy scipy matplotlib nbformat
-      - name: Execute all 9 Colab/Jupyter/LLM & Model Zoo notebooks end-to-end
+      - name: Execute all 12 Colab/Jupyter/LLM & Model Zoo notebooks end-to-end
         run: |
           python notebooks/verify_notebooks.py --execute-all --out cloud_notebooks_report.json
       - name: Upload Cloud Notebook Execution Report

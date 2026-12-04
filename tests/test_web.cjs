@@ -16,6 +16,7 @@ const expectedFiles = [
   "methods.html",
   "structure.html",
   "evidence.html",
+  "tutorials.html",
   "mol3d_webgl.js",
   "scene3d_200.js",
   "studio_core.js",
@@ -24,6 +25,7 @@ const expectedFiles = [
   "methods.js",
   "structure.js",
   "evidence_page.js",
+  "tutorials.js",
   "llms.txt",
   "llms-full.txt",
   "catalog.json",
@@ -42,15 +44,16 @@ for (const name of expectedFiles) {
 }
 
 const buildInfo = JSON.parse(fs.readFileSync(path.join(SITE, "build-info.json"), "utf8"));
-assert.strictEqual(buildInfo.enginesCount, 9);
-assert.strictEqual(buildInfo.blueprintsTotal, 200);
-assert.strictEqual(buildInfo.unique3dModels, 200);
-assert.strictEqual(buildInfo.modelArchitectures, 19);
-assert.strictEqual(buildInfo.oraclesCount, 9);
-assert.strictEqual(buildInfo.notebooksCount, 9);
+assert.strictEqual(buildInfo.enginesCount, 12);
+assert.strictEqual(buildInfo.blueprintsTotal, 260);
+assert.strictEqual(buildInfo.unique3dModels, 260);
+assert.strictEqual(buildInfo.modelArchitectures, 28);
+assert.strictEqual(buildInfo.oraclesCount, 12);
+assert.strictEqual(buildInfo.notebooksCount, 12);
+assert.strictEqual(buildInfo.tutorialsCount, 12);
 
 const forbidden = /https?:\/\/(?:github\.com|gitlab\.com|huggingface\.co)\/(?!tun539\/(?:Atomistic-Quantum-Lab|Atomistic-Machine-Learning-for-Computational-Chemistry)\b)/i;
-for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
+for (const page of ["index.html", "methods.html", "structure.html", "evidence.html", "tutorials.html", "catalog.json", "catalog.bib", "llms.txt", "llms-full.txt"]) {
   const body = fs.readFileSync(path.join(SITE, page), "utf8");
   assert.ok(!forbidden.test(body), `Disallowed external repo URL found in ${page}`);
 }
