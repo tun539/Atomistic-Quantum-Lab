@@ -57,8 +57,6 @@ def run_qml_suite(task: str = "all") -> Dict[str, Any]:
 
     torch_verified = False
     try:
-        import torch  # type: ignore
-
         mod = layer.to_torch_layer()
         val = mod(0.0)
         val.backward()
