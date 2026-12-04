@@ -4,6 +4,7 @@ import argparse
 import ast
 import json
 import os
+import pathlib
 import re
 import sys
 import tempfile
@@ -65,10 +66,13 @@ def execute_notebook(path: Path, scratch_dir: Path) -> Dict[str, object]:
             if cell.get("cell_type") != "code":
                 continue
             code = "".join(cell.get("source", ""))
-            # Skip Colab remote git clone/pip lines locally while executing all scientific cells
+            # Skip Colab remote git clone/pip lines locally while setting standard setup bindings
             if "git" in code and "clone" in code and "Atomistic-Quantum-Lab" in code:
                 ns["IN_COLAB"] = False
                 ns["repo_root"] = ROOT
+                ns["os"] = os
+                ns["pathlib"] = pathlib
+                ns["sys"] = sys
                 executed += 1
                 continue
             compiled = compile(code, f"{path.name}[cell_{idx}]", "exec")
